@@ -2,4 +2,6 @@
 /results/
 __pycache__/
 *.pyc
+*.exe
+*.o
 /.venv/

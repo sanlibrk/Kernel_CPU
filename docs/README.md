@@ -1,13 +1,60 @@
-# Proje Belgeleri
+# Proje belgeleri
+
+[Proje ana sayfası](../README.md) · [Kod ve deney rehberi](kod_rehberi.md) · [Deney arşivi](../experiments/README.md)
 
 **Gecikme Odaklı CPU Zamanlama**
 
-| Kategori | Belgeler |
+Burak Şanlı · Harran Üniversitesi Bilgisayar Mühendisliği
+
+Danışman: Prof. Dr. Dursun Akaslan
+
+Bu dizin araştırma sorusunun tanımlanmasından uygulama, test ve deney
+değerlendirmesine kadar gelişimi hafta sırasıyla sunar. Her haftanın raporu,
+o aşamada tamamlanan çalışmaları ve kalan teknik hedefleri açıklar. PDF'ler
+sunum kaydı; kaynak kod ve ham veriler uygulamanın ve sonuçların kanıtıdır.
+
+## 1. Haftalık çalışma dizini
+
+| Hafta | Amaç ve o aşamadaki çıktı | Rapor | Sunum |
+|---|---|---|---|
+| [Hafta 1](hafta1/README.md) | CPU zamanlama problemini, önerilen politika yönünü, kapsamı ve değerlendirme yaklaşımını tanımlamak. Bu aşamada kod veya deney sonucu yoktur. | [Konu seçimi ve problem tanımı](hafta1/README.md) | [Özgün PDF · 18 sayfa](hafta1/Burak_Sanli_210504018_BitirmeProjesi_1_KonuSecimi.pdf) |
+| [Hafta 2](hafta2/README.md) | C referans modeli, gerçek Linux başlangıç ölçümü, 13 tarihsel test ve ilk karşılaştırmalı model sonuçları. | [Prototip ve deneyler](hafta2/README.md) | [PDF · 18 slayt](hafta2/Burak_Sanli_Hafta2_CPU_Zamanlama.pdf) · [Sunum metni](hafta2/sunum_metni.md) |
+| [Hafta 3](hafta3/README.md) | 1 ms karar izi, 31 testlik doğrulama takımı, 30 koşuluk parametre pilotu ve çekirdek ortamı ön kontrolü. | [İzleme ve parametre pilotu](hafta3/README.md) | [PDF · 14 slayt](hafta3/Burak_Sanli_Hafta3_CPU_Zamanlama.pdf) · [Sunum metni](hafta3/sunum_metni.md) |
+
+Birinci haftanın özgün PDF'si konu seçimini belgeler. Sonraki haftalarda alınan
+sayısal sonuçlar ilk haftaya ait bulgular olarak sunulmaz. İkinci haftanın
+13 testi tarihsel kayıttır; güncel `make test` komutu üçüncü haftayla birlikte
+31 test yöntemini çalıştırır.
+
+## 2. Teknik içeriğe erişim
+
+| İncelenecek başlık | Belge |
 |---|---|
-| TÜBİTAK 2209-A | [Araştırma önerisi](basvuru/2209a/README.md) |
-| Hafta 1 | [Konu seçimi](hafta1/README.md) · [PDF](hafta1/Burak_Sanli_210504018_BitirmeProjesi_1_KonuSecimi.pdf) |
-| Hafta 2 | [Uygulama ve değerlendirme](hafta2/README.md) · [PDF sunumu](hafta2/Burak_Sanli_Hafta2_CPU_Zamanlama.pdf) |
-| Hafta 3 | [Zaman çizelgesi, pilot ve testler](hafta3/README.md) · [PDF sunumu](hafta3/Burak_Sanli_Hafta3_CPU_Zamanlama.pdf) · [Sunum metni](hafta3/sunum_metni.md) |
-| Kaynak kod | [Kod rehberi](kod_rehberi.md) |
-| Deneyler | [Yöntem ve sonuçlar](hafta2/deney_sonuclari.md) |
-| Çalıştırma | [Komutlar ve canlı gösterim](hafta2/calistirma_ve_canli_gosterim.md) |
+| Programların görevleri, veri akışı ve güncel komutlar | [Kod ve deney rehberi](kod_rehberi.md) |
+| İlk C uygulamasının mimarisi ve politika kuralları | [İkinci hafta uygulama belgesi](hafta2/uygulama.md) |
+| Windows, Ubuntu/WSL, derleme ve canlı gösterim | [Çalıştırma rehberi](hafta2/calistirma_ve_canli_gosterim.md) |
+| İlk model ve gerçek Linux ölçümlerinin yöntemi | [İkinci hafta deney sonuçları](hafta2/deney_sonuclari.md) |
+| İlk aşamanın değerlendirmesi ve açık işler | [İkinci hafta değerlendirmesi](hafta2/degerlendirme_ve_sonraki_adimlar.md) |
+| İz alanları, P0–P6 ayarları ve son pilot sonuçları | [Üçüncü hafta raporu](hafta3/README.md) |
+| Ham veriler, ortam kaydı ve veri bütünlüğü | [Deney arşivi dizini](../experiments/README.md) |
+
+## 3. Araştırma önerisi
+
+[TÜBİTAK 2209-A araştırma önerisi](basvuru/2209a/README.md), bireysel CPU
+zamanlama çalışmasının bilimsel çerçevesini, yöntemini ve planlanan geliştirme
+aşamalarını içerir. Önerideki gelecek çalışma hedefleri ile haftalık raporlardaki
+tamamlanmış deneyler farklı kayıtlardır.
+
+- [Düzenlenebilir Word belgesi](https://raw.githubusercontent.com/sanlibrk/Kernel_CPU/main/docs/basvuru/2209a/2209A_Burak_Sanli_Arastirma_Onerisi.docx)
+- [PDF belgesi](basvuru/2209a/2209A_Burak_Sanli_Arastirma_Onerisi.pdf)
+
+## 4. Sonuçları okuma çerçevesi
+
+Modelin ilk yanıtı, görevin ilk kez çalışmaya başlamasıyla ilgilidir. Gerçek
+Linux ölçümündeki uyanma gecikmesi ise planlanan uyanma anıyla gözlenen uyanma
+arasındaki farktır. Bu ölçütler aynı veri grubu veya aynı performans göstergesi
+olarak birleştirilmez.
+
+Son kayıtlı aşamada özel politika çekirdeğe yüklenmemiştir. Modeldeki olumlu
+ve olumsuz sonuçlar politika tasarımını değerlendirir; gerçek Linux üzerinde
+özel politika kazancı iddiası için sonraki entegrasyon ve kontrollü deneyler gerekir.

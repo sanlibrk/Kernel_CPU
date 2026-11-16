@@ -1,5 +1,7 @@
 # Hafta 2 — Slayt açıklamaları ve sunum metni
 
+[Hafta 2](README.md) · [Ana sayfa](../../README.md) · [Hafta 3 sunumu](../hafta3/sunum_metni.md)
+
 Sunum: CPU yönetimi ve süreç zamanlama — Hafta 2: C prototipi ve ilk deneyler.
 Yürütücü: Burak Şanlı. Danışman: Prof. Dr. Dursun Akaslan.
 

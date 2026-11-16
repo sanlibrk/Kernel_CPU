@@ -1,5 +1,7 @@
 # Hafta 2 — Deney yöntemi ve ilk sonuçlar
 
+[Hafta 2](README.md) · [Ana sayfa](../../README.md) · [Hafta 3 pilot sonuçları](../hafta3/README.md)
+
 ## Amaç ve veri kaynağı
 
 Bu deney grubu iki ayrı soruyu ele almaktadır:
@@ -19,7 +21,8 @@ Veri grubu **5 Kasım 2026, 23.11 (Türkiye saati)** tarihinde başlatılmışt�
 [test günlüğü](../../experiments/hafta2/2026-11-05/tests.txt) arşivlenmiştir.
 Kaynak kodların bu deneyde kullanılan içeriği ilk uygulama
 [commit'inde](https://github.com/sanlibrk/Kernel_CPU/commit/52ab344a5285801d61d806fcba96734222f4b4da)
-bulunmaktadır. Sonraki belge düzenlemeleri uygulama kodunu değiştirmemiştir.
+bulunmaktadır. Bu tarihsel ölçümlerin kaynak sürümü korunmuştur; üçüncü haftada
+güncel modele eklenen izleme ve parametre pilotu [ayrı raporlanmıştır](../hafta3/README.md).
 
 ## Ortam ve kontroller
 
@@ -170,7 +173,7 @@ sha256sum -c sha256sums.txt
 
 ## Sonraki değerlendirme aşaması
 
-Önce ekip çekirdeği, `sched_ext`/BTF desteği ve ayrı test sanal makinesi
+Önce hedef çekirdek, `sched_ext`/BTF desteği ve ayrı test sanal makinesi
 kesinleştirilecektir. Yükleme ve güvenli geri dönüş deneyi sonrasında özel politika
 aynı gerçek iş yükleriyle karşılaştırılabilir. Daha fazla tekrar, koşul sırasının
 kontrolü, CPU dışı darboğazların ayrıştırılması, uzun işlerin ilerleme ölçütleri

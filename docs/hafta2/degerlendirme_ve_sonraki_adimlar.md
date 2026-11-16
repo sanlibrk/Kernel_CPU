@@ -1,5 +1,7 @@
 # Hafta 2 — Değerlendirme ve sonraki adımlar
 
+[Hafta 2](README.md) · [Ana sayfa](../../README.md) · [Hafta 3 raporu](../hafta3/README.md)
+
 ## 1. İkinci haftanın çıktıları
 
 İkinci hafta, konu seçimindeki CPU zamanlama fikrini çalıştırılabilir bir
@@ -74,11 +76,16 @@ Linux'ta çalışmadığı için onun çekirdek üzerindeki başarısı ölçül
 Modeldeki ilk yanıt ile Linux programındaki uyanma gecikmesi farklı tanımlardır;
 bu iki veri grubundan doğrudan bir Linux performans artışı hesaplanamaz.
 
-## 5. Üçüncü hafta için aşamalar ve kabul ölçütleri
+## 5. Çekirdek entegrasyonunun aşamaları ve kabul ölçütleri
+
+Aşağıdaki tablo, ikinci hafta sonunda tanımlanan entegrasyon planıdır. Üçüncü
+haftanın gerçekleşen kapsamı, izlenebilir model, parametre pilotu ve ortam
+ön kontrolü olarak [kendi raporunda](../hafta3/README.md) kayıtlıdır. Yükleme ve
+güvenli geri dönüş bu tabloda tamamlanmış işler olarak gösterilmemektedir.
 
 | Aşama | Tamamlanma ölçütü |
 |---|---|
-| Çekirdek ve test ortamı seçimi | Ekip çekirdeğinin sürümü/yapılandırması, ayrı test sanal makinesi ve geri yüklenebilir başlangıç durumu kayıtlıdır. |
+| Çekirdek ve test ortamı seçimi | Hedef çekirdeğin sürümü/yapılandırması, ayrı test sanal makinesi ve geri yüklenebilir başlangıç durumu kayıtlıdır. |
 | Özellik ve araç zinciri doğrulaması | sched_ext, BPF ve BTF desteği; gerekli LLVM/Clang, bpftool/libbpf bileşenleri ve yükleme yetkileri seçilen sürümle doğrulanmıştır. |
 | Örnek politika deneyi | Küçük bir örnek politika derlenir, test VM'ine yüklenir, etkinliği gözlenir ve kaldırılır. |
 | Güvenli geri dönüş | Politika sonlandırıldığında varsayılan zamanlamaya dönüş ve görevlerin ilerlemesi doğrulanır; hata halinde VM geri yükleme yolu denenmiştir. |

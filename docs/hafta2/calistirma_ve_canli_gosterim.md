@@ -1,5 +1,7 @@
 # Çalıştırma komutları ve canlı gösterim
 
+[Hafta 2](README.md) · [Ana sayfa](../../README.md) · [Hafta 3 komutları](../hafta3/README.md#10-çalıştırma-ve-canlı-gösterim)
+
 Bu belge Windows/PowerShell ekranından başlayarak tam Linux iş akışını ve
 Windows'ta yalnız zamanlama modelinin çalıştırılmasını açıklar. Komut bloklarının
 üstünde hangi terminalde çalıştırılacakları belirtilmiştir. Bütün komutlar aynı
@@ -7,7 +9,7 @@ terminale topluca yapıştırılmamalıdır.
 
 ## 1. GitHub güncellemesi — PowerShell
 
-Ekran görüntüsündeki proje konumu:
+Örnek Windows proje konumu:
 
 ```powershell
 cd "C:\Users\sanli\Masaüstü\Kernel_CPU"
@@ -15,7 +17,7 @@ git status --short
 git pull --ff-only
 ```
 
-`git status`, yerel değişiklikleri gösterir. Ekrandaki `.vscode` ve
+`git status`, yerel değişiklikleri gösterir. `.vscode` ve
 `src/scheduler_sim.exe` gibi dosyalar kişisel ayar/derleme çıktısı olabilir.
 `git pull` yerel değişikliklerle çakışırsa burada durup hata incelenmelidir;
 değişiklikleri silmek için `reset --hard` veya `clean` kullanılmamalıdır.
@@ -69,7 +71,7 @@ make --version
 python3 --version
 ```
 
-Bu yol, ekranda görülen Windows klasörünün WSL karşılığıdır. Klasör farklı
+Bu yol, örnek Windows proje klasörünün WSL karşılığıdır. Klasör farklı
 yerdeyse yol buna göre değiştirilir. Python 3.10 veya üzeri kullanılmalıdır.
 `sudo` parolası Ubuntu kullanıcısının parolasıdır; yazılırken karakter görünmemesi
 normaldir. Paket kurulumu ilk hazırlıktır, her sunumda tekrarlanmaz.
@@ -81,8 +83,9 @@ make
 make test
 ```
 
-`make`, `build/scheduler_sim` ve `build/linux_baseline` üretir. Mevcut pakette
-13 test yöntemi vardır. Başarı çıktısı `Ran 13 tests` ve `OK` içerir.
+`make`, `build/scheduler_sim` ve `build/linux_baseline` üretir. İkinci haftanın
+arşivinde 13 test yöntemi vardır. Güncel dalda üçüncü hafta testleriyle birlikte
+31 yöntem çalışır; başarı çıktısı `Ran 31 tests` ve `OK` içerir.
 Derleme veya test hatası varsa sonraki adımları başarılı olmuş gibi sunmadan
 önce hata çözülmelidir. Kodu çalıştırmak için `sudo` gerekmez.
 
@@ -235,8 +238,8 @@ aktarmış olmaz. Asıl sunum dosyasını paylaşmadan önce yerel değişiklikl
 
 ## 10. WSL olmadan yalnız modeli gösterme — PowerShell
 
-Windows GCC kuruluysa model Linux olmadan derlenebilir. Ekran görüntüsündeki
-eski `src/scheduler_sim.exe` yerine aşağıdaki komut güncel kaynak koddan çıktı üretir:
+Windows GCC kuruluysa model Linux olmadan derlenebilir. Aşağıdaki komut güncel
+kaynak koddan yeni bir `build/scheduler_sim.exe` çıktısı üretir:
 
 ```powershell
 cd "C:\Users\sanli\Masaüstü\Kernel_CPU"

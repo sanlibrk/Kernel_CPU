@@ -1,19 +1,41 @@
 # Hafta 3 — Zaman çizelgesi ve parametre pilotu
 
+[Ana sayfa](../../README.md) · [Haftalık belgeler](../README.md) · [Önceki hafta](../hafta2/README.md)
+
 **Gecikme Odaklı CPU Zamanlama · 16 Kasım 2026**  
 **Burak Şanlı · Harran Üniversitesi · Bilgisayar Mühendisliği**  
 **Danışman: Prof. Dr. Dursun Akaslan**
 
-Üçüncü hafta, ikinci haftadaki C referans modelinin kararlarını gözlemlenebilir
-hâle getirmekte ve başvuruda tanımlanan sınırlı parametre pilotunu uygulamaktadır.
+Üçüncü haftanın araştırma sorusu, zaman dilimi, tercih bütçesi ve yaşlandırma
+eşiğinin kısa görevlerin yanıtını ve uzun görevlerin ilerlemesini nasıl
+etkilediğidir. İkinci haftadaki görev bazlı başlangıç/bitiş sonuçları, bu hafta
+her kararın gerekçesini ve bütçe hareketini gösteren bir zaman çizelgesiyle
+tamamlanmıştır. Başvuruda tanımlanan sınırlı parametre pilotu aynı girdiler ve
+eşleşen Round Robin (RR) referanslarıyla uygulanmıştır.
+
 **31 test yöntemi başarılı olmuş; 21 politika ve 9 zaman dilimi eşleşen RR
 referansı olmak üzere 30 model koşusu tamamlanmıştır.** Her koşunun görev
 sonuçları ve 1 ms zaman çizelgesi ayrı CSV dosyalarında saklanmıştır.
+
+Başlangıç ayarı karışık yükte ortalama ilk yanıtı 11 ms'den 3 ms'ye indirmiştir.
+Yoğun yükte ise ilk yanıt iyileşmesine toplam bekleme artışı eşlik etmiştir.
+Pilotun temel bulgusu, bir ayarın başarısının iş yüküne ve değerlendirilen
+ölçüte bağlı olduğudur. Gerçek çekirdeğe politika yükleme ve karşılaştırmalı
+Linux gecikme deneyi bu haftanın tamamlanan çıktıları arasında değildir.
 
 - [PDF sunumu — 14 slayt](Burak_Sanli_Hafta3_CPU_Zamanlama.pdf)
 - [Sunum metni](sunum_metni.md)
 - [Ham sonuçlar, ortam ve test kayıtları](../../experiments/hafta3/2026-11-16/README.md)
 - [30 koşunun sayısal özeti](../../experiments/hafta3/2026-11-16/summary.csv)
+
+### Tamamlanan çıktılar ve kanıtları
+
+| Çıktı | Doğrulanan kapsam | Kayıt |
+|---|---|---|
+| Gözlemlenebilir model | Her 1 ms aralıkta görev, seçim gerekçesi ve bütçe; iz açık/kapalıyken aynı görev sonuçları. | [C kodu](../../src/scheduler_sim.c), [iz testleri](../../tests/test_trace.py) |
+| Parametre pilotu | Üç iş yükünde yedi politika ayarı; 2, 4 ve 8 ms RR referanslarıyla toplam 30 koşu. | [Koşu özeti](../../experiments/hafta3/2026-11-16/summary.csv), [manifest](../../experiments/hafta3/2026-11-16/manifest.json) |
+| İşlevsel doğrulama | Önceki 13 teste eklenen 18 test yöntemiyle toplam 31 başarılı test. | [Test günlüğü](../../experiments/hafta3/2026-11-16/tests.txt) |
+| Entegrasyon ön kontrolü | Çekirdek yapılandırması, görünür arayüzler, araçlar ve etkin süreç yetkileri. | [Ortam kaydı](../../experiments/hafta3/2026-11-16/kernel_support.json) |
 
 ## 1. Geliştirilen bileşenler
 
@@ -32,12 +54,20 @@ kontrolleri, ortam incelemesi ve rapor üretiminde kullanılır. Mevcut
 kontrolleri çalıştırılmıştır; üçüncü haftanın parametre pilotu Linux performans
 deneyi değildir.
 
+Görev CSV'si her işin ilk çalışma ve tamamlanma sonucunu verir. İz CSV'si bu
+sonuca hangi adımlarla ulaşıldığını gösterir. `summary.csv` ise bu iki kayıt
+birbirleriyle doğrulandıktan sonra hesaplanan sınıf ortalamalarını ve RR
+farklarını içerir. Bu ayrım, sonuç tablosundaki bir değişimin görev sırasına mı,
+bütçeye mi yoksa bekleme eşiğine mi bağlı olduğunu incelemeyi sağlar.
+
 ## 2. Model ve izleme sözleşmesi
 
 Model tek CPU, tek CPU patlamalı sonlu görev kümesi ve tam sayı milisaniyeler
 kullanır. I/O, CPU göçü ve bağlam değiştirme maliyeti modellenmez. İzdeki
 `time_ms=t` satırı **[t, t+1)** model aralığıdır; gerçek duvar saati ölçümü değildir.
 İzleme açık ve kapalıyken mevcut görev sonuçları değişmez.
+
+**Zaman çizelgesi CSV alanları**
 
 | Alan | Anlamı |
 |---|---|
@@ -56,6 +86,12 @@ de çalışma mümkündür; bütçe katı bir CPU kotası değildir. Yaşlandır
 da uygulanır ve yalnız seçim anında değerlendirilir. Eşiğin aşılması tek başına
 çalışan görevi kesmez; genel bir açlık veya gecikme üst sınırı kanıtlanmamıştır.
 
+Yeni görev gelişi veya pencere yenilenmesi kendi başına çalışan görevi kesmez.
+Yeniden seçim; görev tamamlandığında, zaman dilimi bittiğinde veya hazır arka
+plan işi varken etkileşimli görevin bütçesi tükendiğinde yapılır. Böylece
+yaşlandırma eşiği ile görevin gerçekten seçildiği anın farklı olması izde
+açıklanabilir.
+
 RR izinde de eski modelin bütçe sayacı kaydedilir; **RR görev seçimi bu sayacı
 kullanmaz**. `dispatch_count` seçim sayısıdır; aynı görevin yeniden seçilmesini
 içerebilir ve gerçek bağlam değiştirme maliyeti olarak yorumlanmaz.
@@ -68,6 +104,8 @@ yazma/kapatma hataları başarısız çıkış koduyla bildirilir.
 
 Başvurudaki yedi yapılandırma kullanılmıştır. Pencere bütün koşularda 20 ms'dir;
 başlangıç ayarı P0 çevresinde her seferinde yalnız bir parametre değiştirilir.
+
+**Pilot yapılandırmaları — sabit pencere: 20 model ms**
 
 | Yapılandırma | Zaman dilimi (ms) | Tercih bütçesi (ms) | Yaşlandırma eşiği (ms) |
 |---|---:|---:|---:|
@@ -109,7 +147,9 @@ birimlerin tamamı model ms'dir ve gösterim üç ondalığa yuvarlanmıştır.
 
 ## 5. Karışık iş yükü sonuçları
 
-| Ayar | Eşleşen RR ilk yanıtı | Politika ilk yanıtı | Politika − RR |
+**Etkileşimli görevlerin ortalama ilk yanıtı — model ms**
+
+| Ayar | Eşleşen RR (ms) | Politika (ms) | Politika − RR (ms) |
 |---|---:|---:|---:|
 | P0 | 11 | 3 | −8 |
 | P1 | 5 | 1 | −4 |
@@ -127,9 +167,14 @@ küçültmek her koşulda kısa görev gecikmesini azaltmamaktadır.
 
 ![Karışık yükte eşleşen RR ve politika](grafikler/mixed.png)
 
+*Şekil 1. Karışık iş yükünde her ayarın aynı zaman dilimli RR referansıyla
+karşılaştırılması; ortalama ilk yanıt ve toplam bekleme.*
+
 ## 6. Yoğun etkileşimli iş yükü sonuçları
 
-| Ayar | RR ilk yanıtı | Politika ilk yanıtı | RR toplam bekleme | Politika toplam bekleme |
+**Etkileşimli görevlerin ortalama ilk yanıtı ve toplam beklemesi — model ms**
+
+| Ayar | RR yanıtı (ms) | Politika yanıtı (ms) | RR bekleme (ms) | Politika bekleme (ms) |
 |---|---:|---:|---:|---:|
 | P0 | 31,333 | 19,333 | 252,667 | 303,833 |
 | P1 | 15,167 | 15,083 | 260,833 | 286,417 |
@@ -152,6 +197,9 @@ genel işlem hacmi kazancı olarak yorumlanmaz.
 
 ![Yoğun yükte ilk yanıt ve toplam bekleme](grafikler/interactive_pressure.png)
 
+*Şekil 2. Yoğun etkileşimli iş yükünde ilk yanıt ve toplam bekleme. Her ayar
+kendi zaman dilimiyle eşleşen RR sonucuyla karşılaştırılır.*
+
 ## 7. Yalnız arka plan ve iz örneği
 
 Yalnız arka plan yükünde yedi politika ayarının görev bazındaki sonuçları kendi
@@ -161,10 +209,13 @@ ve pilot ayarlarının beklenmeyen bir fark oluşturmadığını gösterir.
 
 Karışık P0 yükünün ilk 40 ms'sinde görev seçimi ve kalan bütçe birlikte
 görselleştirilmiştir. Pencere başlangıçları 0 ve 20 ms'dir. Bütçe grafiği pencere
-yenilemesinden sonraki, çalışma öncesi değeri gösterir; gerçek kayıt alanları üstteki sözleşmeyle
-tanımlanmıştır.
+yenilemesinden sonraki, çalışma öncesi değeri gösterir; gerçek kayıt alanları
+üstteki sözleşmeyle tanımlanmıştır.
 
 ![İlk 40 ms görev ve bütçe çizelgesi](grafikler/trace.png)
+
+*Şekil 3. Karışık P0 koşusunun ilk 40 model ms'sinde görev çalışması ve tercih
+bütçesi. Çalışma öncesi bütçe ile görev seçimi aynı zaman eksenindedir.*
 
 ## 8. Test sonuçları
 
@@ -185,8 +236,9 @@ Tam çıktı: [tests.txt](../../experiments/hafta3/2026-11-16/tests.txt).
 
 ## 9. Çekirdek entegrasyonuna hazırlık
 
-Salt okunur ön kontrol bu bulut sürecinde Linux 6.18.57, GCC 14.2.0 ve izinli
-CPU kümesi 0–4 kaydetmiştir. `sched_ext/state` ve `btf/vmlinux` arayüzleri
+16 Kasım 2026 tarihli salt okunur ön kontrol, deneyin alındığı bulut sürecinde
+Linux 6.18.57, GCC 14.2.0 ve izinli CPU kümesi 0–4 kaydetmiştir.
+`sched_ext/state` ve `btf/vmlinux` arayüzleri
 görünmemektedir. Okunabilen `/proc/config.gz` içinde BPF ve BPF_SYSCALL `y`,
 BPF_JIT ve DEBUG_INFO_BTF `n` olarak kayıtlıdır. SCHED_CLASS_EXT seçeneğinin
 değeri kayıtta bulunmadığından bilinmiyor olarak bırakılmıştır.
@@ -263,3 +315,5 @@ tamamını temsil etmez, dosya karmaları çalıştırılan kaynakları tanımla
 Parametreler henüz genel optimum olarak seçilmemiştir. Çekirdek uygulaması ve
 gerçek karşılaştırmalı gecikme–ilerleme deneyleri sonraki aşamalardır;
 TÜBİTAK başvurusunda planlanan ana deneylerin yapılmış olduğu ileri sürülmez.
+
+[Önceki hafta: prototip ve başlangıç ölçümleri](../hafta2/README.md) · [Tüm haftalar](../README.md) · [Kod rehberi](../kod_rehberi.md)

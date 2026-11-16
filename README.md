@@ -1,65 +1,120 @@
 # Gecikme Odaklı CPU Zamanlama
 
-**Burak Şanlı · Harran Üniversitesi · Bilgisayar Mühendisliği**
+**CPU zamanlama politikası geliştirme ve deneysel değerlendirme üzerine bireysel bitirme projesi**
+
+**Yürütücü:** Burak Şanlı · 210504018
+
+**Kurum:** Harran Üniversitesi · Bilgisayar Mühendisliği
+
 **Danışman:** Prof. Dr. Dursun Akaslan
 
-CPU yoğun arka plan işleriyle birlikte çalışan kısa ve etkileşimli görevler için
-gecikme–ilerleme dengesini inceleyen bireysel bitirme projesidir. Çalışma,
-sınırlı tercih bütçesi ve bekleme süresine dayalı görev seçimini kontrollü
-zamanlama deneyleriyle değerlendirmektedir.
+[Haftalık belgeler](docs/README.md) · [Kod ve deney rehberi](docs/kod_rehberi.md) · [Deney arşivi](experiments/README.md) · [TÜBİTAK 2209-A](docs/basvuru/2209a/README.md)
 
-## Başvuru ve sunumlar
+## Araştırma odağı
 
-| Belge | Dosyalar |
-|---|---|
-| TÜBİTAK 2209-A araştırma önerisi | [Word](https://raw.githubusercontent.com/sanlibrk/Kernel_CPU/main/docs/basvuru/2209a/2209A_Burak_Sanli_Arastirma_Onerisi.docx) · [PDF](docs/basvuru/2209a/2209A_Burak_Sanli_Arastirma_Onerisi.pdf) |
-| [Hafta 1 — Konu seçimi](docs/hafta1/README.md) | [PDF](docs/hafta1/Burak_Sanli_210504018_BitirmeProjesi_1_KonuSecimi.pdf) |
-| [Hafta 2 — Prototip ve başlangıç ölçümleri](docs/hafta2/README.md) | [PDF](docs/hafta2/Burak_Sanli_Hafta2_CPU_Zamanlama.pdf) |
-| [Hafta 3 — Zaman çizelgesi ve parametre pilotu](docs/hafta3/README.md) | [Rapor](docs/hafta3/README.md) · [PDF](docs/hafta3/Burak_Sanli_Hafta3_CPU_Zamanlama.pdf) |
+CPU yoğun arka plan işleriyle birlikte çalışan kısa ve etkileşimli görevler,
+işlemciye erişmek için bekleyebilir. Bu proje, kısa görevlerin yanıt süresini
+azaltmaya çalışırken uzun işlerin ilerlemesini koruyan bir zamanlama politikasını
+geliştirmeyi ve hangi yüklerde yararlı veya yetersiz olduğunu açıklamayı amaçlar.
 
-## Uygulama
+Referans politika, sınırlı etkileşimli tercih bütçesini son hazır kuyruğa girişten
+beri beklemeye dayalı yaşlandırmayla birleştirir. C modeli kuralların davranışını
+incelemek için kullanılır; gerçek Linux süreç ölçümleri ayrı değerlendirilir.
+Linux üzerinde özel politika yüklenmesi ve karşılaştırmalı çekirdek deneyleri
+sonraki geliştirme aşamasıdır.
 
-| Bileşen | İşlev |
-|---|---|
-| [scheduler_sim.c](src/scheduler_sim.c) | Tek CPU modelinde Round Robin ve bütçe/yaşlandırma politikasının karşılaştırılması. |
-| [linux_baseline.c](src/linux_baseline.c) | Mevcut Linux zamanlayıcısı altında periyodik kısa işlerin uyanma gecikmesinin ölçülmesi. |
-| [run_experiments.py](scripts/run_experiments.py) | Testlerin ve deneylerin çalıştırılması; ham sonuçların ve ortam bilgilerinin kaydedilmesi. |
-| [test_scheduling.py](tests/test_scheduling.py) | Zamanlama davranışı, süre muhasebesi, girdi doğrulaması ve Linux ölçüm kontrolleri. |
-| [run_week3.py](scripts/run_week3.py) | 21 politika ve aynı zaman dilimleriyle 9 RR referansı; ham iz doğrulaması ve parametre pilotu. |
-| [check_kernel_support.py](scripts/check_kernel_support.py) | Çekirdek, araç ve yetkilerin salt okunur ön kontrolü. |
+## Haftalık gelişim ve sunumlar
 
-Mevcut prototip ve analiz araçları 31 test yöntemiyle doğrulanmıştır. Üçüncü
-haftada görev/bütçe zaman çizelgesi ve 30 koşuluk parametre pilotu tamamlanmıştır.
-İkinci haftanın gerçek Linux başlangıç ölçümleri ayrı arşivlenmiştir. Özel
-politikanın `sched_ext` üzerinden çekirdek entegrasyonu sonraki geliştirme
-aşamasıdır; yükleme ve geri dönüş henüz doğrulanmamıştır.
+Hafta başlıkları ayrıntılı açıklamayı açar. PDF bağlantıları aynı çalışmanın
+sunumuna, veri bağlantıları sonuçların dayandığı kayıtlara götürür.
 
-## Çalıştırma
+| Hafta / çalışma | İçerik ve tamamlanan çıktı | Sunum / kayıt |
+|---|---|---|
+| [Hafta 1 — Konu seçimi ve problem tanımı](docs/hafta1/README.md) | Araştırma sorusu, Linux altyapısının rolü, politika fikri, kapsam ve değerlendirme planı. | [PDF · 18 sayfa](docs/hafta1/Burak_Sanli_210504018_BitirmeProjesi_1_KonuSecimi.pdf) |
+| [Hafta 2 — Prototip ve başlangıç ölçümleri](docs/hafta2/README.md) | C modeli, gerçek Linux ölçüm programı, 13 tarihsel test ve ilk karşılaştırmalı model sonuçları. | [PDF · 18 slayt](docs/hafta2/Burak_Sanli_Hafta2_CPU_Zamanlama.pdf) · [Veriler](experiments/hafta2/2026-11-05/README.md) |
+| [Hafta 3 — Zaman çizelgesi ve parametre pilotu](docs/hafta3/README.md) | Karar/bütçe izi, 31 test, 21 politika koşusu ve aynı zaman dilimleriyle 9 RR referansı. | [PDF · 14 slayt](docs/hafta3/Burak_Sanli_Hafta3_CPU_Zamanlama.pdf) · [Veriler](experiments/hafta3/2026-11-16/README.md) |
+| [TÜBİTAK 2209-A araştırma önerisi](docs/basvuru/2209a/README.md) | Bireysel CPU zamanlama araştırmasının bilimsel önerisi ve çalışma planı. | [Word](https://raw.githubusercontent.com/sanlibrk/Kernel_CPU/main/docs/basvuru/2209a/2209A_Burak_Sanli_Arastirma_Onerisi.docx) · [PDF](docs/basvuru/2209a/2209A_Burak_Sanli_Arastirma_Onerisi.pdf) |
 
-Linux veya Windows üzerinde Ubuntu/WSL; C11 destekli GCC, GNU Make ve Python
-3.10+ gereklidir. Komutlar proje kökünde çalıştırılır:
+## Doğrulanmış geliştirme durumu
+
+Son kayıtlı geliştirme aşaması **16 Kasım 2026, Hafta 3**'tür.
+
+| Bileşen | Doğrulanan durum | Kanıt |
+|---|---|---|
+| Tek CPU referans modeli | RR ile bütçe/yaşlandırma politikasının görev bazında karşılaştırılması; isteğe bağlı 1 ms karar izi. | [C kaynak kodu](src/scheduler_sim.c) |
+| Otomatik doğrulama | 31 test yöntemi başarılı; başarısız veya atlanan test yok. | [Test günlüğü](experiments/hafta3/2026-11-16/tests.txt) |
+| Parametre pilotu | Üç iş yükünde 21 politika ve zaman dilimi eşleşen 9 RR koşusu; 30 iz için CPU/bütçe muhasebesi doğrulaması. | [Özet CSV](experiments/hafta3/2026-11-16/summary.csv) · [Manifest](experiments/hafta3/2026-11-16/manifest.json) |
+| Gerçek Linux başlangıç ölçümü | İlk bulut deneyinde altı SCHED_OTHER koşusu ve toplam 240 kısa iş gözlemi. | [İlk deney grubu](experiments/hafta2/2026-11-05/README.md) |
+| Yerel Ubuntu/WSL doğrulaması | 9 Kasım terminal kaydı; yerel gözlemler bulut ölçümlerinden ayrı tutulur. | [Yerel kayıt](experiments/hafta2/2026-11-09-wsl/README.md) |
+| Çekirdek entegrasyonu | Ortam ön kontrolü kayıtlı; özel politika yükleme ve geri dönüş henüz doğrulanmadı. | [Ön kontrol](experiments/hafta3/2026-11-16/kernel_support.json) |
+
+P0 başlangıç ayarında karışık model yükünün ortalama ilk yanıtı RR'de 11 ms,
+politikada 3 ms'dir. Yoğun etkileşimli yükte ilk yanıt azalırken toplam bekleme
+252,667 ms'den 303,833 ms'ye yükselir. Üçüncü haftadaki P6 ayarı aynı yoğun yükte
+iki ölçütte de RR'den kötüdür. Bu sonuçlar, gecikme ve ilerlemenin birlikte
+değerlendirilmesi gerektiğini gösterir; Linux'ta ölçülmüş politika kazancı değildir.
+
+## Hızlı başlangıç
+
+Tam derleme ve test akışı için **Linux veya Windows üzerinde Ubuntu/WSL**,
+C11 destekli GCC, GNU Make ve Python 3.10+ gerekir. Windows PowerShell'den
+Ubuntu'ya `wsl -d Ubuntu` ile geçilir; dağıtım adı kurulu adla aynı olmalıdır.
+
+Ubuntu/Debian üzerinde ilk araç kurulumu:
 
 ```bash
+sudo apt update
+sudo apt install -y build-essential python3 python3-venv git tzdata
+```
+
+İlk kez kopyalama ve çalıştırma:
+
+```bash
+git clone https://github.com/sanlibrk/Kernel_CPU.git
+cd Kernel_CPU
 make
 make test
 make week3
-make kernel-check
 ```
 
-`make week3`, 21 politika koşusu ve zaman dilimi eşleşen 9 RR referansı üretir;
-sonuçları her çalıştırmada `results/hafta3/` altında yeni bir klasöre kaydeder.
-`make kernel-check` ortamı inceler, politika yüklemez. İkinci haftanın deney
-protokolü `make experiment` ile çalıştırılabilir: altı model ve altı Linux koşusu,
-Linux koşularında toplam 240 gözlem. Bütün model süreleri gerçek Linux
-gecikmelerinden ayrı değerlendirilir.
+Depo zaten bilgisayardaysa mevcut proje klasöründe `git status --short` ve
+`git pull --ff-only` ile güncellenir. Windows/WSL geçişi ve ayrıntılı gösterim
+komutları [çalıştırma rehberinde](docs/hafta2/calistirma_ve_canli_gosterim.md),
+güncel pilot ve izleme komutları [üçüncü hafta raporunda](docs/hafta3/README.md)
+yer alır. VS Code'da `Kernel_CPU` klasörü veya
+[`Kernel_CPU.code-workspace`](Kernel_CPU.code-workspace) açılabilir.
 
-## Teknik belgeler
+## Komutların ürettiği çıktılar
 
-- [Kod rehberi](docs/kod_rehberi.md)
-- [Deney yöntemi ve sonuçları](docs/hafta2/deney_sonuclari.md)
-- [Çalıştırma ve canlı gösterim](docs/hafta2/calistirma_ve_canli_gosterim.md)
-- [Haftalık belgeler](docs/README.md)
-- [Arşivlenmiş deney verileri](experiments/hafta2/2026-11-05)
-- [Yerel Ubuntu/WSL doğrulaması](experiments/hafta2/2026-11-09-wsl)
-- [Hafta 3: teknik rapor, komutlar ve parametre sonuçları](docs/hafta3/README.md)
-- [Hafta 3: doğrulanmış ham izler ve ortam kaydı](experiments/hafta3/2026-11-16)
+| Komut | İşlev | Çıktı |
+|---|---|---|
+| `make` | İki C programını derler. | `build/scheduler_sim`, `build/linux_baseline` |
+| `make test` | Model, iz, analiz ve gerçek süreç kontrollerini yürütür. | Terminalde test sonuçları; güncel takım 31 test yöntemi içerir. |
+| `make week3` | Yedi ayarın sınırlı model pilotunu çalıştırır. | `results/hafta3/<yeni-zaman-damgası>/` altında görev/iz CSV'leri, özet ve manifest. |
+| `make kernel-check` | Çekirdek arayüzlerini, araçları ve süreç yetkilerini inceler. | Terminalde JSON ön kontrolü; politika yüklemez. |
+| `make experiment` | İkinci haftanın deney protokolünü yeniden çalıştırır. | Yeni `results/week2-.../` klasöründe altı model, altı Linux koşusu ve test kaydı. |
+| `make presentation` | İkinci hafta sunumunu tarihsel arşivden üretir. | İkinci hafta PDF'si ve grafikleri. |
+| `make presentation-week3` | Üçüncü hafta sunumunu tarihsel arşivden üretir. | Üçüncü hafta PDF'si ve grafikleri. |
+
+PDF üreticileri için ek Python paketleri gerekir; kurulum
+[kod ve deney rehberinde](docs/kod_rehberi.md#6-sunumların-yeniden-üretilmesi) açıklanır.
+Hazır PDF'leri okumak için bu paketler gerekli değildir.
+
+## Depo düzeni ve sonuçların izlenebilirliği
+
+```text
+src/          C modeli ve gerçek Linux ölçüm programı
+tests/        Model, iz ve analiz doğrulaması
+workloads/    Sürümlendirilmiş CSV görev kümeleri
+scripts/      Deney, ön kontrol ve PDF üretim araçları
+docs/         Haftalık raporlar, sunumlar ve araştırma önerisi
+experiments/  İncelenmiş, tarihli ham deney arşivleri
+build/        Yerel derleme çıktıları; Git dışında
+results/      Yeni yerel deney sonuçları; Git dışında
+```
+
+Deneyler; görev bazında sonuçlar, komutlar, parametreler, ortam bilgileri,
+test günlükleri ve SHA-256 kayıtlarıyla belgelenir. Yeni sonuçlar `results/`
+altında oluşur; GitHub'daki tarihsel arşivler kendiliğinden güncellenmez.
+Dosyalar ve teknik kavramlar için [kod ve deney rehberi](docs/kod_rehberi.md),
+haftaların amaç–yöntem–sonuç ilişkisi için [belge dizini](docs/README.md) kullanılır.

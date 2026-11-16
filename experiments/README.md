@@ -1,0 +1,43 @@
+# Deney arşivi
+
+[Proje ana sayfası](../README.md) · [Haftalık raporlar](../docs/README.md) · [Kod ve deney rehberi](../docs/kod_rehberi.md)
+
+Bu dizin yayımlanan sonuçların ham verilerini, ortam bilgilerini ve doğrulama
+kayıtlarını tarihli gruplar altında saklar. Model sonuçları ile gerçek Linux
+gözlemleri ayrı veri gruplarıdır.
+
+| Tarih / kayıt | Kapsam | Kanıt türü | Değerlendirme |
+|---|---|---|---|
+| [5 Kasım 2026 · Hafta 2](hafta2/2026-11-05/README.md) | Altı model ve altı gerçek Linux koşusu; 240 kısa iş gözlemi; 13 tarihsel test. | Ham CSV/JSON, özet, test günlüğü ve SHA-256 listesi. | [Deney raporu](../docs/hafta2/deney_sonuclari.md) |
+| [9 Kasım 2026 · Yerel Ubuntu/WSL](hafta2/2026-11-09-wsl/README.md) | Yürütücünün terminal kaydı; ayrı 40'ar gözlemli iki başlangıç ölçümü ve tam deney grubunun başarı bildirimi. | Terminal çıktısı ve yapılandırılmış kayıt; bildirilen tam grubun ham CSV/JSON dosyaları bu arşivde yoktur. | [Yerel doğrulama açıklaması](hafta2/2026-11-09-wsl/README.md) |
+| [16 Kasım 2026 · Hafta 3](hafta3/2026-11-16/README.md) | 21 politika ve zaman dilimi eşleşen 9 RR koşusu; 31 test; çekirdek ön kontrolü. | 30 görev CSV'si, 30 iz CSV'si, özet, manifest, test ve ortam kayıtları. | [Parametre pilotu raporu](../docs/hafta3/README.md) |
+
+## Verilerin anlamı
+
+**Model kayıtları**, tanımlı CSV görev kümelerinin 1 ms adımlı tek CPU
+benzetimindeki davranışıdır. Aynı girdinin deterministik tekrarı bağımsız
+istatistiksel örnek oluşturmaz.
+
+**Gerçek Linux kayıtları**, mevcut SCHED_OTHER altında çalışan süreçlerin
+gözlemidir. Özel zamanlama politikasının çekirdek üzerinde kazancını ölçmez.
+Bulut ve kişisel Ubuntu/WSL ortamları birbirine karıştırılmaz.
+
+**Ön kontrol**, süreçten görülen arayüz, yapılandırma, araç ve yetki bilgisidir.
+Politika yükleme veya varsayılan zamanlamaya geri dönüş deneyi değildir.
+
+## Bütünlük ve yeniden üretim
+
+İlk deney grubu için proje kökünde:
+
+```bash
+(cd experiments/hafta2/2026-11-05 && sha256sum -c sha256sums.txt)
+```
+
+Üçüncü hafta manifesti, görev/iz çıktılarının ve özetin SHA-256 değerlerini
+kaydeder. PDF üreticisi bu ham çıktı karmalarını doğrulayarak arşivi okur.
+Kaynak dosya karmaları da koşu sırasında kullanılan geliştirme ağacını tanımlar.
+Dosya karması, deneyin bütün bilimsel varsayımlarının doğrulandığı anlamına gelmez.
+
+Yeni koşular proje kökünde `make week3` veya `make experiment` ile `results/`
+altına üretilir. Kayıtlı arşivler bu komutlarla güncellenmez. Komutlar ve yöntem
+ayrıntıları [kod ve deney rehberinde](../docs/kod_rehberi.md) bulunur.

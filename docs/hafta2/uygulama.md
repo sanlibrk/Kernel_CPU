@@ -1,9 +1,15 @@
 # İkinci hafta uygulamasının teknik açıklaması
 
+[Hafta 2](README.md) · [Ana sayfa](../../README.md) · [Hafta 3 geliştirmeleri](../hafta3/README.md)
+
 Bu belge, CPU yönetimi ve süreç zamanlama çalışmasının ilk uygulamasındaki
 programları, veri biçimlerini, deney düzenini ve doğrulama sınırlarını açıklar.
 Kodda uygulanmış davranışlar ile ileride çekirdek entegrasyonu gerektiren
 özellikler birbirinden ayrılır.
+
+Buradaki algoritma ve 13 testlik paket ikinci haftanın kapsamını tanımlar.
+Güncel kaynakta bulunan `--trace` seçeneği ve genişleyen test/parametre pilotu,
+[üçüncü hafta raporunda](../hafta3/README.md) açıklanmıştır.
 
 ## 1. Kapsam ve bileşenler
 
@@ -390,7 +396,8 @@ durumların sınırı veya genel bir gecikme garantisi değildir.
 
 ## 5. Otomatik testlerin kapsamı
 
-Test paketi 11 model ve 2 gerçek Linux test yöntemi içerir. Bazı yöntemler farklı
+İkinci haftanın test paketi 11 model ve 2 gerçek Linux test yöntemi içerir.
+Bazı yöntemler farklı
 girdiler üzerinde alt testler yürütür; bunlar ayrı üst seviye test sayısı değildir.
 
 | Test | Kontrol edilen özellik |
@@ -517,7 +524,9 @@ Bu hedef için isteğe bağlı ReportLab 4.4.9 ve Matplotlib 3.10.8 kullanılır
 bağımlılıklar `requirements-presentation.txt` içinde belirtilmiştir. Fontlar
 Matplotlib ile gelen DejaVu ailesinden alınır. Yalnızca PDF'i okumak veya C
 uygulamasını derleyip test etmek için bu ek bağımlılıklar gerekli değildir.
-Kurulum ve yeniden üretim komutları [ana sayfada](../../README.md) yer almaktadır.
+Kurulum ve yeniden üretim komutları
+[çalıştırma belgesinde](calistirma_ve_canli_gosterim.md#9-pdf-ve-konuşma-metnini-açma--powershell)
+yer almaktadır.
 
 Üretici, test/örnek sayısı ve kullanılan JSON kayıtlarının bazı alanları için
 tutarlılık kontrolleri yapar. Bu kontroller arşivin bütünlük dosyasının yerini

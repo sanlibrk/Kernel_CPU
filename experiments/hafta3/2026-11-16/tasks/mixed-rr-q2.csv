@@ -1,0 +1,12 @@
+id,class,arrival_ms,burst_ms,start_ms,finish_ms,response_ms,waiting_ms,turnaround_ms
+1,background,0,120,0,372,0,252,372
+2,background,0,120,2,374,2,254,374
+3,background,0,120,4,376,4,256,376
+4,interactive,5,2,10,12,5,5,7
+5,interactive,15,2,20,22,5,5,7
+6,interactive,25,2,30,32,5,5,7
+7,interactive,35,2,40,42,5,5,7
+8,interactive,45,2,50,52,5,5,7
+9,interactive,55,2,60,62,5,5,7
+10,interactive,65,2,70,72,5,5,7
+11,interactive,75,2,80,82,5,5,7

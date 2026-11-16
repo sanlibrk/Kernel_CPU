@@ -102,7 +102,8 @@ static void admit(int now, unsigned long *sequence)
     }
 }
 
-static int choose(int now, int custom, int budget, int aging)
+static int choose(int now, int custom, int budget, int aging,
+                  const char **reason)
 {
     int oldest = -1, preferred = -1, fallback = -1, has_background = 0;
     for (int i = 0; i < count; ++i) {
@@ -115,22 +116,60 @@ static int choose(int now, int custom, int budget, int aging)
              (t->ready_since == tasks[oldest].ready_since &&
               t->ticket < tasks[oldest].ticket))) oldest = i;
     }
-    if (!custom) return fallback;
+    if (!custom) {
+        *reason = fallback >= 0 ? "rr" : "idle";
+        return fallback;
+    }
     /* Aging overrides preference/budget. This is not a hard latency bound. */
-    if (oldest >= 0) return oldest;
+    if (oldest >= 0) {
+        *reason = "aging";
+        return oldest;
+    }
     for (int i = 0; i < count; ++i) {
         if (!ready(i, now)) continue;
         int wanted = budget > 0 || !has_background;
         if (tasks[i].interactive != wanted) continue;
         if (preferred < 0 || tasks[i].ticket < tasks[preferred].ticket) preferred = i;
     }
-    return preferred >= 0 ? preferred : fallback;
+    if (preferred >= 0) {
+        *reason = tasks[preferred].interactive ? "interactive" : "background_budget";
+        return preferred;
+    }
+    *reason = fallback >= 0 ? "fifo" : "idle";
+    return fallback;
+}
+
+/* Optional observer: each row describes [now, now + 1), never wall time.
+ * Output is exclusive-create so an input, alias, or prior result is not lost.
+ */
+static FILE *open_trace(const char *path)
+{
+    if (!path) return NULL;
+    FILE *f = fopen(path, "wx");
+    if (!f) fail("cannot create trace (path must be new and writable)");
+    if (fputs("time_ms,task_id,class,reason,budget_before_ms,budget_after_ms,"
+              "remaining_ms,ready_wait_ms,window_index,window_reset,dispatched\n",
+              f) == EOF) fail("trace write failed");
+    return f;
+}
+
+static void trace_step(FILE *f, int now, const Task *task, const char *reason,
+                       int before, int after, int wait, int window, int reset,
+                       int dispatched)
+{
+    if (!f) return;
+    if (fprintf(f, "%d,%d,%s,%s,%d,%d,%d,%d,%d,%d,%d\n", now,
+                task ? task->id : 0,
+                task ? (task->interactive ? "interactive" : "background") : "idle",
+                reason, before, after, task ? task->remaining : 0, wait,
+                now / window, reset, dispatched) < 0)
+        fail("trace write failed");
 }
 
 int main(int argc, char **argv)
 {
     int custom = 1, quantum = 4, window = 20, limit = 8, aging = 20;
-    const char *path = NULL;
+    const char *path = NULL, *trace_path = NULL;
     for (int i = 1; i < argc; ++i) {
         if (!strcmp(argv[i], "--policy") && i + 1 < argc) {
             const char *v = argv[++i];
@@ -145,17 +184,23 @@ int main(int argc, char **argv)
             limit = number(argv[++i], 1);
         else if (!strcmp(argv[i], "--aging") && i + 1 < argc)
             aging = number(argv[++i], 1);
+        else if (!strcmp(argv[i], "--trace") && i + 1 < argc)
+            trace_path = argv[++i];
         else if (argv[i][0] != '-' && !path) path = argv[i];
         else fail("usage: scheduler_sim [--policy rr|interactive] [--quantum N] "
-                  "[--window N] [--budget N] [--aging N] workload.csv");
+                  "[--window N] [--budget N] [--aging N] [--trace PATH] workload.csv");
     }
     if (!path) fail("workload path required");
     if (limit > window) fail("budget cannot exceed window");
     load(path);
+    FILE *trace = open_trace(trace_path);
     int now = 0, done = 0, current = -1, left = 0, budget = limit;
     unsigned long sequence = 0;
     while (done < count) {
-        if (now % window == 0) budget = limit;
+        int window_reset = now % window == 0;
+        if (window_reset) budget = limit;
+        int budget_before = budget, dispatched = 0, ready_wait = 0;
+        const char *reason = "continue";
         admit(now, &sequence);
         int background_ready = 0;
         for (int i = 0; i < count; ++i)
@@ -168,15 +213,26 @@ int main(int argc, char **argv)
             current = -1;
         }
         if (current < 0) {
-            current = choose(now, custom, budget, aging);
+            current = choose(now, custom, budget, aging, &reason);
             left = quantum;
+            if (current >= 0) {
+                dispatched = 1;
+                ready_wait = now - tasks[current].ready_since;
+            }
         }
-        if (current < 0) { ++now; continue; }
+        if (current < 0) {
+            trace_step(trace, now, NULL, "idle", budget_before, budget, 0,
+                       window, window_reset, 0);
+            ++now;
+            continue;
+        }
         Task *t = &tasks[current];
         if (t->start < 0) t->start = now;
         --t->remaining;
         --left;
         if (t->interactive && budget > 0) --budget;
+        trace_step(trace, now, t, reason, budget_before, budget, ready_wait,
+                   window, window_reset, dispatched);
         ++now;
         if (!t->remaining) {
             t->finish = now;
@@ -184,6 +240,7 @@ int main(int argc, char **argv)
             current = -1;
         }
     }
+    if (trace && fclose(trace) == EOF) fail("trace close failed");
     puts("id,class,arrival_ms,burst_ms,start_ms,finish_ms,response_ms,waiting_ms,turnaround_ms");
     for (int i = 0; i < count; ++i) {
         Task *t = &tasks[i];

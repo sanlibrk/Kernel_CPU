@@ -13,9 +13,9 @@ zamanlama deneyleriyle değerlendirmektedir.
 | Belge | Dosyalar |
 |---|---|
 | TÜBİTAK 2209-A araştırma önerisi | [Word](https://raw.githubusercontent.com/sanlibrk/Kernel_CPU/main/docs/basvuru/2209a/2209A_Burak_Sanli_Arastirma_Onerisi.docx) · [PDF](docs/basvuru/2209a/2209A_Burak_Sanli_Arastirma_Onerisi.pdf) |
-| Hafta 1 — Konu seçimi | [PDF](docs/hafta1/Burak_Sanli_210504018_BitirmeProjesi_1_KonuSecimi.pdf) |
-| Hafta 2 — Prototip ve başlangıç ölçümleri | [PDF](docs/hafta2/Burak_Sanli_Hafta2_CPU_Zamanlama.pdf) |
-| Hafta 3 — Zaman çizelgesi ve parametre pilotu | [Rapor](docs/hafta3/README.md) · [PDF](docs/hafta3/Burak_Sanli_Hafta3_CPU_Zamanlama.pdf) |
+| [Hafta 1 — Konu seçimi](docs/hafta1/README.md) | [PDF](docs/hafta1/Burak_Sanli_210504018_BitirmeProjesi_1_KonuSecimi.pdf) |
+| [Hafta 2 — Prototip ve başlangıç ölçümleri](docs/hafta2/README.md) | [PDF](docs/hafta2/Burak_Sanli_Hafta2_CPU_Zamanlama.pdf) |
+| [Hafta 3 — Zaman çizelgesi ve parametre pilotu](docs/hafta3/README.md) | [Rapor](docs/hafta3/README.md) · [PDF](docs/hafta3/Burak_Sanli_Hafta3_CPU_Zamanlama.pdf) |
 
 ## Uygulama
 

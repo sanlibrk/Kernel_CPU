@@ -26,11 +26,12 @@ sunum kaydı; kaynak kod ve ham veriler uygulamanın ve sonuçların kanıtıdı
 | [Hafta 7](hafta7/README.md) | İP2: üç yük ailesinde ayrı kalibrasyon ve sınama, 84 koşu; hiçbir aday üç eşiği birden karşılamadı. | [Akademik rapor PDF](hafta7/Burak_Sanli_Hafta7_Teknik_Rapor.pdf) | [Sunum PDF](hafta7/Burak_Sanli_Hafta7_CPU_Zamanlama.pdf) · [Sunum metni](hafta7/sunum_metni.md) |
 | [Hafta 8](hafta8/README.md) | 150 stres koşusu ve 30 değişmezlik kontrolü; P0 yalnız çekirdek başlangıç referansı olarak devredildi. | [Akademik rapor PDF](hafta8/Burak_Sanli_Hafta8_Teknik_Rapor.pdf) | [Sunum PDF](hafta8/Burak_Sanli_Hafta8_CPU_Zamanlama.pdf) · [Sunum metni](hafta8/sunum_metni.md) |
 | [Hafta 9](hafta9/README.md) | İP3 başlangıcı: ayrı QEMU konuğunda iki soğuk açılışta altı yükleme ve normal geri dönüş, 18 test işi tamamlandı. | [Akademik rapor PDF](hafta9/Burak_Sanli_Hafta9_Teknik_Rapor.pdf) | [Sunum PDF](hafta9/Burak_Sanli_Hafta9_CPU_Zamanlama.pdf) · [Sunum metni](hafta9/sunum_metni.md) |
+| [Hafta 10](hafta10/README.md) | İP3: KILL kontrolü, aynı PID ile varsayılana dönüş ve tekrar bağlanma. | [Akademik rapor PDF](hafta10/Burak_Sanli_Hafta10_Teknik_Rapor.pdf) | [Sunum PDF](hafta10/Burak_Sanli_Hafta10_CPU_Zamanlama.pdf) · [Sunum metni](hafta10/sunum_metni.md) |
 
 Birinci haftanın özgün PDF'si konu seçimini belgeler. Sonraki haftalarda alınan
 sayısal sonuçlar ilk haftaya ait bulgular olarak sunulmaz. İkinci haftanın
 13 testi ve üçüncü haftanın 31 testi tarihsel kayıtlardır; güncel `make test`
-komutu 75 test yöntemi çalıştırır.
+komutu 82 test yöntemi çalıştırır.
 
 ## 2. Teknik içeriğe erişim
 

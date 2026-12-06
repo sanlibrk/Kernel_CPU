@@ -1,0 +1,14 @@
+Debian clang version 19.1.7 (3+b1)
+bpftool v7.5.0
+using libbpf v1.5
+features:
+gcc (Debian 14.2.0-19) 14.2.0
+2e3746922479e46934a032f38d84016881aca2f1653b269e75bf10c7566e7888  LAB/linux-7.0/tools/sched_ext/build/include/vmlinux.h
++ LAB/llvm/usr/lib/llvm-19/bin/clang -target bpf -mcpu=v3 -D__TARGET_ARCH_x86 -O2 -g -Wall -Werror -Wno-missing-declarations -ILAB/linux-7.0/tools/sched_ext/build/include -ILAB/linux-7.0/tools/sched_ext/include -ISOURCE/src/hafta9 -c SOURCE/src/hafta9/kcpu_p0.bpf.c -o BUILD/kcpu_p0.bpf.o
++ LAB/llvm/usr/sbin/bpftool gen skeleton BUILD/kcpu_p0.bpf.o name kcpu_p0
++ gcc -g -O2 -std=gnu11 -Wall -Wextra -Werror -Wno-unused-parameter -Wno-sign-compare -IBUILD -ILAB/linux-7.0/tools/sched_ext/build/include -ILAB/linux-7.0/tools/sched_ext/include -ILAB/linux-7.0/tools/include/uapi SOURCE/src/hafta9/kcpu_p0.c LAB/linux-7.0/tools/sched_ext/build/obj/libbpf/libbpf.a -l:libelf.so.1 -lz -lpthread -o BUILD/kcpu_p0
++ gcc -static -g -O2 -std=c11 -Wall -Wextra -Werror SOURCE/src/hafta9/guest_probe.c -o BUILD/guest_probe
++ sha256sum BUILD/kcpu_p0.bpf.o BUILD/kcpu_p0 BUILD/guest_probe
+c55d35c12655f2ad3e7528fd0347643f5ddc60fd6c93b13ba8ddfc6f908cd288  BUILD/kcpu_p0.bpf.o
+8fb9351853a0d7f2d6143b317a3f43d4d38d0f8328301e7e206477d4a1c13688  BUILD/kcpu_p0
+c36077762c6f0fb87454a21a3e37d05611c1ba97701e5842a929e53f981acaea  BUILD/guest_probe

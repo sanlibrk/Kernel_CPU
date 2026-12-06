@@ -69,3 +69,7 @@ week8-model: all
 
 week9-verify:
 	@$(PYTHON) scripts/verify_week9_guest.py experiments/hafta9/2026-12-06-guest
+
+.PHONY: week10-verify
+week10-verify:
+	@$(PYTHON) scripts/verify_week10_recovery.py experiments/hafta10/2026-12-06-recovery

@@ -1,0 +1,120 @@
+{
+  "order": [
+    "d_p95",
+    "d_mean_wait",
+    "d_bg_gap"
+  ],
+  "gates": [
+    0,
+    0,
+    2
+  ],
+  "interpretation": "descriptive stress; no retuning or promotion",
+  "carry_forward_reference": "P0",
+  "winner": null,
+  "stress": {
+    "P0": {
+      "cells": 30,
+      "passing": 10,
+      "worst": [
+        "-1",
+        "244/15",
+        "4"
+      ],
+      "pass_cells": [
+        "duzensiz_periyot-B100-F00",
+        "duzensiz_periyot-B100-F10",
+        "duzensiz_periyot-B150-F00",
+        "duzensiz_periyot-B150-F05",
+        "duzensiz_periyot-B150-F10",
+        "duzensiz_periyot-B150-F15",
+        "degisen_arka_plan-B150-F00",
+        "degisen_arka_plan-B150-F05",
+        "degisen_arka_plan-B150-F15",
+        "degisen_arka_plan-B150-F19"
+      ],
+      "max_gap_cells": [
+        "duzensiz_periyot-B100-F15",
+        "duzensiz_periyot-B100-F19"
+      ]
+    },
+    "P4": {
+      "cells": 30,
+      "passing": 20,
+      "worst": [
+        "0",
+        "13/10",
+        "5"
+      ],
+      "pass_cells": [
+        "duzensiz_periyot-B150-F00",
+        "duzensiz_periyot-B150-F05",
+        "duzensiz_periyot-B150-F10",
+        "duzensiz_periyot-B150-F15",
+        "dalga_gecisi-B100-F00",
+        "dalga_gecisi-B100-F05",
+        "dalga_gecisi-B100-F10",
+        "dalga_gecisi-B150-F00",
+        "dalga_gecisi-B150-F05",
+        "dalga_gecisi-B150-F10",
+        "degisen_arka_plan-B100-F00",
+        "degisen_arka_plan-B100-F05",
+        "degisen_arka_plan-B100-F10",
+        "degisen_arka_plan-B100-F15",
+        "degisen_arka_plan-B100-F19",
+        "degisen_arka_plan-B150-F00",
+        "degisen_arka_plan-B150-F05",
+        "degisen_arka_plan-B150-F10",
+        "degisen_arka_plan-B150-F15",
+        "degisen_arka_plan-B150-F19"
+      ],
+      "max_gap_cells": [
+        "duzensiz_periyot-B100-F05",
+        "duzensiz_periyot-B100-F19"
+      ]
+    },
+    "P9": {
+      "cells": 30,
+      "passing": 0,
+      "worst": [
+        "0",
+        "536/15",
+        "1"
+      ],
+      "pass_cells": [],
+      "max_gap_cells": [
+        "duzensiz_periyot-B150-F19"
+      ]
+    },
+    "P10": {
+      "cells": 30,
+      "passing": 15,
+      "worst": [
+        "-4",
+        "19/30",
+        "11"
+      ],
+      "pass_cells": [
+        "dalga_gecisi-B100-F00",
+        "dalga_gecisi-B100-F05",
+        "dalga_gecisi-B100-F10",
+        "dalga_gecisi-B100-F19",
+        "dalga_gecisi-B150-F00",
+        "dalga_gecisi-B150-F05",
+        "dalga_gecisi-B150-F10",
+        "dalga_gecisi-B150-F19",
+        "degisen_arka_plan-B100-F00",
+        "degisen_arka_plan-B100-F10",
+        "degisen_arka_plan-B150-F00",
+        "degisen_arka_plan-B150-F05",
+        "degisen_arka_plan-B150-F10",
+        "degisen_arka_plan-B150-F15",
+        "degisen_arka_plan-B150-F19"
+      ],
+      "max_gap_cells": [
+        "duzensiz_periyot-B150-F15",
+        "duzensiz_periyot-B150-F19"
+      ]
+    }
+  }
+}

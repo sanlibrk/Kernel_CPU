@@ -15,6 +15,8 @@ gözlemleri ayrı veri gruplarıdır.
 | [6 Aralık 2026 · Hafta 4, izole konuk](hafta4/2026-12-06-vm/README.md) | Upstream örnek politika yükle–gözle–kaldır–dön: 3/3. | Konuk ve araç sürümleri, ham seri günlüğü ve kaynak doğrulaması. | [Hafta 4 akademik raporu](../docs/hafta4/rapor.md) |
 | [6 Aralık 2026 · Hafta 5](hafta5/2026-12-06-cloud/README.md) | Aynı SCHED_OTHER ile 6 eşleşme ve 12 pencere. | Ham JSON, yeniden hesaplanabilir özet, 45 test ve SHA-256. | [A/A yöntemi](../docs/hafta5/README.md) |
 | [6 Aralık 2026 · Hafta 5, İP2 modeli](hafta5/2026-12-06-model/README.md) | Üç yeni girdi ailesi, 21 politika koşusu + 9 eşleşen RR ve bağımsız karar yürütümü. | Ham CSV ZIP’i, özet, girdi ve kaynak karmaları, 49 test. | [Hafta 5 akademik raporu](../docs/hafta5/teknik_rapor.md) |
+| [6 Aralık 2026 · Hafta 6, İP2 modeli](hafta6/2026-12-06-model/README.md) | İP2: sınırlı kapsamda kapsamlı tarama, karar izi değişmezleri ve dört yanlış varsayıma karşı örnek. | Vaka CSV’si, karşı örneklerin tam izleri, manifest ve tekrar doğrulaması. | [Hafta 6 yöntem ve bulguları](../docs/hafta6/README.md) |
+| [6 Aralık 2026 · Hafta 7, İP2 modeli](hafta7/2026-12-06-model/README.md) | İP2: üç yük ailesinde ayrı kalibrasyon ve sınama, 84 koşu; hiçbir aday üç eşiği birden karşılamadı. | Görev ve iz ZIP’i, hücre özeti, karar dosyası ve manifest. | [Hafta 7 yöntem ve bulguları](../docs/hafta7/README.md) |
 
 ## Verilerin anlamı
 

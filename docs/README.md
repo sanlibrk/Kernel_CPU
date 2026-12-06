@@ -24,11 +24,13 @@ sunum kaydı; kaynak kod ve ham veriler uygulamanın ve sonuçların kanıtıdı
 | [Hafta 5](hafta5/README.md) | İP2 başlangıcı: üç yeni model yükü, 21+9 koşu, analitik sınırlar ve 49 test; A/A düzenek kontrolü ayrı. | [Akademik rapor PDF](hafta5/Burak_Sanli_Hafta5_Teknik_Rapor.pdf) | [Sunum PDF](hafta5/Burak_Sanli_Hafta5_CPU_Zamanlama.pdf) · [Sunum metni](hafta5/sunum_metni.md) |
 | [Hafta 6](hafta6/README.md) | İP2: sınırlı kapsamda kapsamlı tarama, karar izi değişmezleri ve dört yanlış varsayıma karşı örnek. | [Akademik rapor PDF](hafta6/Burak_Sanli_Hafta6_Teknik_Rapor.pdf) | [Sunum PDF](hafta6/Burak_Sanli_Hafta6_CPU_Zamanlama.pdf) · [Sunum metni](hafta6/sunum_metni.md) |
 | [Hafta 7](hafta7/README.md) | İP2: üç yük ailesinde ayrı kalibrasyon ve sınama, 84 koşu; hiçbir aday üç eşiği birden karşılamadı. | [Akademik rapor PDF](hafta7/Burak_Sanli_Hafta7_Teknik_Rapor.pdf) | [Sunum PDF](hafta7/Burak_Sanli_Hafta7_CPU_Zamanlama.pdf) · [Sunum metni](hafta7/sunum_metni.md) |
+| [Hafta 8](hafta8/README.md) | 150 stres koşusu ve 30 değişmezlik kontrolü; P0 yalnız çekirdek başlangıç referansı olarak devredildi. | [Akademik rapor PDF](hafta8/Burak_Sanli_Hafta8_Teknik_Rapor.pdf) | [Sunum PDF](hafta8/Burak_Sanli_Hafta8_CPU_Zamanlama.pdf) · [Sunum metni](hafta8/sunum_metni.md) |
+| [Hafta 9](hafta9/README.md) | İP3 başlangıcı: ayrı QEMU konuğunda iki soğuk açılışta altı yükleme ve normal geri dönüş, 18 test işi tamamlandı. | [Akademik rapor PDF](hafta9/Burak_Sanli_Hafta9_Teknik_Rapor.pdf) | [Sunum PDF](hafta9/Burak_Sanli_Hafta9_CPU_Zamanlama.pdf) · [Sunum metni](hafta9/sunum_metni.md) |
 
 Birinci haftanın özgün PDF'si konu seçimini belgeler. Sonraki haftalarda alınan
 sayısal sonuçlar ilk haftaya ait bulgular olarak sunulmaz. İkinci haftanın
 13 testi ve üçüncü haftanın 31 testi tarihsel kayıtlardır; güncel `make test`
-komutu 61 test yöntemi çalıştırır.
+komutu 75 test yöntemi çalıştırır.
 
 ## 2. Teknik içeriğe erişim
 
@@ -59,6 +61,6 @@ Linux ölçümündeki uyanma gecikmesi ise planlanan uyanma anıyla gözlenen uy
 arasındaki farktır. Bu ölçütler aynı veri grubu veya aynı performans göstergesi
 olarak birleştirilmez.
 
-Son kayıtlı aşamada özel politika çekirdeğe yüklenmemiştir. Modeldeki olumlu
-ve olumsuz sonuçlar politika tasarımını değerlendirir; gerçek Linux üzerinde
-özel politika kazancı iddiası için sonraki entegrasyon ve kontrollü deneyler gerekir.
+Dokuzuncu haftada ilk özel politika prototipi izole Linux konuğunda
+yüklendi; kapsam, iş ilerlemesi ve normal geri dönüş doğrulandı. Bu, modelin
+birebir eşdeğerliği veya gerçek Linux üzerinde gecikme kazancı değildir.

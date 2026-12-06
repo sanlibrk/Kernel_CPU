@@ -61,3 +61,11 @@ week6-model: all
 week7-model: all
 	mkdir -p results/hafta7
 	@$(PYTHON) scripts/run_week7_model.py --output "results/hafta7/model-$$(date -u +%Y%m%dT%H%M%SZ)-$$$$"
+
+.PHONY: week8-model week9-verify
+week8-model: all
+	mkdir -p results/hafta8
+	@$(PYTHON) scripts/run_week8_model.py --output "results/hafta8/model-$$(date -u +%Y%m%dT%H%M%SZ)-$$$$"
+
+week9-verify:
+	@$(PYTHON) scripts/verify_week9_guest.py experiments/hafta9/2026-12-06-guest

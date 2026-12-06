@@ -1,0 +1,136 @@
+{
+  "boots": [
+    {
+      "digests": {
+        "guest_probe": "67a1a72fa4948af2795d179db925c1ecde4248d51ba351cfef29409126966a9a",
+        "initramfs.cpio.gz": "8911bb25343db17873549e2f57a39ec00f1f99841e5886acb6e0e7b5b36647c8",
+        "kcpu_p0": "562c45a3c29db13d6e4e1832fa469f2741c50de91ce064c1838b13be3042ff1f",
+        "vmlinux": "57bd346a705b53a0c6eb6bfd0da2779888513a533e3456929b09e7a322328fa9",
+        "vmlinuz-7.0.0-14-generic": "6f11cd68fc0d181bb4f9a72e2d0ec6a1c2a69a59f7b9bd6bf9538630d1102456"
+      },
+      "end_utc": "2026-12-06T23:19:09Z",
+      "start_utc": "2026-12-06T23:18:59Z",
+      "trials": [
+        {
+          "restored_pid": 153,
+          "stats": {
+            "age_b": 1,
+            "age_i": 0,
+            "budget_b": 1,
+            "charged_ns": 69518096,
+            "enq_b": 12,
+            "enq_i": 8,
+            "only_b": 10,
+            "only_i": 2,
+            "pref_i": 6,
+            "run_b": 26,
+            "run_i": 24
+          },
+          "trial": 1
+        },
+        {
+          "restored_pid": 238,
+          "stats": {
+            "age_b": 0,
+            "age_i": 0,
+            "budget_b": 0,
+            "charged_ns": 31110990,
+            "enq_b": 12,
+            "enq_i": 2,
+            "only_b": 12,
+            "only_i": 2,
+            "pref_i": 0,
+            "run_b": 26,
+            "run_i": 14
+          },
+          "trial": 2
+        },
+        {
+          "restored_pid": 323,
+          "stats": {
+            "age_b": 0,
+            "age_i": 0,
+            "budget_b": 0,
+            "charged_ns": 41023122,
+            "enq_b": 11,
+            "enq_i": 2,
+            "only_b": 11,
+            "only_i": 2,
+            "pref_i": 0,
+            "run_b": 27,
+            "run_i": 16
+          },
+          "trial": 3
+        }
+      ]
+    },
+    {
+      "digests": {
+        "guest_probe": "67a1a72fa4948af2795d179db925c1ecde4248d51ba351cfef29409126966a9a",
+        "initramfs.cpio.gz": "8911bb25343db17873549e2f57a39ec00f1f99841e5886acb6e0e7b5b36647c8",
+        "kcpu_p0": "562c45a3c29db13d6e4e1832fa469f2741c50de91ce064c1838b13be3042ff1f",
+        "vmlinux": "57bd346a705b53a0c6eb6bfd0da2779888513a533e3456929b09e7a322328fa9",
+        "vmlinuz-7.0.0-14-generic": "6f11cd68fc0d181bb4f9a72e2d0ec6a1c2a69a59f7b9bd6bf9538630d1102456"
+      },
+      "end_utc": "2026-12-06T23:19:19Z",
+      "start_utc": "2026-12-06T23:19:09Z",
+      "trials": [
+        {
+          "restored_pid": 151,
+          "stats": {
+            "age_b": 1,
+            "age_i": 0,
+            "budget_b": 1,
+            "charged_ns": 98979324,
+            "enq_b": 16,
+            "enq_i": 11,
+            "only_b": 14,
+            "only_i": 2,
+            "pref_i": 9,
+            "run_b": 31,
+            "run_i": 25
+          },
+          "trial": 1
+        },
+        {
+          "restored_pid": 236,
+          "stats": {
+            "age_b": 0,
+            "age_i": 0,
+            "budget_b": 2,
+            "charged_ns": 60661242,
+            "enq_b": 10,
+            "enq_i": 8,
+            "only_b": 8,
+            "only_i": 3,
+            "pref_i": 5,
+            "run_b": 24,
+            "run_i": 22
+          },
+          "trial": 2
+        },
+        {
+          "restored_pid": 323,
+          "stats": {
+            "age_b": 0,
+            "age_i": 0,
+            "budget_b": 0,
+            "charged_ns": 45935666,
+            "enq_b": 10,
+            "enq_i": 3,
+            "only_b": 10,
+            "only_i": 2,
+            "pref_i": 1,
+            "run_b": 23,
+            "run_i": 19
+          },
+          "trial": 3
+        }
+      ]
+    }
+  ],
+  "custom_worker_completions": 18,
+  "cycles": 6,
+  "same_pid_restores": 6,
+  "scope": "single-vCPU isolated QEMU sched_ext functional pilot"
+}

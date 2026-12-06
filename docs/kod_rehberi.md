@@ -169,3 +169,12 @@ Yeni çalışmaya başlarken `git status --short` ve `git pull --ff-only` kullan
 Yerel değişiklikler `git diff` ile incelenir; yalnız paylaşılacak dosyalar commit
 edilip push ile gönderilir. Kaydetmek, test çalıştırmak veya Ubuntu'ya paket
 kurmak GitHub içeriğini kendiliğinden güncellemez.
+
+## Sabit pencereli Linux ölçümleri (Hafta 4–5)
+
+`make week4` sabit CPU ilgisi altında tek bir kısa ölçüm penceresi, `make week5`
+aynı yükte tohumla dengelenmiş A/A tekrarları üretir. Ham JSON ve analiz
+için [Hafta 4](hafta4/README.md) ve [Hafta 5](hafta5/README.md) raporlarına
+bakın. Bu ölçümler simulatorun ilk yanıt süreleri veya özel zamanlayıcı
+performansı değildir. Yeni çıktılar `results/hafta4/` ve `results/hafta5/`
+altında kalır.

@@ -20,11 +20,13 @@ sunum kaydı; kaynak kod ve ham veriler uygulamanın ve sonuçların kanıtıdı
 | [Hafta 1](hafta1/README.md) | CPU zamanlama problemini, önerilen politika yönünü, kapsamı ve değerlendirme yaklaşımını tanımlamak. Bu aşamada kod veya deney sonucu yoktur. | [Konu seçimi ve problem tanımı](hafta1/README.md) | [Özgün PDF · 18 sayfa](hafta1/Burak_Sanli_210504018_BitirmeProjesi_1_KonuSecimi.pdf) |
 | [Hafta 2](hafta2/README.md) | C referans modeli, gerçek Linux başlangıç ölçümü, 13 tarihsel test ve ilk karşılaştırmalı model sonuçları. | [Prototip ve deneyler](hafta2/README.md) | [PDF · 18 slayt](hafta2/Burak_Sanli_Hafta2_CPU_Zamanlama.pdf) · [Sunum metni](hafta2/sunum_metni.md) |
 | [Hafta 3](hafta3/README.md) | 1 ms karar izi, 31 testlik doğrulama takımı, 30 koşuluk parametre pilotu ve çekirdek ortamı ön kontrolü. | [İzleme ve parametre pilotu](hafta3/README.md) | [PDF · 14 slayt](hafta3/Burak_Sanli_Hafta3_CPU_Zamanlama.pdf) · [Sunum metni](hafta3/sunum_metni.md) |
+| [Hafta 4](hafta4/README.md) | Sabit pencereli Linux düzeneği; kısa iş kaybı/gecikmesi ve işçi bazlı ilerleme. | [Ölçüm protokolü](hafta4/README.md) | [Pilot kayıt](../experiments/hafta4/2026-12-06-cloud/README.md) |
+| [Hafta 5](hafta5/README.md) | Eşlenmiş A/A kontrolü; 6 eşleşme, 12 pencere, ham veriden özet doğrulama. | [Eşleşme protokolü](hafta5/README.md) | [A/A arşivi](../experiments/hafta5/2026-12-06-cloud/README.md) |
 
 Birinci haftanın özgün PDF'si konu seçimini belgeler. Sonraki haftalarda alınan
 sayısal sonuçlar ilk haftaya ait bulgular olarak sunulmaz. İkinci haftanın
-13 testi tarihsel kayıttır; güncel `make test` komutu üçüncü haftayla birlikte
-31 test yöntemini çalıştırır.
+13 testi ve üçüncü haftanın 31 testi tarihsel kayıtlardır; güncel `make test`
+komutu 45 test yöntemi çalıştırır.
 
 ## 2. Teknik içeriğe erişim
 

@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "observed_at_utc": "2026-12-06T22:43:50.743039+00:00",
+  "probe": "read_only_kernel_preflight",
+  "kernel": {
+    "release": "6.18.64",
+    "machine": "x86_64"
+  },
+  "euid": 1000,
+  "sched_ext_state": {
+    "path": "/sys/kernel/sched_ext/state",
+    "visible": false,
+    "status": "not_visible",
+    "readable": null
+  },
+  "btf_vmlinux": {
+    "path": "/sys/kernel/btf/vmlinux",
+    "visible": false,
+    "status": "not_visible",
+    "readable": null
+  },
+  "kernel_config": {
+    "status": "readable",
+    "source": "/proc/config.gz",
+    "values": {
+      "CONFIG_SCHED_CLASS_EXT": null,
+      "CONFIG_BPF": "y",
+      "CONFIG_BPF_SYSCALL": "y",
+      "CONFIG_BPF_JIT": "n",
+      "CONFIG_DEBUG_INFO_BTF": "n"
+    },
+    "candidates": [
+      {
+        "path": "/proc/config.gz",
+        "status": "readable"
+      }
+    ]
+  },
+  "effective_capabilities": {
+    "status": "readable",
+    "effective_mask_hex": "0000000000000000",
+    "effective": {
+      "CAP_SYS_ADMIN": false,
+      "CAP_PERFMON": false,
+      "CAP_BPF": false
+    }
+  },
+  "unprivileged_bpf_disabled": {
+    "path": "/proc/sys/kernel/unprivileged_bpf_disabled",
+    "visible": true,
+    "status": "readable",
+    "readable": true,
+    "value": 0
+  },
+  "allowed_cpus": {
+    "status": "observed",
+    "values": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "tools": {
+    "clang": {
+      "available": false,
+      "version": null
+    },
+    "bpftool": {
+      "available": false,
+      "version": null
+    },
+    "pkg-config": {
+      "available": true,
+      "version": "1.8.1",
+      "version_exit_code": 0
+    },
+    "qemu-system-x86_64": {
+      "available": false,
+      "version": null
+    },
+    "qemu-img": {
+      "available": false,
+      "version": null
+    },
+    "gcc": {
+      "available": true,
+      "version": "gcc (Debian 14.2.0-19) 14.2.0",
+      "version_exit_code": 0
+    }
+  },
+  "readiness": "not_verified",
+  "load_verified": false,
+  "rollback_verified": false,
+  "notes": [
+    {
+      "code": "load_and_rollback_not_tested",
+      "detail": "No policy was built, loaded, detached, or restored. A successful load and rollback must be verified separately in an isolated test guest."
+    },
+    {
+      "code": "permissions_are_process_observations",
+      "detail": "Effective capabilities and the unprivileged-BPF setting do not establish permission to load sched_ext. Container restrictions, kernel configuration, verifier acceptance and loader compatibility also matter."
+    },
+    {
+      "code": "visibility_is_not_feature_support",
+      "detail": "An absent or unreadable sysfs interface does not prove that the host kernel lacks sched_ext or BTF."
+    },
+    {
+      "code": "config_options_not_recorded",
+      "options": [
+        "CONFIG_SCHED_CLASS_EXT"
+      ],
+      "detail": "These options were not recorded in the inspected config. Their values remain unknown; they were not inferred to be disabled."
+    },
+    {
+      "code": "tools_not_on_path",
+      "tools": [
+        "clang",
+        "bpftool",
+        "qemu-system-x86_64",
+        "qemu-img"
+      ],
+      "detail": "These tools were not found on this process's PATH. Nothing was installed or changed."
+    }
+  ]
+}

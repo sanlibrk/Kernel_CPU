@@ -1,0 +1,2 @@
+b68e0f0eb081a0132fd630c5a0de02882d0108efc43dbd3a3d22f8f2f7990661  scripts/run_week4.py
+d9158fe4b9c01ba6e8373a8cdac52963f3eae7cfb515c8a74333f4357e13aeb9  scripts/run_week5.py

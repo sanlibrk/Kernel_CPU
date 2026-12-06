@@ -1,0 +1,51 @@
+{
+  "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+  "counterexample_case_counts": {
+    "aging_is_hard_response_bound": 30,
+    "arrival_always_preempts": 300,
+    "budget_is_hard_quota": 388,
+    "window_reset_always_preempts": 440
+  },
+  "counts": {
+    "base_pairs": 2592,
+    "rr_independence_runs": 1296,
+    "single_runs": 144,
+    "transform_runs": 5184
+  },
+  "kernel": "6.18.64",
+  "machine": "x86_64",
+  "observed_at_utc": "2026-12-06T23:16:01.520108+00:00",
+  "policy_scope": "userspace C model only",
+  "profiles": [
+    {
+      "aging": 1,
+      "budget": 1,
+      "quantum": 1,
+      "window": 2
+    },
+    {
+      "aging": 2,
+      "budget": 1,
+      "quantum": 2,
+      "window": 3
+    },
+    {
+      "aging": 2,
+      "budget": 2,
+      "quantum": 3,
+      "window": 3
+    },
+    {
+      "aging": 3,
+      "budget": 2,
+      "quantum": 4,
+      "window": 4
+    }
+  ],
+  "python": "3.12.16",
+  "sha256": {
+    "scripts/run_week6_model.py": "72691e10adc7a769d58ddd7b0a80b52bc236279bc56945c5b83ba1a115bf26a2",
+    "src/scheduler_sim.c": "1fa2cd914c23febd824bc885dca0836a7d0ef590a69a14ed4ba4315c598bf750"
+  },
+  "total_invocations": 9216
+}

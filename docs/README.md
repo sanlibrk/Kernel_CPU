@@ -22,11 +22,13 @@ sunum kaydı; kaynak kod ve ham veriler uygulamanın ve sonuçların kanıtıdı
 | [Hafta 3](hafta3/README.md) | 1 ms karar izi, 31 testlik doğrulama takımı, 30 koşuluk parametre pilotu ve çekirdek ortamı ön kontrolü. | [İzleme ve parametre pilotu](hafta3/README.md) | [PDF · 14 slayt](hafta3/Burak_Sanli_Hafta3_CPU_Zamanlama.pdf) · [Sunum metni](hafta3/sunum_metni.md) |
 | [Hafta 4](hafta4/README.md) | İP1: izole Linux konuğu, örnek politika 3/3 ve varsayılan zamanlamaya dönüş; stok Linux pilotu ayrı. | [Akademik rapor PDF](hafta4/Burak_Sanli_Hafta4_Rapor.pdf) | [Sunum PDF](hafta4/Burak_Sanli_Hafta4_CPU_Zamanlama.pdf) · [Sunum metni](hafta4/sunum_metni.md) |
 | [Hafta 5](hafta5/README.md) | İP2 başlangıcı: üç yeni model yükü, 21+9 koşu, analitik sınırlar ve 49 test; A/A düzenek kontrolü ayrı. | [Akademik rapor PDF](hafta5/Burak_Sanli_Hafta5_Teknik_Rapor.pdf) | [Sunum PDF](hafta5/Burak_Sanli_Hafta5_CPU_Zamanlama.pdf) · [Sunum metni](hafta5/sunum_metni.md) |
+| [Hafta 6](hafta6/README.md) | İP2: sınırlı kapsamda kapsamlı tarama, karar izi değişmezleri ve dört yanlış varsayıma karşı örnek. | [Akademik rapor PDF](hafta6/Burak_Sanli_Hafta6_Teknik_Rapor.pdf) | [Sunum PDF](hafta6/Burak_Sanli_Hafta6_CPU_Zamanlama.pdf) · [Sunum metni](hafta6/sunum_metni.md) |
+| [Hafta 7](hafta7/README.md) | İP2: üç yük ailesinde ayrı kalibrasyon ve sınama, 84 koşu; hiçbir aday üç eşiği birden karşılamadı. | [Akademik rapor PDF](hafta7/Burak_Sanli_Hafta7_Teknik_Rapor.pdf) | [Sunum PDF](hafta7/Burak_Sanli_Hafta7_CPU_Zamanlama.pdf) · [Sunum metni](hafta7/sunum_metni.md) |
 
 Birinci haftanın özgün PDF'si konu seçimini belgeler. Sonraki haftalarda alınan
 sayısal sonuçlar ilk haftaya ait bulgular olarak sunulmaz. İkinci haftanın
 13 testi ve üçüncü haftanın 31 testi tarihsel kayıtlardır; güncel `make test`
-komutu 49 test yöntemi çalıştırır.
+komutu 61 test yöntemi çalıştırır.
 
 ## 2. Teknik içeriğe erişim
 

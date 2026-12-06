@@ -52,3 +52,12 @@ week5:
 .PHONY: week5-model
 week5-model: all
 	@$(PYTHON) scripts/run_week5_model.py --output "results/hafta5/model-$$(date -u +%Y%m%dT%H%M%SZ)-$$$$"
+
+.PHONY: week6-model week7-model
+week6-model: all
+	mkdir -p results/hafta6
+	@$(PYTHON) scripts/run_week6_model.py --output "results/hafta6/model-$$(date -u +%Y%m%dT%H%M%SZ)-$$$$"
+
+week7-model: all
+	mkdir -p results/hafta7
+	@$(PYTHON) scripts/run_week7_model.py --output "results/hafta7/model-$$(date -u +%Y%m%dT%H%M%SZ)-$$$$"

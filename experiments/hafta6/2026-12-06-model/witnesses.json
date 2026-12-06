@@ -1,0 +1,367 @@
+{
+  "aging_is_hard_response_bound": {
+    "at_ms": 3,
+    "profile": {
+      "quantum": 3,
+      "window": 3,
+      "budget": 2,
+      "aging": 2
+    },
+    "tasks": [
+      [
+        1,
+        0,
+        3,
+        "background"
+      ],
+      [
+        2,
+        0,
+        1,
+        "background"
+      ]
+    ],
+    "task_metrics": [
+      {
+        "id": 1,
+        "class": "background",
+        "arrival_ms": 0,
+        "burst_ms": 3,
+        "start_ms": 0,
+        "finish_ms": 3,
+        "response_ms": 0,
+        "waiting_ms": 0,
+        "turnaround_ms": 3
+      },
+      {
+        "id": 2,
+        "class": "background",
+        "arrival_ms": 0,
+        "burst_ms": 1,
+        "start_ms": 3,
+        "finish_ms": 4,
+        "response_ms": 3,
+        "waiting_ms": 3,
+        "turnaround_ms": 4
+      }
+    ],
+    "trace": [
+      {
+        "time_ms": 0,
+        "task_id": 1,
+        "class": "background",
+        "reason": "fifo",
+        "budget_before_ms": 2,
+        "budget_after_ms": 2,
+        "remaining_ms": 2,
+        "ready_wait_ms": 0,
+        "window_index": 0,
+        "window_reset": 1,
+        "dispatched": 1
+      },
+      {
+        "time_ms": 1,
+        "task_id": 1,
+        "class": "background",
+        "reason": "continue",
+        "budget_before_ms": 2,
+        "budget_after_ms": 2,
+        "remaining_ms": 1,
+        "ready_wait_ms": 0,
+        "window_index": 0,
+        "window_reset": 0,
+        "dispatched": 0
+      },
+      {
+        "time_ms": 2,
+        "task_id": 1,
+        "class": "background",
+        "reason": "continue",
+        "budget_before_ms": 2,
+        "budget_after_ms": 2,
+        "remaining_ms": 0,
+        "ready_wait_ms": 0,
+        "window_index": 0,
+        "window_reset": 0,
+        "dispatched": 0
+      },
+      {
+        "time_ms": 3,
+        "task_id": 2,
+        "class": "background",
+        "reason": "aging",
+        "budget_before_ms": 2,
+        "budget_after_ms": 2,
+        "remaining_ms": 0,
+        "ready_wait_ms": 3,
+        "window_index": 1,
+        "window_reset": 1,
+        "dispatched": 1
+      }
+    ]
+  },
+  "arrival_always_preempts": {
+    "at_ms": 1,
+    "profile": {
+      "quantum": 2,
+      "window": 3,
+      "budget": 1,
+      "aging": 2
+    },
+    "tasks": [
+      [
+        1,
+        0,
+        2,
+        "background"
+      ],
+      [
+        2,
+        1,
+        1,
+        "background"
+      ]
+    ],
+    "task_metrics": [
+      {
+        "id": 1,
+        "class": "background",
+        "arrival_ms": 0,
+        "burst_ms": 2,
+        "start_ms": 0,
+        "finish_ms": 2,
+        "response_ms": 0,
+        "waiting_ms": 0,
+        "turnaround_ms": 2
+      },
+      {
+        "id": 2,
+        "class": "background",
+        "arrival_ms": 1,
+        "burst_ms": 1,
+        "start_ms": 2,
+        "finish_ms": 3,
+        "response_ms": 1,
+        "waiting_ms": 1,
+        "turnaround_ms": 2
+      }
+    ],
+    "trace": [
+      {
+        "time_ms": 0,
+        "task_id": 1,
+        "class": "background",
+        "reason": "fifo",
+        "budget_before_ms": 1,
+        "budget_after_ms": 1,
+        "remaining_ms": 1,
+        "ready_wait_ms": 0,
+        "window_index": 0,
+        "window_reset": 1,
+        "dispatched": 1
+      },
+      {
+        "time_ms": 1,
+        "task_id": 1,
+        "class": "background",
+        "reason": "continue",
+        "budget_before_ms": 1,
+        "budget_after_ms": 1,
+        "remaining_ms": 0,
+        "ready_wait_ms": 0,
+        "window_index": 0,
+        "window_reset": 0,
+        "dispatched": 0
+      },
+      {
+        "time_ms": 2,
+        "task_id": 2,
+        "class": "background",
+        "reason": "fifo",
+        "budget_before_ms": 1,
+        "budget_after_ms": 1,
+        "remaining_ms": 0,
+        "ready_wait_ms": 1,
+        "window_index": 0,
+        "window_reset": 0,
+        "dispatched": 1
+      }
+    ]
+  },
+  "budget_is_hard_quota": {
+    "at_ms": 1,
+    "profile": {
+      "quantum": 1,
+      "window": 2,
+      "budget": 1,
+      "aging": 1
+    },
+    "tasks": [
+      [
+        1,
+        0,
+        1,
+        "interactive"
+      ],
+      [
+        2,
+        0,
+        1,
+        "interactive"
+      ]
+    ],
+    "task_metrics": [
+      {
+        "id": 1,
+        "class": "interactive",
+        "arrival_ms": 0,
+        "burst_ms": 1,
+        "start_ms": 0,
+        "finish_ms": 1,
+        "response_ms": 0,
+        "waiting_ms": 0,
+        "turnaround_ms": 1
+      },
+      {
+        "id": 2,
+        "class": "interactive",
+        "arrival_ms": 0,
+        "burst_ms": 1,
+        "start_ms": 1,
+        "finish_ms": 2,
+        "response_ms": 1,
+        "waiting_ms": 1,
+        "turnaround_ms": 2
+      }
+    ],
+    "trace": [
+      {
+        "time_ms": 0,
+        "task_id": 1,
+        "class": "interactive",
+        "reason": "interactive",
+        "budget_before_ms": 1,
+        "budget_after_ms": 0,
+        "remaining_ms": 0,
+        "ready_wait_ms": 0,
+        "window_index": 0,
+        "window_reset": 1,
+        "dispatched": 1
+      },
+      {
+        "time_ms": 1,
+        "task_id": 2,
+        "class": "interactive",
+        "reason": "aging",
+        "budget_before_ms": 0,
+        "budget_after_ms": 0,
+        "remaining_ms": 0,
+        "ready_wait_ms": 1,
+        "window_index": 0,
+        "window_reset": 0,
+        "dispatched": 1
+      }
+    ]
+  },
+  "window_reset_always_preempts": {
+    "at_ms": 3,
+    "profile": {
+      "quantum": 2,
+      "window": 3,
+      "budget": 1,
+      "aging": 2
+    },
+    "tasks": [
+      [
+        1,
+        1,
+        1,
+        "background"
+      ],
+      [
+        2,
+        1,
+        2,
+        "background"
+      ]
+    ],
+    "task_metrics": [
+      {
+        "id": 1,
+        "class": "background",
+        "arrival_ms": 1,
+        "burst_ms": 1,
+        "start_ms": 1,
+        "finish_ms": 2,
+        "response_ms": 0,
+        "waiting_ms": 0,
+        "turnaround_ms": 1
+      },
+      {
+        "id": 2,
+        "class": "background",
+        "arrival_ms": 1,
+        "burst_ms": 2,
+        "start_ms": 2,
+        "finish_ms": 4,
+        "response_ms": 1,
+        "waiting_ms": 1,
+        "turnaround_ms": 3
+      }
+    ],
+    "trace": [
+      {
+        "time_ms": 0,
+        "task_id": 0,
+        "class": "idle",
+        "reason": "idle",
+        "budget_before_ms": 1,
+        "budget_after_ms": 1,
+        "remaining_ms": 0,
+        "ready_wait_ms": 0,
+        "window_index": 0,
+        "window_reset": 1,
+        "dispatched": 0
+      },
+      {
+        "time_ms": 1,
+        "task_id": 1,
+        "class": "background",
+        "reason": "fifo",
+        "budget_before_ms": 1,
+        "budget_after_ms": 1,
+        "remaining_ms": 0,
+        "ready_wait_ms": 0,
+        "window_index": 0,
+        "window_reset": 0,
+        "dispatched": 1
+      },
+      {
+        "time_ms": 2,
+        "task_id": 2,
+        "class": "background",
+        "reason": "fifo",
+        "budget_before_ms": 1,
+        "budget_after_ms": 1,
+        "remaining_ms": 1,
+        "ready_wait_ms": 1,
+        "window_index": 0,
+        "window_reset": 0,
+        "dispatched": 1
+      },
+      {
+        "time_ms": 3,
+        "task_id": 2,
+        "class": "background",
+        "reason": "continue",
+        "budget_before_ms": 1,
+        "budget_after_ms": 1,
+        "remaining_ms": 0,
+        "ready_wait_ms": 0,
+        "window_index": 1,
+        "window_reset": 1,
+        "dispatched": 0
+      }
+    ]
+  }
+}

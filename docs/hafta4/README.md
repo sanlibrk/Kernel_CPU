@@ -8,6 +8,19 @@ gerçek Linux üzerinde **eşzamanlı gecikme ve arka plan ilerlemesi** ölçen
 bir düzenek eklendi. C modeli veya arşivlenmiş WSL deneyleri değiştirilmedi.
 Aşama numarası proje sırasını belirtir; pilotun fiilî tarihi 6 Aralık 2026 UTC'dir.
 
+## Akademik rapor, sunum ve deney kayıtları
+
+- [Akademik rapor (PDF, 9 sayfa)](Burak_Sanli_Hafta4_Rapor.pdf) · [Raporun Markdown kaynağı](rapor.md)
+- [Sunum (PDF, 14 slayt)](Burak_Sanli_Hafta4_CPU_Zamanlama.pdf) · [Slayt slayt konuşma metni](sunum_metni.md)
+- [İP1 izole konuk, ham seri günlükleri ve yeniden üretim](../../experiments/hafta4/2026-12-06-vm/README.md)
+
+Özgün araştırma planındaki İP1 için ayrı, ağsız ve disksiz QEMU konuğu
+önyüklendi. Resmî upstream `scx_simple` örneğiyle **üç yükleme–gözleme–
+kaldırma–varsayılana dönüş denemesi geçti**. Aynı girdilerle soğuk açılışta
+sayaç sıfırlandı ve üç kontrol yeniden geçti. Bu, disk snapshot geri yüklemesi
+ya da projeye özgü zamanlayıcının başarım ölçümü değildir. Aşağıdaki stok
+Linux 500 ms pilotu ayrı bir çalışırlık kaydıdır.
+
 ## Protokol
 
 - Ana süreç ve en çok üç arka plan işçisi, bu sürece izin verilen tek

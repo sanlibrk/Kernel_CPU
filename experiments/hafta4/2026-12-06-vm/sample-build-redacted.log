@@ -1,0 +1,68 @@
+make: Entering directory '[work-directory]/linux-7.0/tools/sched_ext'
+make[1]: Entering directory '[work-directory]/linux-7.0/tools/lib/bpf'
+  GEN     [work-directory]/linux-7.0/tools/sched_ext/build/obj/libbpf/bpf_helper_defs.h
+  INSTALL [work-directory]/linux-7.0/tools/sched_ext/build/include/bpf/bpf.h
+  INSTALL [work-directory]/linux-7.0/tools/sched_ext/build/include/bpf/libbpf.h
+  INSTALL [work-directory]/linux-7.0/tools/sched_ext/build/include/bpf/btf.h
+  INSTALL [work-directory]/linux-7.0/tools/sched_ext/build/include/bpf/libbpf_common.h
+  INSTALL [work-directory]/linux-7.0/tools/sched_ext/build/include/bpf/libbpf_legacy.h
+  INSTALL [work-directory]/linux-7.0/tools/sched_ext/build/include/bpf/bpf_helpers.h
+  INSTALL [work-directory]/linux-7.0/tools/sched_ext/build/include/bpf/bpf_tracing.h
+  INSTALL [work-directory]/linux-7.0/tools/sched_ext/build/include/bpf/bpf_endian.h
+  INSTALL [work-directory]/linux-7.0/tools/sched_ext/build/include/bpf/bpf_core_read.h
+  INSTALL [work-directory]/linux-7.0/tools/sched_ext/build/include/bpf/skel_internal.h
+  INSTALL [work-directory]/linux-7.0/tools/sched_ext/build/include/bpf/libbpf_version.h
+  INSTALL [work-directory]/linux-7.0/tools/sched_ext/build/include/bpf/usdt.bpf.h
+  INSTALL [work-directory]/linux-7.0/tools/sched_ext/build/include/bpf/bpf_helper_defs.h
+  INSTALL libbpf_headers
+  GEN     [work-directory]/linux-7.0/tools/sched_ext/build/obj/libbpf/libbpf.pc
+  CC      [work-directory]/linux-7.0/tools/sched_ext/build/obj/libbpf/staticobjs/libbpf.o
+  CC      [work-directory]/linux-7.0/tools/sched_ext/build/obj/libbpf/sharedobjs/libbpf.o
+  CC      [work-directory]/linux-7.0/tools/sched_ext/build/obj/libbpf/sharedobjs/bpf.o
+  CC      [work-directory]/linux-7.0/tools/sched_ext/build/obj/libbpf/staticobjs/bpf.o
+  CC      [work-directory]/linux-7.0/tools/sched_ext/build/obj/libbpf/sharedobjs/nlattr.o
+  CC      [work-directory]/linux-7.0/tools/sched_ext/build/obj/libbpf/staticobjs/nlattr.o
+  CC      [work-directory]/linux-7.0/tools/sched_ext/build/obj/libbpf/sharedobjs/btf.o
+  CC      [work-directory]/linux-7.0/tools/sched_ext/build/obj/libbpf/staticobjs/btf.o
+  CC      [work-directory]/linux-7.0/tools/sched_ext/build/obj/libbpf/sharedobjs/libbpf_utils.o
+  CC      [work-directory]/linux-7.0/tools/sched_ext/build/obj/libbpf/staticobjs/libbpf_utils.o
+  CC      [work-directory]/linux-7.0/tools/sched_ext/build/obj/libbpf/sharedobjs/netlink.o
+  CC      [work-directory]/linux-7.0/tools/sched_ext/build/obj/libbpf/staticobjs/netlink.o
+  CC      [work-directory]/linux-7.0/tools/sched_ext/build/obj/libbpf/sharedobjs/bpf_prog_linfo.o
+  CC      [work-directory]/linux-7.0/tools/sched_ext/build/obj/libbpf/staticobjs/bpf_prog_linfo.o
+  CC      [work-directory]/linux-7.0/tools/sched_ext/build/obj/libbpf/sharedobjs/libbpf_probes.o
+  CC      [work-directory]/linux-7.0/tools/sched_ext/build/obj/libbpf/staticobjs/libbpf_probes.o
+  CC      [work-directory]/linux-7.0/tools/sched_ext/build/obj/libbpf/sharedobjs/hashmap.o
+  CC      [work-directory]/linux-7.0/tools/sched_ext/build/obj/libbpf/sharedobjs/btf_dump.o
+  CC      [work-directory]/linux-7.0/tools/sched_ext/build/obj/libbpf/staticobjs/hashmap.o
+  CC      [work-directory]/linux-7.0/tools/sched_ext/build/obj/libbpf/staticobjs/btf_dump.o
+  CC      [work-directory]/linux-7.0/tools/sched_ext/build/obj/libbpf/sharedobjs/ringbuf.o
+  CC      [work-directory]/linux-7.0/tools/sched_ext/build/obj/libbpf/staticobjs/ringbuf.o
+  CC      [work-directory]/linux-7.0/tools/sched_ext/build/obj/libbpf/sharedobjs/strset.o
+  CC      [work-directory]/linux-7.0/tools/sched_ext/build/obj/libbpf/staticobjs/strset.o
+  CC      [work-directory]/linux-7.0/tools/sched_ext/build/obj/libbpf/sharedobjs/linker.o
+  CC      [work-directory]/linux-7.0/tools/sched_ext/build/obj/libbpf/staticobjs/linker.o
+  CC      [work-directory]/linux-7.0/tools/sched_ext/build/obj/libbpf/sharedobjs/gen_loader.o
+  CC      [work-directory]/linux-7.0/tools/sched_ext/build/obj/libbpf/staticobjs/gen_loader.o
+  CC      [work-directory]/linux-7.0/tools/sched_ext/build/obj/libbpf/sharedobjs/relo_core.o
+  CC      [work-directory]/linux-7.0/tools/sched_ext/build/obj/libbpf/staticobjs/relo_core.o
+  CC      [work-directory]/linux-7.0/tools/sched_ext/build/obj/libbpf/sharedobjs/usdt.o
+  CC      [work-directory]/linux-7.0/tools/sched_ext/build/obj/libbpf/staticobjs/usdt.o
+  CC      [work-directory]/linux-7.0/tools/sched_ext/build/obj/libbpf/sharedobjs/zip.o
+  CC      [work-directory]/linux-7.0/tools/sched_ext/build/obj/libbpf/sharedobjs/elf.o
+  CC      [work-directory]/linux-7.0/tools/sched_ext/build/obj/libbpf/staticobjs/zip.o
+  CC      [work-directory]/linux-7.0/tools/sched_ext/build/obj/libbpf/sharedobjs/features.o
+  CC      [work-directory]/linux-7.0/tools/sched_ext/build/obj/libbpf/staticobjs/elf.o
+  CC      [work-directory]/linux-7.0/tools/sched_ext/build/obj/libbpf/sharedobjs/btf_iter.o
+  CC      [work-directory]/linux-7.0/tools/sched_ext/build/obj/libbpf/staticobjs/features.o
+  CC      [work-directory]/linux-7.0/tools/sched_ext/build/obj/libbpf/sharedobjs/btf_relocate.o
+  CC      [work-directory]/linux-7.0/tools/sched_ext/build/obj/libbpf/staticobjs/btf_iter.o
+  LD      [work-directory]/linux-7.0/tools/sched_ext/build/obj/libbpf/sharedobjs/libbpf-in.o
+  CC      [work-directory]/linux-7.0/tools/sched_ext/build/obj/libbpf/staticobjs/btf_relocate.o
+  LINK    [work-directory]/linux-7.0/tools/sched_ext/build/obj/libbpf/libbpf.so.1.7.0
+  LD      [work-directory]/linux-7.0/tools/sched_ext/build/obj/libbpf/staticobjs/libbpf-in.o
+  LINK    [work-directory]/linux-7.0/tools/sched_ext/build/obj/libbpf/libbpf.a
+make[1]: Leaving directory '[work-directory]/linux-7.0/tools/lib/bpf'
+gcc -g -O2 -rdynamic -pthread -Wall -Werror  -I[work-directory]/linux-7.0/tools/sched_ext/build/include -I[work-directory]/linux-7.0/include/generated -I[work-directory]/linux-7.0/tools/lib -I[work-directory]/linux-7.0/tools/include -I[work-directory]/linux-7.0/tools/include/uapi -I[work-directory]/linux-7.0/tools/sched_ext/include -c scx_simple.c -o [work-directory]/linux-7.0/tools/sched_ext/build/obj/sched_ext/scx_simple.o
+gcc -o [work-directory]/linux-7.0/tools/sched_ext/build/bin/scx_simple [work-directory]/linux-7.0/tools/sched_ext/build/obj/sched_ext/scx_simple.o [work-directory]/linux-7.0/tools/sched_ext/build/obj/libbpf/libbpf.a -lelf -lz -lpthread
+make: Leaving directory '[work-directory]/linux-7.0/tools/sched_ext'

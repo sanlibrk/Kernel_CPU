@@ -1,0 +1,16 @@
+#!/bin/sh
+PATH=/bin
+export PATH
+mount -t proc proc /proc || exit 1
+mount -t sysfs sys /sys || exit 1
+mount -t devtmpfs dev /dev || exit 1
+echo "LAB_HOSTNAME_IS_DISPOSABLE_GUEST"
+uname -a
+cat /proc/cmdline
+cat /sys/class/dmi/id/product_name
+grep -E '^Cap(Eff|Prm):' /proc/self/status
+ls -l /sys/kernel/btf/vmlinux /sys/kernel/sched_ext/state
+cat /sys/kernel/sched_ext/state
+if [ -r /etc/kernel-config ]; then grep -E '^CONFIG_(SCHED_CLASS_EXT|BPF|BPF_JIT|BPF_SYSCALL|DEBUG_INFO_BTF)=' /etc/kernel-config; fi
+echo GUEST_PROBE_FINISHED
+poweroff -f

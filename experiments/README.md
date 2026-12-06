@@ -12,7 +12,9 @@ gözlemleri ayrı veri gruplarıdır.
 | [9 Kasım 2026 · Yerel Ubuntu/WSL](hafta2/2026-11-09-wsl/README.md) | Yürütücünün terminal kaydı; ayrı 40'ar gözlemli iki başlangıç ölçümü ve tam deney grubunun başarı bildirimi. | Terminal çıktısı ve yapılandırılmış kayıt; bildirilen tam grubun ham CSV/JSON dosyaları bu arşivde yoktur. | [Yerel doğrulama açıklaması](hafta2/2026-11-09-wsl/README.md) |
 | [16 Kasım 2026 · Hafta 3](hafta3/2026-11-16/README.md) | 21 politika ve zaman dilimi eşleşen 9 RR koşusu; 31 test; çekirdek ön kontrolü. | 30 görev CSV'si, 30 iz CSV'si, özet, manifest, test ve ortam kayıtları. | [Parametre pilotu raporu](../docs/hafta3/README.md) |
 | [6 Aralık 2026 · Hafta 4](hafta4/2026-12-06-cloud/README.md) | Sabit pencereli Linux düzeneğinin tek koşuluk pilotu. | Ham JSON, ön kontrol, 36 test ve SHA-256. | [Yöntem](../docs/hafta4/README.md) |
+| [6 Aralık 2026 · Hafta 4, izole konuk](hafta4/2026-12-06-vm/README.md) | Upstream örnek politika yükle–gözle–kaldır–dön: 3/3. | Konuk ve araç sürümleri, ham seri günlüğü ve kaynak doğrulaması. | [Hafta 4 akademik raporu](../docs/hafta4/rapor.md) |
 | [6 Aralık 2026 · Hafta 5](hafta5/2026-12-06-cloud/README.md) | Aynı SCHED_OTHER ile 6 eşleşme ve 12 pencere. | Ham JSON, yeniden hesaplanabilir özet, 45 test ve SHA-256. | [A/A yöntemi](../docs/hafta5/README.md) |
+| [6 Aralık 2026 · Hafta 5, İP2 modeli](hafta5/2026-12-06-model/README.md) | Üç yeni girdi ailesi, 21 politika koşusu + 9 eşleşen RR ve bağımsız karar yürütümü. | Ham CSV ZIP’i, özet, girdi ve kaynak karmaları, 49 test. | [Hafta 5 akademik raporu](../docs/hafta5/teknik_rapor.md) |
 
 ## Verilerin anlamı
 

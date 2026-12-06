@@ -1,0 +1,63 @@
+#!/bin/sh
+PATH=/bin
+export PATH
+set -eu
+mount -t proc proc /proc
+mount -t sysfs sys /sys
+mount -t devtmpfs dev /dev
+abort() {
+    echo "FAIL $*"
+    poweroff -f
+    exit 1
+}
+grep -q 'kernel_week4_lab=isolated-tcg' /proc/cmdline || abort 'missing lab marker'
+grep -qi 'Q35' /sys/class/dmi/id/product_name || abort 'not expected QEMU guest'
+echo 'WEEK4_GUEST_EVIDENCE_BEGIN'
+uname -a
+cat /proc/cmdline /sys/class/dmi/id/product_name
+grep -E '^Cap(Eff|Prm):' /proc/self/status
+grep -E '^CONFIG_(SCHED_CLASS_EXT|BPF|BPF_JIT|BPF_SYSCALL|DEBUG_INFO_BTF|BPF_JIT_ALWAYS_ON|BPF_JIT_DEFAULT_ON)=' /etc/kernel-config
+sha256sum /sys/kernel/btf/vmlinux /bin/scx_simple
+base=/sys/kernel/sched_ext
+[ "$(cat "$base/state")" = disabled ] || abort 'baseline state not disabled'
+[ "$(cat "$base/enable_seq")" = 0 ] || abort 'not fresh state'
+timeout 5 /bin/progress-probe || abort 'initial progress'
+pid=
+trap '[ -z "$pid" ] || kill -TERM "$pid" 2>/dev/null || true' EXIT
+for i in 1 2 3; do
+    before=$(cat "$base/enable_seq")
+    echo "TRIAL $i BEFORE $(cat "$base/state") seq=$before"
+    /bin/scx_simple -f >"/tmp/sample-$i.log" 2>&1 &
+    pid=$!
+    n=0
+    while [ "$(cat "$base/state")" != enabled ]; do
+        n=$((n + 1))
+        if [ "$n" = 80 ] || ! kill -0 "$pid" 2>/dev/null; then
+            cat "/tmp/sample-$i.log"; abort "trial $i attach"
+        fi
+        sleep .1
+    done
+    [ "$(cat "$base/root/ops")" = simple ] || abort "trial $i wrong sample"
+    attached=$(cat "$base/enable_seq")
+    [ "$attached" = "$((before + 1))" ] || abort "trial $i sequence"
+    echo "TRIAL $i ATTACHED $(cat "$base/state") ops=$(cat "$base/root/ops") seq=$attached"
+    timeout 5 /bin/progress-probe || abort "trial $i attached progress"
+    grep -E '^ext.enabled' /proc/self/sched || true
+    kill -TERM "$pid"
+    n=0
+    while [ "$(cat "$base/state")" != disabled ]; do
+        n=$((n + 1))
+        if [ "$n" = 80 ]; then cat "/tmp/sample-$i.log"; abort "trial $i detach"; fi
+        sleep .1
+    done
+    wait "$pid" || abort "trial $i loader exit"
+    pid=
+    [ "$(cat "$base/enable_seq")" = "$attached" ] || abort "trial $i extra attach"
+    echo "TRIAL $i DETACHED $(cat "$base/state") seq=$(cat "$base/enable_seq")"
+    timeout 5 /bin/progress-probe || abort "trial $i default progress"
+    grep -E '^ext.enabled' /proc/self/sched || true
+    cat "/tmp/sample-$i.log"
+    echo "TRIAL $i PASS"
+done
+echo 'WEEK4_GUEST_ALL_THREE_PASSED'
+poweroff -f

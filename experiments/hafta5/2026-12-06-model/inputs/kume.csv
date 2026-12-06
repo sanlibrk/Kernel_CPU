@@ -1,0 +1,16 @@
+id,class,arrival_ms,burst_ms
+1,background,0,32
+2,background,0,36
+3,background,13,45
+10,interactive,0,2
+11,interactive,0,3
+12,interactive,1,4
+13,interactive,1,2
+14,interactive,17,2
+15,interactive,17,3
+16,interactive,18,4
+17,interactive,18,2
+18,interactive,39,2
+19,interactive,39,3
+20,interactive,40,4
+21,interactive,40,2

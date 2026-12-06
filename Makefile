@@ -48,3 +48,7 @@ week4:
 week5:
 	mkdir -p results/hafta5
 	@$(PYTHON) scripts/run_week5.py --output "results/hafta5/AA-$$(date -u +%Y%m%dT%H%M%SZ)-$$$$"
+
+.PHONY: week5-model
+week5-model: all
+	@$(PYTHON) scripts/run_week5_model.py --output "results/hafta5/model-$$(date -u +%Y%m%dT%H%M%SZ)-$$$$"

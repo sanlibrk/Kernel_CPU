@@ -1,0 +1,108 @@
+{
+  "boots": [
+    {
+      "artifacts": {
+        "guest_probe": "c36077762c6f0fb87454a21a3e37d05611c1ba97701e5842a929e53f981acaea",
+        "initramfs.cpio.gz": "f5a7f1c3243e71ed87a2c823ba9ec4b96f3f14bd749d085cec4538e249d09113",
+        "kcpu_p0": "8fb9351853a0d7f2d6143b317a3f43d4d38d0f8328301e7e206477d4a1c13688",
+        "vmlinux": "57bd346a705b53a0c6eb6bfd0da2779888513a533e3456929b09e7a322328fa9",
+        "vmlinuz-7.0.0-14-generic": "6f11cd68fc0d181bb4f9a72e2d0ec6a1c2a69a59f7b9bd6bf9538630d1102456"
+      },
+      "end_utc": "2026-12-06T23:29:42Z",
+      "start_utc": "2026-12-06T23:29:32Z",
+      "trials": [
+        {
+          "custom_completed": 3,
+          "graceful": true,
+          "loader_exit": 0,
+          "mode": "TERM",
+          "same_pid": 173,
+          "seq": 1,
+          "trial": 1
+        },
+        {
+          "custom_completed": 3,
+          "graceful": false,
+          "loader_exit": 137,
+          "mode": "KILL",
+          "same_pid": 278,
+          "seq": 2,
+          "trial": 2
+        },
+        {
+          "custom_completed": 3,
+          "graceful": false,
+          "loader_exit": 137,
+          "mode": "KILL",
+          "same_pid": 385,
+          "seq": 3,
+          "trial": 3
+        },
+        {
+          "custom_completed": 3,
+          "graceful": true,
+          "loader_exit": 0,
+          "mode": "TERM",
+          "same_pid": 489,
+          "seq": 4,
+          "trial": 4
+        }
+      ]
+    },
+    {
+      "artifacts": {
+        "guest_probe": "c36077762c6f0fb87454a21a3e37d05611c1ba97701e5842a929e53f981acaea",
+        "initramfs.cpio.gz": "f5a7f1c3243e71ed87a2c823ba9ec4b96f3f14bd749d085cec4538e249d09113",
+        "kcpu_p0": "8fb9351853a0d7f2d6143b317a3f43d4d38d0f8328301e7e206477d4a1c13688",
+        "vmlinux": "57bd346a705b53a0c6eb6bfd0da2779888513a533e3456929b09e7a322328fa9",
+        "vmlinuz-7.0.0-14-generic": "6f11cd68fc0d181bb4f9a72e2d0ec6a1c2a69a59f7b9bd6bf9538630d1102456"
+      },
+      "end_utc": "2026-12-06T23:29:53Z",
+      "start_utc": "2026-12-06T23:29:42Z",
+      "trials": [
+        {
+          "custom_completed": 3,
+          "graceful": true,
+          "loader_exit": 0,
+          "mode": "TERM",
+          "same_pid": 173,
+          "seq": 1,
+          "trial": 1
+        },
+        {
+          "custom_completed": 3,
+          "graceful": false,
+          "loader_exit": 137,
+          "mode": "KILL",
+          "same_pid": 277,
+          "seq": 2,
+          "trial": 2
+        },
+        {
+          "custom_completed": 3,
+          "graceful": false,
+          "loader_exit": 137,
+          "mode": "KILL",
+          "same_pid": 381,
+          "seq": 3,
+          "trial": 3
+        },
+        {
+          "custom_completed": 3,
+          "graceful": true,
+          "loader_exit": 0,
+          "mode": "TERM",
+          "same_pid": 486,
+          "seq": 4,
+          "trial": 4
+        }
+      ]
+    }
+  ],
+  "custom_worker_completions": 24,
+  "forced_shutdowns": 4,
+  "normal_shutdowns": 4,
+  "reattach_after_kill": 4,
+  "same_pid_restores": 8,
+  "scope": "isolated single-vCPU sched_ext functional recovery only"
+}

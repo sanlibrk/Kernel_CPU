@@ -19,6 +19,7 @@ gözlemleri ayrı veri gruplarıdır.
 | [6 Aralık 2026 · Hafta 7, İP2 modeli](hafta7/2026-12-06-model/README.md) | İP2: üç yük ailesinde ayrı kalibrasyon ve sınama, 84 koşu; hiçbir aday üç eşiği birden karşılamadı. | Görev ve iz ZIP’i, hücre özeti, karar dosyası ve manifest. | [Hafta 7 yöntem ve bulguları](../docs/hafta7/README.md) |
 | [6 Aralık 2026 · Hafta 8, İP2 modeli](hafta8/2026-12-06-model/README.md) | 150 stres koşusu ve 30 değişmezlik kontrolü; P0 yalnız çekirdek başlangıç referansı olarak devredildi. | Ham CSV ZIP’i, özet, kontrol ve karar tabloları, geçiş sözleşmesi. | [Hafta 8 yöntem ve bulguları](../docs/hafta8/README.md) |
 | [6 Aralık 2026 · Hafta 9, izole Linux konuğu](hafta9/2026-12-06-guest/README.md) | İP3 başlangıcı: ayrı QEMU konuğunda iki soğuk açılışta altı yükleme ve normal geri dönüş, 18 test işi tamamlandı. | BPF kaynakları, ham seri kayıtlar, yeniden hesaplanmış özet ve SHA-256. | [Hafta 9 yöntem ve bulguları](../docs/hafta9/README.md) |
+| [6 Aralık 2026 · Hafta 10, yükleyici kaybı](hafta10/2026-12-06-recovery/README.md) | İki temiz açılışta dört normal ve dört zorunlu kapanış, 24 katılımcı iş. | Tam seri kayıtlar, derleme kimliği, özet ve 82 test. | [Yöntem ve bulgular](../docs/hafta10/README.md) |
 
 ## Verilerin anlamı
 

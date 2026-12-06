@@ -1,0 +1,37 @@
+{
+  "artifacts": {
+    "guest_probe": "c36077762c6f0fb87454a21a3e37d05611c1ba97701e5842a929e53f981acaea",
+    "initramfs.cpio.gz": "f5a7f1c3243e71ed87a2c823ba9ec4b96f3f14bd749d085cec4538e249d09113",
+    "kcpu_p0": "8fb9351853a0d7f2d6143b317a3f43d4d38d0f8328301e7e206477d4a1c13688",
+    "vmlinux": "57bd346a705b53a0c6eb6bfd0da2779888513a533e3456929b09e7a322328fa9",
+    "vmlinuz-7.0.0-14-generic": "6f11cd68fc0d181bb4f9a72e2d0ec6a1c2a69a59f7b9bd6bf9538630d1102456"
+  },
+  "base_main": "8845ead66da5e7d6794ce94e050cabcfeb1c6e06",
+  "guest": {
+    "disk": false,
+    "machine": "q35",
+    "network": false,
+    "qemu_accelerator": "TCG",
+    "ram_mib": 4096,
+    "vcpu": 1
+  },
+  "matrix": [
+    "TERM",
+    "KILL",
+    "KILL",
+    "TERM"
+  ],
+  "source_sha256": {
+    "scripts/hafta10/guest-init.sh": "438c52279754c5c04b26ed9ca14cb6f0b04fbaf6e09fa533ff287ee2523c4f95",
+    "scripts/hafta10/run_recovery.sh": "64ada902c631f20d73aca502b41278fe6b9d95f9ef84053cddcb3fad9ad34067",
+    "scripts/hafta9/build.sh": "55b421fdccd375b00e9d7503459dd0ccd8f663f5440deb925f5208e2898e9205",
+    "scripts/hafta9/mkinit.py": "c226d59a7a11602b352c04510379578fdadd358407e737caee84d387372cf8a8",
+    "scripts/hafta9/run_guest.sh": "62b2af0c46b0a529901bfd5fd8f98a3fa51697e44c55341d243866e2a7976098",
+    "scripts/verify_week10_recovery.py": "66805beab76235f0e5931f4d91c79c1b540fa973f23aa7e9190b88d02ef0794b",
+    "scripts/verify_week9_guest.py": "bf2a7f620dd7396512287b783eaa35e750999b256dd7042e50052da149d73cb9",
+    "src/hafta9/guest_probe.c": "fcb24d169790e26a79f724538bf7d6ae9b4b2e1f96913062de8518ba7209ee8e",
+    "src/hafta9/kcpu_p0.bpf.c": "b34bff9fdb22ae67ab36b14d4352e09c4518733e7d683d4312bddfe553d571ad",
+    "src/hafta9/kcpu_p0.c": "2374033113c258cb12c1525e8bb26f00a59d038c35595117c27070660fd7267e",
+    "src/hafta9/p0_contract.h": "5fbc2ec35608e1b867ec9fdaa1821c73dead4fd2c73ba86852edf488e8541910"
+  }
+}

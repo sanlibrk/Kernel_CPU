@@ -1,0 +1,15 @@
+primary_started_at_utc=2026-12-06T23:02:59Z
+cold_replay_started_at_utc=2026-12-06T23:03:15Z
+virtual_hardware=q35;2-vCPU;4096-MiB;TCG;NIC=none;attached-disks=none;host-exposed-directory=none
+kernel_archive=Ubuntu 26.04 base package 7.0.0-14.14, distro build, not a kernel built from source here
+sample=upstream v7.0 Linux tools/sched_ext/scx_simple -f; guest kernel is the Ubuntu downstream build
+tool_versions=QEMU 10.0.13; Debian Clang 19.1.7; GCC 14.2; bpftool 7.5.0 skeleton tool; upstream static libbpf 1.7.0
+bb7f6d80b387c757b7d14bb93028fcb90f793c5c0d367736ee815a100b3891f0  download/linux-7.0.tar.xz
+6f11cd68fc0d181bb4f9a72e2d0ec6a1c2a69a59f7b9bd6bf9538630d1102456  guest/boot/vmlinuz-7.0.0-14-generic
+2647ebe7e9dcb0a319dff173a9b4f932cdefd6dfaed5908e25784bc9db6c0788  guest/boot/config-7.0.0-14-generic
+75d51dc361edd7f4cec02d6185a4f3f4aa29e01b3800ed4ddbba2c093e4bea7e  guest/vmlinux
+eda1d2bbbc4556deda3cb823b6ab4e9fff2972ac9bd2ba6ed8f31c8b5b3255b2  linux-7.0/tools/sched_ext/build/bin/scx_simple
+2cc089d9d8af88470667745b7f99a90a5b55b168185a8e3845b0d3290c6e26f3  progress-probe
+2567e0883cb112d882db5ef4a3cbd3874bedeaf603bf54179a00dd09baa0dbbb  initramfs.cpio.gz
+57bd346a705b53a0c6eb6bfd0da2779888513a533e3456929b09e7a322328fa9  /sys/kernel/btf/vmlinux
+boot_ELF_BTF_section=57bd346a705b53a0c6eb6bfd0da2779888513a533e3456929b09e7a322328fa9 (7058083 bytes; identical to runtime sysfs BTF)

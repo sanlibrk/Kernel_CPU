@@ -9,6 +9,17 @@ gelecekteki çekirdek deneyinde karıştırılabilecek doğal koşudan koşuya
 oynama görünür. Aşama numarası proje sırasını belirtir; pilotun fiilî tarihi
 6 Aralık 2026 UTC'dir.
 
+## Akademik rapor, sunum ve İP2 model kanıtı
+
+- [Akademik rapor (PDF)](Burak_Sanli_Hafta5_Teknik_Rapor.pdf) · [Raporun Markdown kaynağı](teknik_rapor.md)
+- [Sunum (PDF, 14 slayt)](Burak_Sanli_Hafta5_CPU_Zamanlama.pdf) · [Slayt slayt konuşma metni](sunum_metni.md)
+- [İP2 model matrisi, ham izler ve testler](../../experiments/hafta5/2026-12-06-model/README.md) · [Karar sözleşmesi ve analitik örnekler](model_sozlesmesi.md)
+
+İP2 başlangıcında üç yeni model yük ailesi için 21 politika koşusu ve 9
+eşleşen RR referansı çalıştırıldı. Zaman çizelgesindeki her karar bağımsız
+hazır-kuyruk yürütümüyle karşılaştırıldı; **49 test** geçti. Aşağıdaki A/A
+ölçümü ayrı bir stok Linux düzenek kontrolüdür, model deneyi değildir.
+
 ## Deney düzeni ve doğrulama
 
 1. Bir tohumla AB/BA sırası seçilip karıştırılır. Altı eşleşmede üç AB,

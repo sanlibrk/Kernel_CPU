@@ -1,0 +1,209 @@
+{
+  "schema": 1,
+  "experiment": "ordinary_linux_fixed_window",
+  "policy_load_verified": false,
+  "rollback_verified": false,
+  "observed_at_utc": "2026-12-06T22:43:50.694260+00:00",
+  "machine": {
+    "kernel": "6.18.64",
+    "architecture": "x86_64",
+    "cpu": 0,
+    "scheduler": "SCHED_OTHER",
+    "python": "3.12.16",
+    "sched_ext_state": {
+      "path": "/sys/kernel/sched_ext/state",
+      "visible": false,
+      "status": "not_visible",
+      "readable": null
+    },
+    "kernel_config": {
+      "CONFIG_SCHED_CLASS_EXT": null,
+      "CONFIG_BPF": "y",
+      "CONFIG_BPF_SYSCALL": "y",
+      "CONFIG_BPF_JIT": "n",
+      "CONFIG_DEBUG_INFO_BTF": "n"
+    }
+  },
+  "implementation_sha256": "b68e0f0eb081a0132fd630c5a0de02882d0108efc43dbd3a3d22f8f2f7990661",
+  "profile": {
+    "window_ms": 500,
+    "period_ms": 20,
+    "workers": 2,
+    "foreground_iterations": 2000,
+    "worker_iterations": 4000
+  },
+  "foreground": [
+    {
+      "due_offset_ns": 0,
+      "status": "complete",
+      "wake_ns": 3769842,
+      "response_ns": 3940184
+    },
+    {
+      "due_offset_ns": 20000000,
+      "status": "complete",
+      "wake_ns": 3743496,
+      "response_ns": 3886878
+    },
+    {
+      "due_offset_ns": 40000000,
+      "status": "complete",
+      "wake_ns": 79340,
+      "response_ns": 223524
+    },
+    {
+      "due_offset_ns": 60000000,
+      "status": "complete",
+      "wake_ns": 7753514,
+      "response_ns": 7906751
+    },
+    {
+      "due_offset_ns": 80000000,
+      "status": "complete",
+      "wake_ns": 72096,
+      "response_ns": 215629
+    },
+    {
+      "due_offset_ns": 100000000,
+      "status": "complete",
+      "wake_ns": 72880,
+      "response_ns": 215572
+    },
+    {
+      "due_offset_ns": 120000000,
+      "status": "complete",
+      "wake_ns": 73635,
+      "response_ns": 217418
+    },
+    {
+      "due_offset_ns": 140000000,
+      "status": "complete",
+      "wake_ns": 73067,
+      "response_ns": 216510
+    },
+    {
+      "due_offset_ns": 160000000,
+      "status": "complete",
+      "wake_ns": 71498,
+      "response_ns": 212788
+    },
+    {
+      "due_offset_ns": 180000000,
+      "status": "complete",
+      "wake_ns": 73174,
+      "response_ns": 217788
+    },
+    {
+      "due_offset_ns": 200000000,
+      "status": "complete",
+      "wake_ns": 71785,
+      "response_ns": 215598
+    },
+    {
+      "due_offset_ns": 220000000,
+      "status": "complete",
+      "wake_ns": 74192,
+      "response_ns": 216693
+    },
+    {
+      "due_offset_ns": 240000000,
+      "status": "complete",
+      "wake_ns": 73294,
+      "response_ns": 214904
+    },
+    {
+      "due_offset_ns": 260000000,
+      "status": "complete",
+      "wake_ns": 70794,
+      "response_ns": 212995
+    },
+    {
+      "due_offset_ns": 280000000,
+      "status": "complete",
+      "wake_ns": 72860,
+      "response_ns": 216583
+    },
+    {
+      "due_offset_ns": 300000000,
+      "status": "complete",
+      "wake_ns": 70810,
+      "response_ns": 213392
+    },
+    {
+      "due_offset_ns": 320000000,
+      "status": "complete",
+      "wake_ns": 72687,
+      "response_ns": 215418
+    },
+    {
+      "due_offset_ns": 340000000,
+      "status": "complete",
+      "wake_ns": 3750579,
+      "response_ns": 3893982
+    },
+    {
+      "due_offset_ns": 360000000,
+      "status": "complete",
+      "wake_ns": 72904,
+      "response_ns": 214293
+    },
+    {
+      "due_offset_ns": 380000000,
+      "status": "complete",
+      "wake_ns": 71385,
+      "response_ns": 212995
+    },
+    {
+      "due_offset_ns": 400000000,
+      "status": "complete",
+      "wake_ns": 73341,
+      "response_ns": 213839
+    },
+    {
+      "due_offset_ns": 420000000,
+      "status": "complete",
+      "wake_ns": 74005,
+      "response_ns": 217778
+    },
+    {
+      "due_offset_ns": 440000000,
+      "status": "complete",
+      "wake_ns": 80157,
+      "response_ns": 225342
+    },
+    {
+      "due_offset_ns": 460000000,
+      "status": "complete",
+      "wake_ns": 77387,
+      "response_ns": 219527
+    },
+    {
+      "due_offset_ns": 480000000,
+      "status": "complete",
+      "wake_ns": 78231,
+      "response_ns": 220582
+    }
+  ],
+  "background": [
+    {
+      "worker": 0,
+      "completed": 830,
+      "longest_no_progress_ns": 6272543
+    },
+    {
+      "worker": 1,
+      "completed": 806,
+      "longest_no_progress_ns": 8331485
+    }
+  ],
+  "summary": {
+    "offered": 25,
+    "complete": 25,
+    "missed": 0,
+    "unfinished": 0,
+    "response_p95_ns": 3940184,
+    "wake_p95_ns": 3769842,
+    "background_units": 1636,
+    "longest_no_progress_ns": 8331485
+  }
+}

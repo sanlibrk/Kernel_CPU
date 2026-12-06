@@ -17,6 +17,8 @@ gözlemleri ayrı veri gruplarıdır.
 | [6 Aralık 2026 · Hafta 5, İP2 modeli](hafta5/2026-12-06-model/README.md) | Üç yeni girdi ailesi, 21 politika koşusu + 9 eşleşen RR ve bağımsız karar yürütümü. | Ham CSV ZIP’i, özet, girdi ve kaynak karmaları, 49 test. | [Hafta 5 akademik raporu](../docs/hafta5/teknik_rapor.md) |
 | [6 Aralık 2026 · Hafta 6, İP2 modeli](hafta6/2026-12-06-model/README.md) | İP2: sınırlı kapsamda kapsamlı tarama, karar izi değişmezleri ve dört yanlış varsayıma karşı örnek. | Vaka CSV’si, karşı örneklerin tam izleri, manifest ve tekrar doğrulaması. | [Hafta 6 yöntem ve bulguları](../docs/hafta6/README.md) |
 | [6 Aralık 2026 · Hafta 7, İP2 modeli](hafta7/2026-12-06-model/README.md) | İP2: üç yük ailesinde ayrı kalibrasyon ve sınama, 84 koşu; hiçbir aday üç eşiği birden karşılamadı. | Görev ve iz ZIP’i, hücre özeti, karar dosyası ve manifest. | [Hafta 7 yöntem ve bulguları](../docs/hafta7/README.md) |
+| [6 Aralık 2026 · Hafta 8, İP2 modeli](hafta8/2026-12-06-model/README.md) | 150 stres koşusu ve 30 değişmezlik kontrolü; P0 yalnız çekirdek başlangıç referansı olarak devredildi. | Ham CSV ZIP’i, özet, kontrol ve karar tabloları, geçiş sözleşmesi. | [Hafta 8 yöntem ve bulguları](../docs/hafta8/README.md) |
+| [6 Aralık 2026 · Hafta 9, izole Linux konuğu](hafta9/2026-12-06-guest/README.md) | İP3 başlangıcı: ayrı QEMU konuğunda iki soğuk açılışta altı yükleme ve normal geri dönüş, 18 test işi tamamlandı. | BPF kaynakları, ham seri kayıtlar, yeniden hesaplanmış özet ve SHA-256. | [Hafta 9 yöntem ve bulguları](../docs/hafta9/README.md) |
 
 ## Verilerin anlamı
 

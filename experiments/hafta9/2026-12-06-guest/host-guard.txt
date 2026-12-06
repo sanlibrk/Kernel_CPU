@@ -1,0 +1,2 @@
+W9_REFUSED: dedicated one-vCPU QEMU guest required
+exit=78

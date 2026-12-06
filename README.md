@@ -20,8 +20,8 @@ geliştirmeyi ve hangi yüklerde yararlı veya yetersiz olduğunu açıklamayı 
 Referans politika, sınırlı etkileşimli tercih bütçesini son hazır kuyruğa girişten
 beri beklemeye dayalı yaşlandırmayla birleştirir. C modeli kuralların davranışını
 incelemek için kullanılır; gerçek Linux süreç ölçümleri ayrı değerlendirilir.
-Linux üzerinde özel politika yüklenmesi ve karşılaştırmalı çekirdek deneyleri
-sonraki geliştirme aşamasıdır.
+İlk özel sched_ext prototipi tek vCPU'lu, izole bir Linux konuğunda çalıştırıldı.
+Kontrollü çekirdek performansı karşılaştırması ileri bir aşamadır.
 
 ## Haftalık gelişim ve sunumlar
 
@@ -37,22 +37,24 @@ sunumuna, veri bağlantıları sonuçların dayandığı kayıtlara götürür.
 | [Hafta 5 — Model genişletme ve karar doğrulaması](docs/hafta5/README.md) | İP2 başlangıcı: üç yeni yük ailesinde 21+9 model koşusu, bağımsız karar yürütümü ve 49 test; stok Linux A/A ayrı. | [Akademik rapor PDF](docs/hafta5/Burak_Sanli_Hafta5_Teknik_Rapor.pdf) · [Sunum PDF](docs/hafta5/Burak_Sanli_Hafta5_CPU_Zamanlama.pdf) · [Veriler](experiments/hafta5/2026-12-06-model/README.md) |
 | [Hafta 6 — Sınır koşulları ve model sözleşmesi](docs/hafta6/README.md) | İP2: sınırlı kapsamda kapsamlı tarama, karar izi değişmezleri ve dört yanlış varsayıma karşı örnek. | [Akademik rapor PDF](docs/hafta6/Burak_Sanli_Hafta6_Teknik_Rapor.pdf) · [Sunum PDF](docs/hafta6/Burak_Sanli_Hafta6_CPU_Zamanlama.pdf) · [Veriler](experiments/hafta6/2026-12-06-model/README.md) |
 | [Hafta 7 — Yeni yüklerde parametre ödünleşimleri](docs/hafta7/README.md) | İP2: üç yük ailesinde ayrı kalibrasyon ve sınama, 84 koşu; hiçbir aday üç eşiği birden karşılamadı. | [Akademik rapor PDF](docs/hafta7/Burak_Sanli_Hafta7_Teknik_Rapor.pdf) · [Sunum PDF](docs/hafta7/Burak_Sanli_Hafta7_CPU_Zamanlama.pdf) · [Veriler](experiments/hafta7/2026-12-06-model/README.md) |
+| [Hafta 8 — Faz duyarlılığı, yük baskısı ve İP2 kapanışı](docs/hafta8/README.md) | 150 stres koşusu ve 30 değişmezlik kontrolü; P0 yalnız çekirdek başlangıç referansı olarak devredildi. | [Akademik rapor PDF](docs/hafta8/Burak_Sanli_Hafta8_Teknik_Rapor.pdf) · [Sunum PDF](docs/hafta8/Burak_Sanli_Hafta8_CPU_Zamanlama.pdf) · [Veriler](experiments/hafta8/2026-12-06-model/README.md) |
+| [Hafta 9 — İlk işlevsel sched_ext prototipi](docs/hafta9/README.md) | İP3 başlangıcı: ayrı QEMU konuğunda iki soğuk açılışta altı yükleme ve normal geri dönüş, 18 test işi tamamlandı. | [Akademik rapor PDF](docs/hafta9/Burak_Sanli_Hafta9_Teknik_Rapor.pdf) · [Sunum PDF](docs/hafta9/Burak_Sanli_Hafta9_CPU_Zamanlama.pdf) · [Veriler](experiments/hafta9/2026-12-06-guest/README.md) |
 | [TÜBİTAK 2209-A araştırma önerisi](docs/basvuru/2209a/README.md) | Bireysel CPU zamanlama araştırmasının bilimsel önerisi ve çalışma planı. | [Word](https://raw.githubusercontent.com/sanlibrk/Kernel_CPU/main/docs/basvuru/2209a/2209A_Burak_Sanli_Arastirma_Onerisi.docx) · [PDF](docs/basvuru/2209a/2209A_Burak_Sanli_Arastirma_Onerisi.pdf) |
 
 ## Doğrulanmış geliştirme durumu
 
-Son kayıtlı geliştirme aşaması **6 Aralık 2026 UTC, Hafta 7**'dir. Hafta etiketleri proje sırasını, arşiv tarihleri deneyin fiilî zamanını gösterir.
+Son kayıtlı geliştirme aşaması **6 Aralık 2026 UTC, Hafta 9**'dir. Hafta etiketleri proje sırasını, arşiv tarihleri deneyin fiilî zamanını gösterir.
 
 | Bileşen | Doğrulanan durum | Kanıt |
 |---|---|---|
 | Tek CPU referans modeli | RR ile bütçe/yaşlandırma politikasının görev bazında karşılaştırılması; isteğe bağlı 1 ms karar izi. | [C kaynak kodu](src/scheduler_sim.c) |
-| Otomatik doğrulama | 61 test yöntemi başarılı; başarısız veya atlanan test yok. | [Birleşik test günlüğü](experiments/hafta7/2026-12-06-model/birlesik_testler.txt) |
+| Otomatik doğrulama | 75 test yöntemi başarılı; başarısız veya atlanan test yok. | [Birleşik test günlüğü](experiments/hafta9/2026-12-06-guest/birlesik_testler.txt) |
 | Parametre pilotu | Üç iş yükünde 21 politika ve zaman dilimi eşleşen 9 RR koşusu; 30 iz için CPU/bütçe muhasebesi doğrulaması. | [Özet CSV](experiments/hafta3/2026-11-16/summary.csv) · [Manifest](experiments/hafta3/2026-11-16/manifest.json) |
 | Gerçek Linux başlangıç ölçümü | İlk bulut deneyinde altı SCHED_OTHER koşusu ve toplam 240 kısa iş gözlemi. | [İlk deney grubu](experiments/hafta2/2026-11-05/README.md) |
 | Yerel Ubuntu/WSL doğrulaması | 9 Kasım terminal kaydı; yerel gözlemler bulut ölçümlerinden ayrı tutulur. | [Yerel kayıt](experiments/hafta2/2026-11-09-wsl/README.md) |
 | Sabit pencereli ölçüm | Aynı Linux politikasıyla A/A; ön plan gecikme/kayıpları ve arka plan ilerlemesi birlikte kaydedildi. | [A/A kontrol kaydı](experiments/hafta5/2026-12-06-cloud/README.md) |
 | İzole konuk kabulü | Upstream örnek politika 3/3 başarıyla yüklendi, gözlendi ve kaldırıldı; varsayılan sınıfa dönüş doğrulandı. Projenin kendi politikası değildir. | [Konuk ve ham günlüğü](experiments/hafta4/2026-12-06-vm/README.md) |
-| Çekirdek entegrasyonu | Ortam ön kontrolü kayıtlı; özel politika yükleme ve geri dönüş henüz doğrulanmadı. | [Ön kontrol](experiments/hafta3/2026-11-16/kernel_support.json) |
+| Çekirdek entegrasyonu | İlk özel sched_ext prototipi tek vCPU'lu ayrı QEMU konuğunda yüklenip kaldırıldı. İki açılışta 6/6 normal geri dönüş; hız ölçülmedi. | [9. hafta arşivi](experiments/hafta9/2026-12-06-guest/README.md) |
 
 P0 başlangıç ayarında karışık model yükünün ortalama ilk yanıtı RR'de 11 ms,
 politikada 3 ms'dir. Yoğun etkileşimli yükte ilk yanıt azalırken toplam bekleme
@@ -85,6 +87,7 @@ make week4
 make week5
 make week6-model
 make week7-model
+make week8-model
 ```
 
 Depo zaten bilgisayardaysa mevcut proje klasöründe `git status --short` ve
@@ -99,13 +102,15 @@ yer alır. VS Code'da `Kernel_CPU` klasörü veya
 | Komut | İşlev | Çıktı |
 |---|---|---|
 | `make` | İki C programını derler. | `build/scheduler_sim`, `build/linux_baseline` |
-| `make test` | Model, iz, analiz ve gerçek süreç kontrollerini yürütür. | Terminalde test sonuçları; güncel takım 61 test yöntemi içerir. |
+| `make test` | Model, iz, analiz ve gerçek süreç kontrollerini yürütür. | Terminalde test sonuçları; güncel takım 75 test yöntemi içerir. |
 | `make week3` | Yedi ayarın sınırlı model pilotunu çalıştırır. | `results/hafta3/<yeni-zaman-damgası>/` altında görev/iz CSV'leri, özet ve manifest. |
 | `make week4` | Tek sabit pencereyi sıradan Linux politikasıyla ölçer. | `results/hafta4/` altında JSON. |
 | `make week5` | Dengeli AB/BA sırasıyla aynı politikanın A/A tekrarlarını çalıştırır. | `results/hafta5/` altında ham JSON, özet ve SHA-256. |
 | `make week5-model` | Üç yeni ailede İP2 model matrisi, CPU muhasebesi ve bağımsız karar yürütümü. | `results/hafta5/model-…/` altında girdiler, görev/iz CSV’leri ve özet. |
 | `make week6-model` | Sonlu iki-görev uzayında sınır ve değişmezlik denetimi. | `results/hafta6/model-…/` altında vakalar, karşı örnek izleri ve manifest. |
 | `make week7-model` | Yeni yüklerde eşlenmiş RR, ayrı kalibrasyon ve sınama. | `results/hafta7/model-…/` altında ham izler, özet ve aday kararı. |
+| `make week8-model` | Yük fazı ve arka plan talebi duyarlılığı deneyi. | `results/hafta8/model-…/` altında ham model izleri ve özet. |
+| `make week9-verify` | Özel prototipin arşivlenmiş misafir günlüklerini, karmaları ve geri dönüşleri doğrular. | Salt okunur JSON doğrulaması; çekirdeğe politika yüklemez. |
 | `make kernel-check` | Çekirdek arayüzlerini, araçları ve süreç yetkilerini inceler. | Terminalde JSON ön kontrolü; politika yüklemez. |
 | `make experiment` | İkinci haftanın deney protokolünü yeniden çalıştırır. | Yeni `results/week2-.../` klasöründe altı model, altı Linux koşusu ve test kaydı. |
 | `make presentation` | İkinci hafta sunumunu tarihsel arşivden üretir. | İkinci hafta PDF'si ve grafikleri. |

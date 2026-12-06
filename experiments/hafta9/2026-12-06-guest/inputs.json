@@ -1,0 +1,48 @@
+{
+  "artifact_sha256": {
+    "guest_probe": "67a1a72fa4948af2795d179db925c1ecde4248d51ba351cfef29409126966a9a",
+    "initramfs.cpio.gz": "8911bb25343db17873549e2f57a39ec00f1f99841e5886acb6e0e7b5b36647c8",
+    "kcpu_p0": "562c45a3c29db13d6e4e1832fa469f2741c50de91ce064c1838b13be3042ff1f",
+    "kcpu_p0.bpf.o": "df6bfea954fcc2f328ce9f530ae39de320f562b2b78992a3373632b60fcb4675",
+    "vmlinux": "57bd346a705b53a0c6eb6bfd0da2779888513a533e3456929b09e7a322328fa9",
+    "vmlinuz-7.0.0-14-generic": "6f11cd68fc0d181bb4f9a72e2d0ec6a1c2a69a59f7b9bd6bf9538630d1102456"
+  },
+  "bpftool": "7.5.0 (bundled libbpf reports 1.5); loader links upstream build libbpf 1.7.0",
+  "clock_policy": "two sequential cold boots of identical initramfs; record UTC boundaries only",
+  "compiler": "Clang 19.1.7 BPF v3; GCC 14.2.0 host userland",
+  "external_input_sha256": {
+    "bpftool": "9a68a273d9feb855f882cca70521328eb395cb698a5aa7d898de0713c2ddfc66",
+    "busybox": "7ae95c260622412ceba6eb9f45d68f616cdc091a1d71d6c0a08b5875bb2c31dd",
+    "clang": "0a3c55936ac43954fbe4914e6e73b577ca9e35e75d89ef13d3e28c187f41ca1a",
+    "kernel_config": "2647ebe7e9dcb0a319dff173a9b4f932cdefd6dfaed5908e25784bc9db6c0788",
+    "kernel_image": "6f11cd68fc0d181bb4f9a72e2d0ec6a1c2a69a59f7b9bd6bf9538630d1102456",
+    "libbpf.a": "39a889c831b52c178fd4f017405722ee909a08784d47f4924e2ae139d4b28e06",
+    "qemu-system-x86_64": "d3c1a558ad220e77a4412048c8d96b44f8c2b41c7ad2a4ecfe522a4b122fe067",
+    "seabios": "fc6d2ea888862e6b26d53fb877ab712324726eb8f44eb6baf076c64a31f1c3fb",
+    "vmlinux.h": "2e3746922479e46934a032f38d84016881aca2f1653b269e75bf10c7566e7888"
+  },
+  "kernel_build": "Ubuntu 7.0.0-14-generic, x86-64",
+  "loader_guest_runtime_sha256": {
+    "ld-linux-x86-64.so.2": "8642358c60bdf4579911381070c69cc7b1a447809b73d483ce799c4421609d21",
+    "libc.so.6": "cc7377e8816cefadbb4ee083f5387f67a4a883d90bc273160842a6ac075af662",
+    "libelf.so.1": "9750ae785e2718a570c42b3f757eb263a3ba8abf057945e84f749f6ae5a896c5",
+    "libz.so.1": "6c13931760210e8b391b63a337dfe4071346c4ad6e3827694edb7b6989bb16dd",
+    "libzstd.so.1": "2b6086dc619ad12d716a5a6a6cec162b7ff9a71bd772b1d07b51751c503afefd"
+  },
+  "scope": "in-guest only; host compilation and guarded refusal",
+  "source_sha256": {
+    "scripts/hafta9/build.sh": "55b421fdccd375b00e9d7503459dd0ccd8f663f5440deb925f5208e2898e9205",
+    "scripts/hafta9/guest-init.sh": "bd03deaef40a1b1bb06dacc18caea22889474c592626f052b285c269fa20fdcb",
+    "scripts/hafta9/mkinit.py": "c226d59a7a11602b352c04510379578fdadd358407e737caee84d387372cf8a8",
+    "scripts/hafta9/run_guest.sh": "62b2af0c46b0a529901bfd5fd8f98a3fa51697e44c55341d243866e2a7976098",
+    "scripts/verify_week9_guest.py": "bf2a7f620dd7396512287b783eaa35e750999b256dd7042e50052da149d73cb9",
+    "src/hafta9/contract_test.c": "22c67f4e73c4c61e4d09ef1a364e2b955b56236c6f710dd488cbfb68fc578592",
+    "src/hafta9/guest_probe.c": "fcb24d169790e26a79f724538bf7d6ae9b4b2e1f96913062de8518ba7209ee8e",
+    "src/hafta9/kcpu_p0.bpf.c": "b34bff9fdb22ae67ab36b14d4352e09c4518733e7d683d4312bddfe553d571ad",
+    "src/hafta9/kcpu_p0.c": "2374033113c258cb12c1525e8bb26f00a59d038c35595117c27070660fd7267e",
+    "src/hafta9/p0_contract.h": "5fbc2ec35608e1b867ec9fdaa1821c73dead4fd2c73ba86852edf488e8541910",
+    "tests/test_week9_guest.py": "86c6d6c34ec4204118471340f88d02ecea4740afb824bbdbecf00dd41ca66715"
+  },
+  "upstream_headers": "Linux v7.0",
+  "vm": "QEMU 10.0.13, TCG single-thread, Q35, 1 vCPU, 4096 MiB, no virtual NIC/storage/share"
+}

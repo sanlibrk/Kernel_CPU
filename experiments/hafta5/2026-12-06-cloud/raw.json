@@ -1,0 +1,2587 @@
+{
+  "schema": 1,
+  "comparison": "AA_runner_control",
+  "seed": 2209,
+  "pairs": [
+    {
+      "pair": 1,
+      "order": "BA",
+      "trials": [
+        {
+          "label": "B",
+          "result": {
+            "schema": 1,
+            "experiment": "ordinary_linux_fixed_window",
+            "policy_load_verified": false,
+            "rollback_verified": false,
+            "observed_at_utc": "2026-12-06T22:44:48.574847+00:00",
+            "machine": {
+              "kernel": "6.18.64",
+              "architecture": "x86_64",
+              "cpu": 0,
+              "scheduler": "SCHED_OTHER",
+              "python": "3.12.16",
+              "sched_ext_state": {
+                "path": "/sys/kernel/sched_ext/state",
+                "visible": false,
+                "status": "not_visible",
+                "readable": null
+              },
+              "kernel_config": {
+                "CONFIG_SCHED_CLASS_EXT": null,
+                "CONFIG_BPF": "y",
+                "CONFIG_BPF_SYSCALL": "y",
+                "CONFIG_BPF_JIT": "n",
+                "CONFIG_DEBUG_INFO_BTF": "n"
+              }
+            },
+            "implementation_sha256": "b68e0f0eb081a0132fd630c5a0de02882d0108efc43dbd3a3d22f8f2f7990661",
+            "profile": {
+              "window_ms": 500,
+              "period_ms": 20,
+              "workers": 2,
+              "foreground_iterations": 2000,
+              "worker_iterations": 4000
+            },
+            "foreground": [
+              {
+                "due_offset_ns": 0,
+                "status": "complete",
+                "wake_ns": 3070342,
+                "response_ns": 3224901
+              },
+              {
+                "due_offset_ns": 20000000,
+                "status": "complete",
+                "wake_ns": 3078998,
+                "response_ns": 3277803
+              },
+              {
+                "due_offset_ns": 40000000,
+                "status": "complete",
+                "wake_ns": 76062,
+                "response_ns": 223851
+              },
+              {
+                "due_offset_ns": 60000000,
+                "status": "complete",
+                "wake_ns": 3073215,
+                "response_ns": 3239141
+              },
+              {
+                "due_offset_ns": 80000000,
+                "status": "complete",
+                "wake_ns": 69608,
+                "response_ns": 221563
+              },
+              {
+                "due_offset_ns": 100000000,
+                "status": "complete",
+                "wake_ns": 71102,
+                "response_ns": 215576
+              },
+              {
+                "due_offset_ns": 120000000,
+                "status": "complete",
+                "wake_ns": 90233,
+                "response_ns": 305342
+              },
+              {
+                "due_offset_ns": 140000000,
+                "status": "complete",
+                "wake_ns": 79290,
+                "response_ns": 226198
+              },
+              {
+                "due_offset_ns": 160000000,
+                "status": "complete",
+                "wake_ns": 78592,
+                "response_ns": 222084
+              },
+              {
+                "due_offset_ns": 180000000,
+                "status": "complete",
+                "wake_ns": 70572,
+                "response_ns": 213184
+              },
+              {
+                "due_offset_ns": 200000000,
+                "status": "complete",
+                "wake_ns": 78587,
+                "response_ns": 222391
+              },
+              {
+                "due_offset_ns": 220000000,
+                "status": "complete",
+                "wake_ns": 80282,
+                "response_ns": 224185
+              },
+              {
+                "due_offset_ns": 240000000,
+                "status": "complete",
+                "wake_ns": 76138,
+                "response_ns": 221574
+              },
+              {
+                "due_offset_ns": 260000000,
+                "status": "complete",
+                "wake_ns": 76763,
+                "response_ns": 220385
+              },
+              {
+                "due_offset_ns": 280000000,
+                "status": "complete",
+                "wake_ns": 92749,
+                "response_ns": 235951
+              },
+              {
+                "due_offset_ns": 300000000,
+                "status": "complete",
+                "wake_ns": 3052316,
+                "response_ns": 3201077
+              },
+              {
+                "due_offset_ns": 320000000,
+                "status": "complete",
+                "wake_ns": 68629,
+                "response_ns": 210469
+              },
+              {
+                "due_offset_ns": 340000000,
+                "status": "complete",
+                "wake_ns": 68561,
+                "response_ns": 210101
+              },
+              {
+                "due_offset_ns": 360000000,
+                "status": "complete",
+                "wake_ns": 70506,
+                "response_ns": 212827
+              },
+              {
+                "due_offset_ns": 380000000,
+                "status": "complete",
+                "wake_ns": 72753,
+                "response_ns": 216596
+              },
+              {
+                "due_offset_ns": 400000000,
+                "status": "complete",
+                "wake_ns": 70763,
+                "response_ns": 215467
+              },
+              {
+                "due_offset_ns": 420000000,
+                "status": "complete",
+                "wake_ns": 68692,
+                "response_ns": 211534
+              },
+              {
+                "due_offset_ns": 440000000,
+                "status": "complete",
+                "wake_ns": 70188,
+                "response_ns": 216695
+              },
+              {
+                "due_offset_ns": 460000000,
+                "status": "complete",
+                "wake_ns": 77140,
+                "response_ns": 221824
+              },
+              {
+                "due_offset_ns": 480000000,
+                "status": "complete",
+                "wake_ns": 85035,
+                "response_ns": 231662
+              }
+            ],
+            "background": [
+              {
+                "worker": 0,
+                "completed": 760,
+                "longest_no_progress_ns": 6223481
+              },
+              {
+                "worker": 1,
+                "completed": 762,
+                "longest_no_progress_ns": 8549417
+              }
+            ],
+            "summary": {
+              "offered": 25,
+              "complete": 25,
+              "missed": 0,
+              "unfinished": 0,
+              "response_p95_ns": 3239141,
+              "wake_p95_ns": 3073215,
+              "background_units": 1522,
+              "longest_no_progress_ns": 8549417
+            }
+          }
+        },
+        {
+          "label": "A",
+          "result": {
+            "schema": 1,
+            "experiment": "ordinary_linux_fixed_window",
+            "policy_load_verified": false,
+            "rollback_verified": false,
+            "observed_at_utc": "2026-12-06T22:44:49.215845+00:00",
+            "machine": {
+              "kernel": "6.18.64",
+              "architecture": "x86_64",
+              "cpu": 0,
+              "scheduler": "SCHED_OTHER",
+              "python": "3.12.16",
+              "sched_ext_state": {
+                "path": "/sys/kernel/sched_ext/state",
+                "visible": false,
+                "status": "not_visible",
+                "readable": null
+              },
+              "kernel_config": {
+                "CONFIG_SCHED_CLASS_EXT": null,
+                "CONFIG_BPF": "y",
+                "CONFIG_BPF_SYSCALL": "y",
+                "CONFIG_BPF_JIT": "n",
+                "CONFIG_DEBUG_INFO_BTF": "n"
+              }
+            },
+            "implementation_sha256": "b68e0f0eb081a0132fd630c5a0de02882d0108efc43dbd3a3d22f8f2f7990661",
+            "profile": {
+              "window_ms": 500,
+              "period_ms": 20,
+              "workers": 2,
+              "foreground_iterations": 2000,
+              "worker_iterations": 4000
+            },
+            "foreground": [
+              {
+                "due_offset_ns": 0,
+                "status": "complete",
+                "wake_ns": 5678758,
+                "response_ns": 5830102
+              },
+              {
+                "due_offset_ns": 20000000,
+                "status": "complete",
+                "wake_ns": 75177,
+                "response_ns": 215335
+              },
+              {
+                "due_offset_ns": 40000000,
+                "status": "complete",
+                "wake_ns": 68461,
+                "response_ns": 210221
+              },
+              {
+                "due_offset_ns": 60000000,
+                "status": "complete",
+                "wake_ns": 71138,
+                "response_ns": 213639
+              },
+              {
+                "due_offset_ns": 80000000,
+                "status": "complete",
+                "wake_ns": 76348,
+                "response_ns": 217927
+              },
+              {
+                "due_offset_ns": 100000000,
+                "status": "complete",
+                "wake_ns": 428633,
+                "response_ns": 607388
+              },
+              {
+                "due_offset_ns": 120000000,
+                "status": "complete",
+                "wake_ns": 77955,
+                "response_ns": 218483
+              },
+              {
+                "due_offset_ns": 140000000,
+                "status": "complete",
+                "wake_ns": 75664,
+                "response_ns": 218115
+              },
+              {
+                "due_offset_ns": 160000000,
+                "status": "complete",
+                "wake_ns": 75357,
+                "response_ns": 217267
+              },
+              {
+                "due_offset_ns": 180000000,
+                "status": "complete",
+                "wake_ns": 5671602,
+                "response_ns": 5813322
+              },
+              {
+                "due_offset_ns": 200000000,
+                "status": "complete",
+                "wake_ns": 69143,
+                "response_ns": 207849
+              },
+              {
+                "due_offset_ns": 220000000,
+                "status": "complete",
+                "wake_ns": 69297,
+                "response_ns": 209084
+              },
+              {
+                "due_offset_ns": 240000000,
+                "status": "complete",
+                "wake_ns": 68497,
+                "response_ns": 209446
+              },
+              {
+                "due_offset_ns": 260000000,
+                "status": "complete",
+                "wake_ns": 68540,
+                "response_ns": 209980
+              },
+              {
+                "due_offset_ns": 280000000,
+                "status": "complete",
+                "wake_ns": 70166,
+                "response_ns": 210143
+              },
+              {
+                "due_offset_ns": 300000000,
+                "status": "complete",
+                "wake_ns": 72592,
+                "response_ns": 212720
+              },
+              {
+                "due_offset_ns": 320000000,
+                "status": "complete",
+                "wake_ns": 69740,
+                "response_ns": 210018
+              },
+              {
+                "due_offset_ns": 340000000,
+                "status": "complete",
+                "wake_ns": 69273,
+                "response_ns": 211724
+              },
+              {
+                "due_offset_ns": 360000000,
+                "status": "complete",
+                "wake_ns": 72770,
+                "response_ns": 213388
+              },
+              {
+                "due_offset_ns": 380000000,
+                "status": "complete",
+                "wake_ns": 71371,
+                "response_ns": 211729
+              },
+              {
+                "due_offset_ns": 400000000,
+                "status": "complete",
+                "wake_ns": 72265,
+                "response_ns": 213274
+              },
+              {
+                "due_offset_ns": 420000000,
+                "status": "complete",
+                "wake_ns": 69634,
+                "response_ns": 210904
+              },
+              {
+                "due_offset_ns": 440000000,
+                "status": "complete",
+                "wake_ns": 72571,
+                "response_ns": 213079
+              },
+              {
+                "due_offset_ns": 460000000,
+                "status": "complete",
+                "wake_ns": 70531,
+                "response_ns": 212782
+              },
+              {
+                "due_offset_ns": 480000000,
+                "status": "complete",
+                "wake_ns": 68099,
+                "response_ns": 229398
+              }
+            ],
+            "background": [
+              {
+                "worker": 0,
+                "completed": 775,
+                "longest_no_progress_ns": 8481467
+              },
+              {
+                "worker": 1,
+                "completed": 788,
+                "longest_no_progress_ns": 8512372
+              }
+            ],
+            "summary": {
+              "offered": 25,
+              "complete": 25,
+              "missed": 0,
+              "unfinished": 0,
+              "response_p95_ns": 5813322,
+              "wake_p95_ns": 5671602,
+              "background_units": 1563,
+              "longest_no_progress_ns": 8512372
+            }
+          }
+        }
+      ]
+    },
+    {
+      "pair": 2,
+      "order": "AB",
+      "trials": [
+        {
+          "label": "A",
+          "result": {
+            "schema": 1,
+            "experiment": "ordinary_linux_fixed_window",
+            "policy_load_verified": false,
+            "rollback_verified": false,
+            "observed_at_utc": "2026-12-06T22:44:49.892816+00:00",
+            "machine": {
+              "kernel": "6.18.64",
+              "architecture": "x86_64",
+              "cpu": 0,
+              "scheduler": "SCHED_OTHER",
+              "python": "3.12.16",
+              "sched_ext_state": {
+                "path": "/sys/kernel/sched_ext/state",
+                "visible": false,
+                "status": "not_visible",
+                "readable": null
+              },
+              "kernel_config": {
+                "CONFIG_SCHED_CLASS_EXT": null,
+                "CONFIG_BPF": "y",
+                "CONFIG_BPF_SYSCALL": "y",
+                "CONFIG_BPF_JIT": "n",
+                "CONFIG_DEBUG_INFO_BTF": "n"
+              }
+            },
+            "implementation_sha256": "b68e0f0eb081a0132fd630c5a0de02882d0108efc43dbd3a3d22f8f2f7990661",
+            "profile": {
+              "window_ms": 500,
+              "period_ms": 20,
+              "workers": 2,
+              "foreground_iterations": 2000,
+              "worker_iterations": 4000
+            },
+            "foreground": [
+              {
+                "due_offset_ns": 0,
+                "status": "complete",
+                "wake_ns": 5434135,
+                "response_ns": 5585780
+              },
+              {
+                "due_offset_ns": 20000000,
+                "status": "complete",
+                "wake_ns": 72124,
+                "response_ns": 235186
+              },
+              {
+                "due_offset_ns": 40000000,
+                "status": "complete",
+                "wake_ns": 123162,
+                "response_ns": 282918
+              },
+              {
+                "due_offset_ns": 60000000,
+                "status": "complete",
+                "wake_ns": 68534,
+                "response_ns": 252777
+              },
+              {
+                "due_offset_ns": 80000000,
+                "status": "complete",
+                "wake_ns": 70058,
+                "response_ns": 224998
+              },
+              {
+                "due_offset_ns": 100000000,
+                "status": "complete",
+                "wake_ns": 67187,
+                "response_ns": 224951
+              },
+              {
+                "due_offset_ns": 120000000,
+                "status": "complete",
+                "wake_ns": 69703,
+                "response_ns": 236981
+              },
+              {
+                "due_offset_ns": 140000000,
+                "status": "complete",
+                "wake_ns": 71128,
+                "response_ns": 250674
+              },
+              {
+                "due_offset_ns": 160000000,
+                "status": "complete",
+                "wake_ns": 68848,
+                "response_ns": 225029
+              },
+              {
+                "due_offset_ns": 180000000,
+                "status": "complete",
+                "wake_ns": 70393,
+                "response_ns": 229809
+              },
+              {
+                "due_offset_ns": 200000000,
+                "status": "complete",
+                "wake_ns": 69133,
+                "response_ns": 223973
+              },
+              {
+                "due_offset_ns": 220000000,
+                "status": "complete",
+                "wake_ns": 74975,
+                "response_ns": 250836
+              },
+              {
+                "due_offset_ns": 240000000,
+                "status": "complete",
+                "wake_ns": 69399,
+                "response_ns": 226272
+              },
+              {
+                "due_offset_ns": 260000000,
+                "status": "complete",
+                "wake_ns": 70534,
+                "response_ns": 254586
+              },
+              {
+                "due_offset_ns": 280000000,
+                "status": "complete",
+                "wake_ns": 67512,
+                "response_ns": 224535
+              },
+              {
+                "due_offset_ns": 300000000,
+                "status": "complete",
+                "wake_ns": 77500,
+                "response_ns": 308412
+              },
+              {
+                "due_offset_ns": 320000000,
+                "status": "complete",
+                "wake_ns": 888794,
+                "response_ns": 1473570
+              },
+              {
+                "due_offset_ns": 340000000,
+                "status": "complete",
+                "wake_ns": 4047087,
+                "response_ns": 4237829
+              },
+              {
+                "due_offset_ns": 360000000,
+                "status": "complete",
+                "wake_ns": 304234,
+                "response_ns": 467876
+              },
+              {
+                "due_offset_ns": 380000000,
+                "status": "complete",
+                "wake_ns": 842354,
+                "response_ns": 1117451
+              },
+              {
+                "due_offset_ns": 400000000,
+                "status": "complete",
+                "wake_ns": 5290427,
+                "response_ns": 5585474
+              },
+              {
+                "due_offset_ns": 420000000,
+                "status": "complete",
+                "wake_ns": 774799,
+                "response_ns": 938091
+              },
+              {
+                "due_offset_ns": 440000000,
+                "status": "complete",
+                "wake_ns": 342110,
+                "response_ns": 501226
+              },
+              {
+                "due_offset_ns": 460000000,
+                "status": "complete",
+                "wake_ns": 3042915,
+                "response_ns": 17966516
+              },
+              {
+                "due_offset_ns": 480000000,
+                "status": "complete",
+                "wake_ns": 2441767,
+                "response_ns": 2671908
+              }
+            ],
+            "background": [
+              {
+                "worker": 0,
+                "completed": 664,
+                "longest_no_progress_ns": 9909483
+              },
+              {
+                "worker": 1,
+                "completed": 682,
+                "longest_no_progress_ns": 10638542
+              }
+            ],
+            "summary": {
+              "offered": 25,
+              "complete": 25,
+              "missed": 0,
+              "unfinished": 0,
+              "response_p95_ns": 5585780,
+              "wake_p95_ns": 5290427,
+              "background_units": 1346,
+              "longest_no_progress_ns": 10638542
+            }
+          }
+        },
+        {
+          "label": "B",
+          "result": {
+            "schema": 1,
+            "experiment": "ordinary_linux_fixed_window",
+            "policy_load_verified": false,
+            "rollback_verified": false,
+            "observed_at_utc": "2026-12-06T22:44:50.585619+00:00",
+            "machine": {
+              "kernel": "6.18.64",
+              "architecture": "x86_64",
+              "cpu": 0,
+              "scheduler": "SCHED_OTHER",
+              "python": "3.12.16",
+              "sched_ext_state": {
+                "path": "/sys/kernel/sched_ext/state",
+                "visible": false,
+                "status": "not_visible",
+                "readable": null
+              },
+              "kernel_config": {
+                "CONFIG_SCHED_CLASS_EXT": null,
+                "CONFIG_BPF": "y",
+                "CONFIG_BPF_SYSCALL": "y",
+                "CONFIG_BPF_JIT": "n",
+                "CONFIG_DEBUG_INFO_BTF": "n"
+              }
+            },
+            "implementation_sha256": "b68e0f0eb081a0132fd630c5a0de02882d0108efc43dbd3a3d22f8f2f7990661",
+            "profile": {
+              "window_ms": 500,
+              "period_ms": 20,
+              "workers": 2,
+              "foreground_iterations": 2000,
+              "worker_iterations": 4000
+            },
+            "foreground": [
+              {
+                "due_offset_ns": 0,
+                "status": "complete",
+                "wake_ns": 113632,
+                "response_ns": 8289486
+              },
+              {
+                "due_offset_ns": 20000000,
+                "status": "complete",
+                "wake_ns": 69701,
+                "response_ns": 224029
+              },
+              {
+                "due_offset_ns": 40000000,
+                "status": "complete",
+                "wake_ns": 71545,
+                "response_ns": 227707
+              },
+              {
+                "due_offset_ns": 60000000,
+                "status": "complete",
+                "wake_ns": 69566,
+                "response_ns": 224004
+              },
+              {
+                "due_offset_ns": 80000000,
+                "status": "complete",
+                "wake_ns": 74115,
+                "response_ns": 233892
+              },
+              {
+                "due_offset_ns": 100000000,
+                "status": "complete",
+                "wake_ns": 73166,
+                "response_ns": 228466
+              },
+              {
+                "due_offset_ns": 120000000,
+                "status": "complete",
+                "wake_ns": 70355,
+                "response_ns": 227899
+              },
+              {
+                "due_offset_ns": 140000000,
+                "status": "complete",
+                "wake_ns": 72140,
+                "response_ns": 348459
+              },
+              {
+                "due_offset_ns": 160000000,
+                "status": "complete",
+                "wake_ns": 72253,
+                "response_ns": 230678
+              },
+              {
+                "due_offset_ns": 180000000,
+                "status": "complete",
+                "wake_ns": 72296,
+                "response_ns": 313103
+              },
+              {
+                "due_offset_ns": 200000000,
+                "status": "complete",
+                "wake_ns": 71447,
+                "response_ns": 237313
+              },
+              {
+                "due_offset_ns": 220000000,
+                "status": "complete",
+                "wake_ns": 4136002,
+                "response_ns": 4277011
+              },
+              {
+                "due_offset_ns": 240000000,
+                "status": "complete",
+                "wake_ns": 69941,
+                "response_ns": 226873
+              },
+              {
+                "due_offset_ns": 260000000,
+                "status": "complete",
+                "wake_ns": 70754,
+                "response_ns": 227056
+              },
+              {
+                "due_offset_ns": 280000000,
+                "status": "complete",
+                "wake_ns": 68945,
+                "response_ns": 292276
+              },
+              {
+                "due_offset_ns": 300000000,
+                "status": "complete",
+                "wake_ns": 73504,
+                "response_ns": 228864
+              },
+              {
+                "due_offset_ns": 320000000,
+                "status": "complete",
+                "wake_ns": 72315,
+                "response_ns": 228336
+              },
+              {
+                "due_offset_ns": 340000000,
+                "status": "complete",
+                "wake_ns": 69153,
+                "response_ns": 225595
+              },
+              {
+                "due_offset_ns": 360000000,
+                "status": "complete",
+                "wake_ns": 72291,
+                "response_ns": 229704
+              },
+              {
+                "due_offset_ns": 380000000,
+                "status": "complete",
+                "wake_ns": 72763,
+                "response_ns": 229686
+              },
+              {
+                "due_offset_ns": 400000000,
+                "status": "complete",
+                "wake_ns": 70994,
+                "response_ns": 226845
+              },
+              {
+                "due_offset_ns": 420000000,
+                "status": "complete",
+                "wake_ns": 73030,
+                "response_ns": 233497
+              },
+              {
+                "due_offset_ns": 440000000,
+                "status": "complete",
+                "wake_ns": 68045,
+                "response_ns": 224276
+              },
+              {
+                "due_offset_ns": 460000000,
+                "status": "complete",
+                "wake_ns": 68017,
+                "response_ns": 449893
+              },
+              {
+                "due_offset_ns": 480000000,
+                "status": "complete",
+                "wake_ns": 73719,
+                "response_ns": 231883
+              }
+            ],
+            "background": [
+              {
+                "worker": 0,
+                "completed": 799,
+                "longest_no_progress_ns": 8522568
+              },
+              {
+                "worker": 1,
+                "completed": 791,
+                "longest_no_progress_ns": 8316983
+              }
+            ],
+            "summary": {
+              "offered": 25,
+              "complete": 25,
+              "missed": 0,
+              "unfinished": 0,
+              "response_p95_ns": 4277011,
+              "wake_p95_ns": 113632,
+              "background_units": 1590,
+              "longest_no_progress_ns": 8522568
+            }
+          }
+        }
+      ]
+    },
+    {
+      "pair": 3,
+      "order": "AB",
+      "trials": [
+        {
+          "label": "A",
+          "result": {
+            "schema": 1,
+            "experiment": "ordinary_linux_fixed_window",
+            "policy_load_verified": false,
+            "rollback_verified": false,
+            "observed_at_utc": "2026-12-06T22:44:51.227000+00:00",
+            "machine": {
+              "kernel": "6.18.64",
+              "architecture": "x86_64",
+              "cpu": 0,
+              "scheduler": "SCHED_OTHER",
+              "python": "3.12.16",
+              "sched_ext_state": {
+                "path": "/sys/kernel/sched_ext/state",
+                "visible": false,
+                "status": "not_visible",
+                "readable": null
+              },
+              "kernel_config": {
+                "CONFIG_SCHED_CLASS_EXT": null,
+                "CONFIG_BPF": "y",
+                "CONFIG_BPF_SYSCALL": "y",
+                "CONFIG_BPF_JIT": "n",
+                "CONFIG_DEBUG_INFO_BTF": "n"
+              }
+            },
+            "implementation_sha256": "b68e0f0eb081a0132fd630c5a0de02882d0108efc43dbd3a3d22f8f2f7990661",
+            "profile": {
+              "window_ms": 500,
+              "period_ms": 20,
+              "workers": 2,
+              "foreground_iterations": 2000,
+              "worker_iterations": 4000
+            },
+            "foreground": [
+              {
+                "due_offset_ns": 0,
+                "status": "complete",
+                "wake_ns": 3045671,
+                "response_ns": 3197636
+              },
+              {
+                "due_offset_ns": 20000000,
+                "status": "complete",
+                "wake_ns": 3022189,
+                "response_ns": 3163268
+              },
+              {
+                "due_offset_ns": 40000000,
+                "status": "complete",
+                "wake_ns": 77179,
+                "response_ns": 220070
+              },
+              {
+                "due_offset_ns": 60000000,
+                "status": "complete",
+                "wake_ns": 3031538,
+                "response_ns": 3173739
+              },
+              {
+                "due_offset_ns": 80000000,
+                "status": "complete",
+                "wake_ns": 84160,
+                "response_ns": 228864
+              },
+              {
+                "due_offset_ns": 100000000,
+                "status": "complete",
+                "wake_ns": 78263,
+                "response_ns": 222266
+              },
+              {
+                "due_offset_ns": 120000000,
+                "status": "complete",
+                "wake_ns": 73539,
+                "response_ns": 215610
+              },
+              {
+                "due_offset_ns": 140000000,
+                "status": "complete",
+                "wake_ns": 71719,
+                "response_ns": 213049
+              },
+              {
+                "due_offset_ns": 160000000,
+                "status": "complete",
+                "wake_ns": 70390,
+                "response_ns": 222415
+              },
+              {
+                "due_offset_ns": 180000000,
+                "status": "complete",
+                "wake_ns": 73247,
+                "response_ns": 215448
+              },
+              {
+                "due_offset_ns": 200000000,
+                "status": "complete",
+                "wake_ns": 71086,
+                "response_ns": 213547
+              },
+              {
+                "due_offset_ns": 220000000,
+                "status": "complete",
+                "wake_ns": 70869,
+                "response_ns": 211667
+              },
+              {
+                "due_offset_ns": 240000000,
+                "status": "complete",
+                "wake_ns": 66344,
+                "response_ns": 207854
+              },
+              {
+                "due_offset_ns": 260000000,
+                "status": "complete",
+                "wake_ns": 66708,
+                "response_ns": 207136
+              },
+              {
+                "due_offset_ns": 280000000,
+                "status": "complete",
+                "wake_ns": 70496,
+                "response_ns": 212447
+              },
+              {
+                "due_offset_ns": 300000000,
+                "status": "complete",
+                "wake_ns": 3031165,
+                "response_ns": 3172635
+              },
+              {
+                "due_offset_ns": 320000000,
+                "status": "complete",
+                "wake_ns": 68489,
+                "response_ns": 209828
+              },
+              {
+                "due_offset_ns": 340000000,
+                "status": "complete",
+                "wake_ns": 70915,
+                "response_ns": 213636
+              },
+              {
+                "due_offset_ns": 360000000,
+                "status": "complete",
+                "wake_ns": 872235,
+                "response_ns": 1029538
+              },
+              {
+                "due_offset_ns": 380000000,
+                "status": "complete",
+                "wake_ns": 73594,
+                "response_ns": 216075
+              },
+              {
+                "due_offset_ns": 400000000,
+                "status": "complete",
+                "wake_ns": 68409,
+                "response_ns": 209619
+              },
+              {
+                "due_offset_ns": 420000000,
+                "status": "complete",
+                "wake_ns": 66400,
+                "response_ns": 206327
+              },
+              {
+                "due_offset_ns": 440000000,
+                "status": "complete",
+                "wake_ns": 68555,
+                "response_ns": 210225
+              },
+              {
+                "due_offset_ns": 460000000,
+                "status": "complete",
+                "wake_ns": 69930,
+                "response_ns": 211139
+              },
+              {
+                "due_offset_ns": 480000000,
+                "status": "complete",
+                "wake_ns": 68410,
+                "response_ns": 210270
+              }
+            ],
+            "background": [
+              {
+                "worker": 0,
+                "completed": 782,
+                "longest_no_progress_ns": 6343748
+              },
+              {
+                "worker": 1,
+                "completed": 779,
+                "longest_no_progress_ns": 8442519
+              }
+            ],
+            "summary": {
+              "offered": 25,
+              "complete": 25,
+              "missed": 0,
+              "unfinished": 0,
+              "response_p95_ns": 3173739,
+              "wake_p95_ns": 3031538,
+              "background_units": 1561,
+              "longest_no_progress_ns": 8442519
+            }
+          }
+        },
+        {
+          "label": "B",
+          "result": {
+            "schema": 1,
+            "experiment": "ordinary_linux_fixed_window",
+            "policy_load_verified": false,
+            "rollback_verified": false,
+            "observed_at_utc": "2026-12-06T22:44:51.867778+00:00",
+            "machine": {
+              "kernel": "6.18.64",
+              "architecture": "x86_64",
+              "cpu": 0,
+              "scheduler": "SCHED_OTHER",
+              "python": "3.12.16",
+              "sched_ext_state": {
+                "path": "/sys/kernel/sched_ext/state",
+                "visible": false,
+                "status": "not_visible",
+                "readable": null
+              },
+              "kernel_config": {
+                "CONFIG_SCHED_CLASS_EXT": null,
+                "CONFIG_BPF": "y",
+                "CONFIG_BPF_SYSCALL": "y",
+                "CONFIG_BPF_JIT": "n",
+                "CONFIG_DEBUG_INFO_BTF": "n"
+              }
+            },
+            "implementation_sha256": "b68e0f0eb081a0132fd630c5a0de02882d0108efc43dbd3a3d22f8f2f7990661",
+            "profile": {
+              "window_ms": 500,
+              "period_ms": 20,
+              "workers": 2,
+              "foreground_iterations": 2000,
+              "worker_iterations": 4000
+            },
+            "foreground": [
+              {
+                "due_offset_ns": 0,
+                "status": "complete",
+                "wake_ns": 6322611,
+                "response_ns": 6475428
+              },
+              {
+                "due_offset_ns": 20000000,
+                "status": "complete",
+                "wake_ns": 69038,
+                "response_ns": 232751
+              },
+              {
+                "due_offset_ns": 40000000,
+                "status": "complete",
+                "wake_ns": 67339,
+                "response_ns": 228408
+              },
+              {
+                "due_offset_ns": 60000000,
+                "status": "complete",
+                "wake_ns": 68422,
+                "response_ns": 222320
+              },
+              {
+                "due_offset_ns": 80000000,
+                "status": "complete",
+                "wake_ns": 69197,
+                "response_ns": 229054
+              },
+              {
+                "due_offset_ns": 100000000,
+                "status": "complete",
+                "wake_ns": 68238,
+                "response_ns": 227343
+              },
+              {
+                "due_offset_ns": 120000000,
+                "status": "complete",
+                "wake_ns": 69823,
+                "response_ns": 227807
+              },
+              {
+                "due_offset_ns": 140000000,
+                "status": "complete",
+                "wake_ns": 69726,
+                "response_ns": 228611
+              },
+              {
+                "due_offset_ns": 160000000,
+                "status": "complete",
+                "wake_ns": 69928,
+                "response_ns": 233250
+              },
+              {
+                "due_offset_ns": 180000000,
+                "status": "complete",
+                "wake_ns": 72545,
+                "response_ns": 226403
+              },
+              {
+                "due_offset_ns": 200000000,
+                "status": "complete",
+                "wake_ns": 72408,
+                "response_ns": 250822
+              },
+              {
+                "due_offset_ns": 220000000,
+                "status": "complete",
+                "wake_ns": 68745,
+                "response_ns": 233119
+              },
+              {
+                "due_offset_ns": 240000000,
+                "status": "complete",
+                "wake_ns": 69619,
+                "response_ns": 227022
+              },
+              {
+                "due_offset_ns": 260000000,
+                "status": "complete",
+                "wake_ns": 68520,
+                "response_ns": 228547
+              },
+              {
+                "due_offset_ns": 280000000,
+                "status": "complete",
+                "wake_ns": 72629,
+                "response_ns": 235260
+              },
+              {
+                "due_offset_ns": 300000000,
+                "status": "complete",
+                "wake_ns": 6335872,
+                "response_ns": 6482298
+              },
+              {
+                "due_offset_ns": 320000000,
+                "status": "complete",
+                "wake_ns": 73095,
+                "response_ns": 235435
+              },
+              {
+                "due_offset_ns": 340000000,
+                "status": "complete",
+                "wake_ns": 67740,
+                "response_ns": 229580
+              },
+              {
+                "due_offset_ns": 360000000,
+                "status": "complete",
+                "wake_ns": 69836,
+                "response_ns": 227269
+              },
+              {
+                "due_offset_ns": 380000000,
+                "status": "complete",
+                "wake_ns": 68787,
+                "response_ns": 229254
+              },
+              {
+                "due_offset_ns": 400000000,
+                "status": "complete",
+                "wake_ns": 68629,
+                "response_ns": 228876
+              },
+              {
+                "due_offset_ns": 420000000,
+                "status": "complete",
+                "wake_ns": 70295,
+                "response_ns": 224924
+              },
+              {
+                "due_offset_ns": 440000000,
+                "status": "complete",
+                "wake_ns": 68274,
+                "response_ns": 259277
+              },
+              {
+                "due_offset_ns": 460000000,
+                "status": "complete",
+                "wake_ns": 77721,
+                "response_ns": 337426
+              },
+              {
+                "due_offset_ns": 480000000,
+                "status": "complete",
+                "wake_ns": 73498,
+                "response_ns": 230270
+              }
+            ],
+            "background": [
+              {
+                "worker": 0,
+                "completed": 759,
+                "longest_no_progress_ns": 8357172
+              },
+              {
+                "worker": 1,
+                "completed": 784,
+                "longest_no_progress_ns": 8371513
+              }
+            ],
+            "summary": {
+              "offered": 25,
+              "complete": 25,
+              "missed": 0,
+              "unfinished": 0,
+              "response_p95_ns": 6475428,
+              "wake_p95_ns": 6322611,
+              "background_units": 1543,
+              "longest_no_progress_ns": 8371513
+            }
+          }
+        }
+      ]
+    },
+    {
+      "pair": 4,
+      "order": "AB",
+      "trials": [
+        {
+          "label": "A",
+          "result": {
+            "schema": 1,
+            "experiment": "ordinary_linux_fixed_window",
+            "policy_load_verified": false,
+            "rollback_verified": false,
+            "observed_at_utc": "2026-12-06T22:44:52.518757+00:00",
+            "machine": {
+              "kernel": "6.18.64",
+              "architecture": "x86_64",
+              "cpu": 0,
+              "scheduler": "SCHED_OTHER",
+              "python": "3.12.16",
+              "sched_ext_state": {
+                "path": "/sys/kernel/sched_ext/state",
+                "visible": false,
+                "status": "not_visible",
+                "readable": null
+              },
+              "kernel_config": {
+                "CONFIG_SCHED_CLASS_EXT": null,
+                "CONFIG_BPF": "y",
+                "CONFIG_BPF_SYSCALL": "y",
+                "CONFIG_BPF_JIT": "n",
+                "CONFIG_DEBUG_INFO_BTF": "n"
+              }
+            },
+            "implementation_sha256": "b68e0f0eb081a0132fd630c5a0de02882d0108efc43dbd3a3d22f8f2f7990661",
+            "profile": {
+              "window_ms": 500,
+              "period_ms": 20,
+              "workers": 2,
+              "foreground_iterations": 2000,
+              "worker_iterations": 4000
+            },
+            "foreground": [
+              {
+                "due_offset_ns": 0,
+                "status": "complete",
+                "wake_ns": 7748363,
+                "response_ns": 8234083
+              },
+              {
+                "due_offset_ns": 20000000,
+                "status": "complete",
+                "wake_ns": 1118704,
+                "response_ns": 1499989
+              },
+              {
+                "due_offset_ns": 40000000,
+                "status": "complete",
+                "wake_ns": 2117787,
+                "response_ns": 2555215
+              },
+              {
+                "due_offset_ns": 60000000,
+                "status": "complete",
+                "wake_ns": 499912,
+                "response_ns": 665838
+              },
+              {
+                "due_offset_ns": 80000000,
+                "status": "complete",
+                "wake_ns": 329322,
+                "response_ns": 589397
+              },
+              {
+                "due_offset_ns": 100000000,
+                "status": "complete",
+                "wake_ns": 73235,
+                "response_ns": 221966
+              },
+              {
+                "due_offset_ns": 120000000,
+                "status": "complete",
+                "wake_ns": 5469604,
+                "response_ns": 5618124
+              },
+              {
+                "due_offset_ns": 140000000,
+                "status": "complete",
+                "wake_ns": 67602,
+                "response_ns": 215050
+              },
+              {
+                "due_offset_ns": 160000000,
+                "status": "complete",
+                "wake_ns": 70429,
+                "response_ns": 218980
+              },
+              {
+                "due_offset_ns": 180000000,
+                "status": "complete",
+                "wake_ns": 70111,
+                "response_ns": 216739
+              },
+              {
+                "due_offset_ns": 200000000,
+                "status": "complete",
+                "wake_ns": 76964,
+                "response_ns": 224763
+              },
+              {
+                "due_offset_ns": 220000000,
+                "status": "complete",
+                "wake_ns": 71479,
+                "response_ns": 218086
+              },
+              {
+                "due_offset_ns": 240000000,
+                "status": "complete",
+                "wake_ns": 66865,
+                "response_ns": 214203
+              },
+              {
+                "due_offset_ns": 260000000,
+                "status": "complete",
+                "wake_ns": 71134,
+                "response_ns": 218212
+              },
+              {
+                "due_offset_ns": 280000000,
+                "status": "complete",
+                "wake_ns": 70015,
+                "response_ns": 218404
+              },
+              {
+                "due_offset_ns": 300000000,
+                "status": "complete",
+                "wake_ns": 67314,
+                "response_ns": 214812
+              },
+              {
+                "due_offset_ns": 320000000,
+                "status": "complete",
+                "wake_ns": 67186,
+                "response_ns": 213603
+              },
+              {
+                "due_offset_ns": 340000000,
+                "status": "complete",
+                "wake_ns": 70845,
+                "response_ns": 218113
+              },
+              {
+                "due_offset_ns": 360000000,
+                "status": "complete",
+                "wake_ns": 5473501,
+                "response_ns": 5622021
+              },
+              {
+                "due_offset_ns": 380000000,
+                "status": "complete",
+                "wake_ns": 65272,
+                "response_ns": 211689
+              },
+              {
+                "due_offset_ns": 400000000,
+                "status": "complete",
+                "wake_ns": 71263,
+                "response_ns": 218931
+              },
+              {
+                "due_offset_ns": 420000000,
+                "status": "complete",
+                "wake_ns": 70355,
+                "response_ns": 219035
+              },
+              {
+                "due_offset_ns": 440000000,
+                "status": "complete",
+                "wake_ns": 69286,
+                "response_ns": 215763
+              },
+              {
+                "due_offset_ns": 460000000,
+                "status": "complete",
+                "wake_ns": 73234,
+                "response_ns": 242595
+              },
+              {
+                "due_offset_ns": 480000000,
+                "status": "complete",
+                "wake_ns": 81769,
+                "response_ns": 228997
+              }
+            ],
+            "background": [
+              {
+                "worker": 0,
+                "completed": 658,
+                "longest_no_progress_ns": 9780284
+              },
+              {
+                "worker": 1,
+                "completed": 746,
+                "longest_no_progress_ns": 9704910
+              }
+            ],
+            "summary": {
+              "offered": 25,
+              "complete": 25,
+              "missed": 0,
+              "unfinished": 0,
+              "response_p95_ns": 5622021,
+              "wake_p95_ns": 5473501,
+              "background_units": 1404,
+              "longest_no_progress_ns": 9780284
+            }
+          }
+        },
+        {
+          "label": "B",
+          "result": {
+            "schema": 1,
+            "experiment": "ordinary_linux_fixed_window",
+            "policy_load_verified": false,
+            "rollback_verified": false,
+            "observed_at_utc": "2026-12-06T22:44:53.183970+00:00",
+            "machine": {
+              "kernel": "6.18.64",
+              "architecture": "x86_64",
+              "cpu": 0,
+              "scheduler": "SCHED_OTHER",
+              "python": "3.12.16",
+              "sched_ext_state": {
+                "path": "/sys/kernel/sched_ext/state",
+                "visible": false,
+                "status": "not_visible",
+                "readable": null
+              },
+              "kernel_config": {
+                "CONFIG_SCHED_CLASS_EXT": null,
+                "CONFIG_BPF": "y",
+                "CONFIG_BPF_SYSCALL": "y",
+                "CONFIG_BPF_JIT": "n",
+                "CONFIG_DEBUG_INFO_BTF": "n"
+              }
+            },
+            "implementation_sha256": "b68e0f0eb081a0132fd630c5a0de02882d0108efc43dbd3a3d22f8f2f7990661",
+            "profile": {
+              "window_ms": 500,
+              "period_ms": 20,
+              "workers": 2,
+              "foreground_iterations": 2000,
+              "worker_iterations": 4000
+            },
+            "foreground": [
+              {
+                "due_offset_ns": 0,
+                "status": "complete",
+                "wake_ns": 5871463,
+                "response_ns": 6022987
+              },
+              {
+                "due_offset_ns": 20000000,
+                "status": "complete",
+                "wake_ns": 70731,
+                "response_ns": 211209
+              },
+              {
+                "due_offset_ns": 40000000,
+                "status": "complete",
+                "wake_ns": 74619,
+                "response_ns": 216319
+              },
+              {
+                "due_offset_ns": 60000000,
+                "status": "complete",
+                "wake_ns": 69394,
+                "response_ns": 211315
+              },
+              {
+                "due_offset_ns": 80000000,
+                "status": "complete",
+                "wake_ns": 66472,
+                "response_ns": 206760
+              },
+              {
+                "due_offset_ns": 100000000,
+                "status": "complete",
+                "wake_ns": 66715,
+                "response_ns": 207253
+              },
+              {
+                "due_offset_ns": 120000000,
+                "status": "complete",
+                "wake_ns": 66387,
+                "response_ns": 208077
+              },
+              {
+                "due_offset_ns": 140000000,
+                "status": "complete",
+                "wake_ns": 72278,
+                "response_ns": 214079
+              },
+              {
+                "due_offset_ns": 160000000,
+                "status": "complete",
+                "wake_ns": 66032,
+                "response_ns": 205979
+              },
+              {
+                "due_offset_ns": 180000000,
+                "status": "complete",
+                "wake_ns": 65363,
+                "response_ns": 203959
+              },
+              {
+                "due_offset_ns": 200000000,
+                "status": "complete",
+                "wake_ns": 67720,
+                "response_ns": 208258
+              },
+              {
+                "due_offset_ns": 220000000,
+                "status": "complete",
+                "wake_ns": 5861416,
+                "response_ns": 6001744
+              },
+              {
+                "due_offset_ns": 240000000,
+                "status": "complete",
+                "wake_ns": 65612,
+                "response_ns": 207552
+              },
+              {
+                "due_offset_ns": 260000000,
+                "status": "complete",
+                "wake_ns": 67416,
+                "response_ns": 207654
+              },
+              {
+                "due_offset_ns": 280000000,
+                "status": "complete",
+                "wake_ns": 68410,
+                "response_ns": 208007
+              },
+              {
+                "due_offset_ns": 300000000,
+                "status": "complete",
+                "wake_ns": 65619,
+                "response_ns": 205337
+              },
+              {
+                "due_offset_ns": 320000000,
+                "status": "complete",
+                "wake_ns": 66653,
+                "response_ns": 206420
+              },
+              {
+                "due_offset_ns": 340000000,
+                "status": "complete",
+                "wake_ns": 67537,
+                "response_ns": 208476
+              },
+              {
+                "due_offset_ns": 360000000,
+                "status": "complete",
+                "wake_ns": 72287,
+                "response_ns": 211884
+              },
+              {
+                "due_offset_ns": 380000000,
+                "status": "complete",
+                "wake_ns": 66591,
+                "response_ns": 206578
+              },
+              {
+                "due_offset_ns": 400000000,
+                "status": "complete",
+                "wake_ns": 78421,
+                "response_ns": 221283
+              },
+              {
+                "due_offset_ns": 420000000,
+                "status": "complete",
+                "wake_ns": 75920,
+                "response_ns": 215867
+              },
+              {
+                "due_offset_ns": 440000000,
+                "status": "complete",
+                "wake_ns": 69513,
+                "response_ns": 211023
+              },
+              {
+                "due_offset_ns": 460000000,
+                "status": "complete",
+                "wake_ns": 72089,
+                "response_ns": 215201
+              },
+              {
+                "due_offset_ns": 480000000,
+                "status": "complete",
+                "wake_ns": 67385,
+                "response_ns": 207342
+              }
+            ],
+            "background": [
+              {
+                "worker": 0,
+                "completed": 814,
+                "longest_no_progress_ns": 6355190
+              },
+              {
+                "worker": 1,
+                "completed": 707,
+                "longest_no_progress_ns": 8389080
+              }
+            ],
+            "summary": {
+              "offered": 25,
+              "complete": 25,
+              "missed": 0,
+              "unfinished": 0,
+              "response_p95_ns": 6001744,
+              "wake_p95_ns": 5861416,
+              "background_units": 1521,
+              "longest_no_progress_ns": 8389080
+            }
+          }
+        }
+      ]
+    },
+    {
+      "pair": 5,
+      "order": "BA",
+      "trials": [
+        {
+          "label": "B",
+          "result": {
+            "schema": 1,
+            "experiment": "ordinary_linux_fixed_window",
+            "policy_load_verified": false,
+            "rollback_verified": false,
+            "observed_at_utc": "2026-12-06T22:44:53.824774+00:00",
+            "machine": {
+              "kernel": "6.18.64",
+              "architecture": "x86_64",
+              "cpu": 0,
+              "scheduler": "SCHED_OTHER",
+              "python": "3.12.16",
+              "sched_ext_state": {
+                "path": "/sys/kernel/sched_ext/state",
+                "visible": false,
+                "status": "not_visible",
+                "readable": null
+              },
+              "kernel_config": {
+                "CONFIG_SCHED_CLASS_EXT": null,
+                "CONFIG_BPF": "y",
+                "CONFIG_BPF_SYSCALL": "y",
+                "CONFIG_BPF_JIT": "n",
+                "CONFIG_DEBUG_INFO_BTF": "n"
+              }
+            },
+            "implementation_sha256": "b68e0f0eb081a0132fd630c5a0de02882d0108efc43dbd3a3d22f8f2f7990661",
+            "profile": {
+              "window_ms": 500,
+              "period_ms": 20,
+              "workers": 2,
+              "foreground_iterations": 2000,
+              "worker_iterations": 4000
+            },
+            "foreground": [
+              {
+                "due_offset_ns": 0,
+                "status": "complete",
+                "wake_ns": 8952617,
+                "response_ns": 9102529
+              },
+              {
+                "due_offset_ns": 20000000,
+                "status": "complete",
+                "wake_ns": 70119,
+                "response_ns": 210697
+              },
+              {
+                "due_offset_ns": 40000000,
+                "status": "complete",
+                "wake_ns": 66887,
+                "response_ns": 209969
+              },
+              {
+                "due_offset_ns": 60000000,
+                "status": "complete",
+                "wake_ns": 69324,
+                "response_ns": 214719
+              },
+              {
+                "due_offset_ns": 80000000,
+                "status": "complete",
+                "wake_ns": 67152,
+                "response_ns": 207510
+              },
+              {
+                "due_offset_ns": 100000000,
+                "status": "complete",
+                "wake_ns": 68087,
+                "response_ns": 212381
+              },
+              {
+                "due_offset_ns": 120000000,
+                "status": "complete",
+                "wake_ns": 70002,
+                "response_ns": 218181
+              },
+              {
+                "due_offset_ns": 140000000,
+                "status": "complete",
+                "wake_ns": 68362,
+                "response_ns": 209000
+              },
+              {
+                "due_offset_ns": 160000000,
+                "status": "complete",
+                "wake_ns": 67764,
+                "response_ns": 212468
+              },
+              {
+                "due_offset_ns": 180000000,
+                "status": "complete",
+                "wake_ns": 65673,
+                "response_ns": 207904
+              },
+              {
+                "due_offset_ns": 200000000,
+                "status": "complete",
+                "wake_ns": 71605,
+                "response_ns": 212583
+              },
+              {
+                "due_offset_ns": 220000000,
+                "status": "complete",
+                "wake_ns": 70625,
+                "response_ns": 213717
+              },
+              {
+                "due_offset_ns": 240000000,
+                "status": "complete",
+                "wake_ns": 73012,
+                "response_ns": 216675
+              },
+              {
+                "due_offset_ns": 260000000,
+                "status": "complete",
+                "wake_ns": 945997,
+                "response_ns": 1086896
+              },
+              {
+                "due_offset_ns": 280000000,
+                "status": "complete",
+                "wake_ns": 67269,
+                "response_ns": 209560
+              },
+              {
+                "due_offset_ns": 300000000,
+                "status": "complete",
+                "wake_ns": 67211,
+                "response_ns": 210423
+              },
+              {
+                "due_offset_ns": 320000000,
+                "status": "complete",
+                "wake_ns": 66783,
+                "response_ns": 208282
+              },
+              {
+                "due_offset_ns": 340000000,
+                "status": "complete",
+                "wake_ns": 66125,
+                "response_ns": 207354
+              },
+              {
+                "due_offset_ns": 360000000,
+                "status": "complete",
+                "wake_ns": 78916,
+                "response_ns": 226745
+              },
+              {
+                "due_offset_ns": 380000000,
+                "status": "complete",
+                "wake_ns": 109414,
+                "response_ns": 255941
+              },
+              {
+                "due_offset_ns": 400000000,
+                "status": "complete",
+                "wake_ns": 75226,
+                "response_ns": 223706
+              },
+              {
+                "due_offset_ns": 420000000,
+                "status": "complete",
+                "wake_ns": 77461,
+                "response_ns": 223898
+              },
+              {
+                "due_offset_ns": 440000000,
+                "status": "complete",
+                "wake_ns": 75882,
+                "response_ns": 219184
+              },
+              {
+                "due_offset_ns": 460000000,
+                "status": "complete",
+                "wake_ns": 78749,
+                "response_ns": 225176
+              },
+              {
+                "due_offset_ns": 480000000,
+                "status": "complete",
+                "wake_ns": 4962687,
+                "response_ns": 5108003
+              }
+            ],
+            "background": [
+              {
+                "worker": 0,
+                "completed": 761,
+                "longest_no_progress_ns": 8353897
+              },
+              {
+                "worker": 1,
+                "completed": 780,
+                "longest_no_progress_ns": 9196296
+              }
+            ],
+            "summary": {
+              "offered": 25,
+              "complete": 25,
+              "missed": 0,
+              "unfinished": 0,
+              "response_p95_ns": 5108003,
+              "wake_p95_ns": 4962687,
+              "background_units": 1541,
+              "longest_no_progress_ns": 9196296
+            }
+          }
+        },
+        {
+          "label": "A",
+          "result": {
+            "schema": 1,
+            "experiment": "ordinary_linux_fixed_window",
+            "policy_load_verified": false,
+            "rollback_verified": false,
+            "observed_at_utc": "2026-12-06T22:44:54.488746+00:00",
+            "machine": {
+              "kernel": "6.18.64",
+              "architecture": "x86_64",
+              "cpu": 0,
+              "scheduler": "SCHED_OTHER",
+              "python": "3.12.16",
+              "sched_ext_state": {
+                "path": "/sys/kernel/sched_ext/state",
+                "visible": false,
+                "status": "not_visible",
+                "readable": null
+              },
+              "kernel_config": {
+                "CONFIG_SCHED_CLASS_EXT": null,
+                "CONFIG_BPF": "y",
+                "CONFIG_BPF_SYSCALL": "y",
+                "CONFIG_BPF_JIT": "n",
+                "CONFIG_DEBUG_INFO_BTF": "n"
+              }
+            },
+            "implementation_sha256": "b68e0f0eb081a0132fd630c5a0de02882d0108efc43dbd3a3d22f8f2f7990661",
+            "profile": {
+              "window_ms": 500,
+              "period_ms": 20,
+              "workers": 2,
+              "foreground_iterations": 2000,
+              "worker_iterations": 4000
+            },
+            "foreground": [
+              {
+                "due_offset_ns": 0,
+                "status": "complete",
+                "wake_ns": 3212403,
+                "response_ns": 3424236
+              },
+              {
+                "due_offset_ns": 20000000,
+                "status": "complete",
+                "wake_ns": 3209301,
+                "response_ns": 3424189
+              },
+              {
+                "due_offset_ns": 40000000,
+                "status": "complete",
+                "wake_ns": 73978,
+                "response_ns": 217812
+              },
+              {
+                "due_offset_ns": 60000000,
+                "status": "complete",
+                "wake_ns": 3197949,
+                "response_ns": 3342924
+              },
+              {
+                "due_offset_ns": 80000000,
+                "status": "complete",
+                "wake_ns": 76617,
+                "response_ns": 219328
+              },
+              {
+                "due_offset_ns": 100000000,
+                "status": "complete",
+                "wake_ns": 70190,
+                "response_ns": 213993
+              },
+              {
+                "due_offset_ns": 120000000,
+                "status": "complete",
+                "wake_ns": 77323,
+                "response_ns": 225162
+              },
+              {
+                "due_offset_ns": 140000000,
+                "status": "complete",
+                "wake_ns": 85868,
+                "response_ns": 387405
+              },
+              {
+                "due_offset_ns": 160000000,
+                "status": "complete",
+                "wake_ns": 90208,
+                "response_ns": 344765
+              },
+              {
+                "due_offset_ns": 180000000,
+                "status": "complete",
+                "wake_ns": 80045,
+                "response_ns": 229746
+              },
+              {
+                "due_offset_ns": 200000000,
+                "status": "complete",
+                "wake_ns": 83122,
+                "response_ns": 307464
+              },
+              {
+                "due_offset_ns": 220000000,
+                "status": "complete",
+                "wake_ns": 86600,
+                "response_ns": 257333
+              },
+              {
+                "due_offset_ns": 240000000,
+                "status": "complete",
+                "wake_ns": 256754,
+                "response_ns": 474647
+              },
+              {
+                "due_offset_ns": 260000000,
+                "status": "complete",
+                "wake_ns": 79815,
+                "response_ns": 229336
+              },
+              {
+                "due_offset_ns": 280000000,
+                "status": "complete",
+                "wake_ns": 231202,
+                "response_ns": 411870
+              },
+              {
+                "due_offset_ns": 300000000,
+                "status": "complete",
+                "wake_ns": 153789,
+                "response_ns": 381917
+              },
+              {
+                "due_offset_ns": 320000000,
+                "status": "complete",
+                "wake_ns": 160703,
+                "response_ns": 379527
+              },
+              {
+                "due_offset_ns": 340000000,
+                "status": "complete",
+                "wake_ns": 805320,
+                "response_ns": 1351830
+              },
+              {
+                "due_offset_ns": 360000000,
+                "status": "complete",
+                "wake_ns": 2128142,
+                "response_ns": 2382239
+              },
+              {
+                "due_offset_ns": 380000000,
+                "status": "complete",
+                "wake_ns": 4710236,
+                "response_ns": 6231540
+              },
+              {
+                "due_offset_ns": 400000000,
+                "status": "complete",
+                "wake_ns": 7424149,
+                "response_ns": 8150646
+              },
+              {
+                "due_offset_ns": 420000000,
+                "status": "complete",
+                "wake_ns": 119800,
+                "response_ns": 423139
+              },
+              {
+                "due_offset_ns": 440000000,
+                "status": "complete",
+                "wake_ns": 3328115,
+                "response_ns": 4685647
+              },
+              {
+                "due_offset_ns": 460000000,
+                "status": "complete",
+                "wake_ns": 1365245,
+                "response_ns": 2066705
+              },
+              {
+                "due_offset_ns": 480000000,
+                "status": "complete",
+                "wake_ns": 8540588,
+                "response_ns": 9358290
+              }
+            ],
+            "background": [
+              {
+                "worker": 0,
+                "completed": 554,
+                "longest_no_progress_ns": 17610532
+              },
+              {
+                "worker": 1,
+                "completed": 544,
+                "longest_no_progress_ns": 17140038
+              }
+            ],
+            "summary": {
+              "offered": 25,
+              "complete": 25,
+              "missed": 0,
+              "unfinished": 0,
+              "response_p95_ns": 8150646,
+              "wake_p95_ns": 7424149,
+              "background_units": 1098,
+              "longest_no_progress_ns": 17610532
+            }
+          }
+        }
+      ]
+    },
+    {
+      "pair": 6,
+      "order": "BA",
+      "trials": [
+        {
+          "label": "B",
+          "result": {
+            "schema": 1,
+            "experiment": "ordinary_linux_fixed_window",
+            "policy_load_verified": false,
+            "rollback_verified": false,
+            "observed_at_utc": "2026-12-06T22:44:55.141629+00:00",
+            "machine": {
+              "kernel": "6.18.64",
+              "architecture": "x86_64",
+              "cpu": 0,
+              "scheduler": "SCHED_OTHER",
+              "python": "3.12.16",
+              "sched_ext_state": {
+                "path": "/sys/kernel/sched_ext/state",
+                "visible": false,
+                "status": "not_visible",
+                "readable": null
+              },
+              "kernel_config": {
+                "CONFIG_SCHED_CLASS_EXT": null,
+                "CONFIG_BPF": "y",
+                "CONFIG_BPF_SYSCALL": "y",
+                "CONFIG_BPF_JIT": "n",
+                "CONFIG_DEBUG_INFO_BTF": "n"
+              }
+            },
+            "implementation_sha256": "b68e0f0eb081a0132fd630c5a0de02882d0108efc43dbd3a3d22f8f2f7990661",
+            "profile": {
+              "window_ms": 500,
+              "period_ms": 20,
+              "workers": 2,
+              "foreground_iterations": 2000,
+              "worker_iterations": 4000
+            },
+            "foreground": [
+              {
+                "due_offset_ns": 0,
+                "status": "complete",
+                "wake_ns": 4520225,
+                "response_ns": 4684559
+              },
+              {
+                "due_offset_ns": 20000000,
+                "status": "complete",
+                "wake_ns": 80609,
+                "response_ns": 223020
+              },
+              {
+                "due_offset_ns": 40000000,
+                "status": "complete",
+                "wake_ns": 88203,
+                "response_ns": 346226
+              },
+              {
+                "due_offset_ns": 60000000,
+                "status": "complete",
+                "wake_ns": 89478,
+                "response_ns": 330175
+              },
+              {
+                "due_offset_ns": 80000000,
+                "status": "complete",
+                "wake_ns": 4518843,
+                "response_ns": 4676346
+              },
+              {
+                "due_offset_ns": 100000000,
+                "status": "complete",
+                "wake_ns": 144906,
+                "response_ns": 359143
+              },
+              {
+                "due_offset_ns": 120000000,
+                "status": "complete",
+                "wake_ns": 82886,
+                "response_ns": 321169
+              },
+              {
+                "due_offset_ns": 140000000,
+                "status": "complete",
+                "wake_ns": 82238,
+                "response_ns": 296996
+              },
+              {
+                "due_offset_ns": 160000000,
+                "status": "complete",
+                "wake_ns": 78104,
+                "response_ns": 248366
+              },
+              {
+                "due_offset_ns": 180000000,
+                "status": "complete",
+                "wake_ns": 89784,
+                "response_ns": 325083
+              },
+              {
+                "due_offset_ns": 200000000,
+                "status": "complete",
+                "wake_ns": 80843,
+                "response_ns": 315441
+              },
+              {
+                "due_offset_ns": 220000000,
+                "status": "complete",
+                "wake_ns": 83169,
+                "response_ns": 319409
+              },
+              {
+                "due_offset_ns": 240000000,
+                "status": "complete",
+                "wake_ns": 77954,
+                "response_ns": 236970
+              },
+              {
+                "due_offset_ns": 260000000,
+                "status": "complete",
+                "wake_ns": 79388,
+                "response_ns": 222991
+              },
+              {
+                "due_offset_ns": 280000000,
+                "status": "complete",
+                "wake_ns": 154543,
+                "response_ns": 365696
+              },
+              {
+                "due_offset_ns": 300000000,
+                "status": "complete",
+                "wake_ns": 4502927,
+                "response_ns": 4654482
+              },
+              {
+                "due_offset_ns": 320000000,
+                "status": "complete",
+                "wake_ns": 74679,
+                "response_ns": 216870
+              },
+              {
+                "due_offset_ns": 340000000,
+                "status": "complete",
+                "wake_ns": 88072,
+                "response_ns": 331192
+              },
+              {
+                "due_offset_ns": 360000000,
+                "status": "complete",
+                "wake_ns": 83948,
+                "response_ns": 320529
+              },
+              {
+                "due_offset_ns": 380000000,
+                "status": "complete",
+                "wake_ns": 99534,
+                "response_ns": 321332
+              },
+              {
+                "due_offset_ns": 400000000,
+                "status": "complete",
+                "wake_ns": 75521,
+                "response_ns": 217872
+              },
+              {
+                "due_offset_ns": 420000000,
+                "status": "complete",
+                "wake_ns": 77627,
+                "response_ns": 223022
+              },
+              {
+                "due_offset_ns": 440000000,
+                "status": "complete",
+                "wake_ns": 86182,
+                "response_ns": 248633
+              },
+              {
+                "due_offset_ns": 460000000,
+                "status": "complete",
+                "wake_ns": 85544,
+                "response_ns": 315214
+              },
+              {
+                "due_offset_ns": 480000000,
+                "status": "complete",
+                "wake_ns": 82802,
+                "response_ns": 258312
+              }
+            ],
+            "background": [
+              {
+                "worker": 0,
+                "completed": 669,
+                "longest_no_progress_ns": 8763183
+              },
+              {
+                "worker": 1,
+                "completed": 667,
+                "longest_no_progress_ns": 8389840
+              }
+            ],
+            "summary": {
+              "offered": 25,
+              "complete": 25,
+              "missed": 0,
+              "unfinished": 0,
+              "response_p95_ns": 4676346,
+              "wake_p95_ns": 4518843,
+              "background_units": 1336,
+              "longest_no_progress_ns": 8763183
+            }
+          }
+        },
+        {
+          "label": "A",
+          "result": {
+            "schema": 1,
+            "experiment": "ordinary_linux_fixed_window",
+            "policy_load_verified": false,
+            "rollback_verified": false,
+            "observed_at_utc": "2026-12-06T22:44:55.782473+00:00",
+            "machine": {
+              "kernel": "6.18.64",
+              "architecture": "x86_64",
+              "cpu": 0,
+              "scheduler": "SCHED_OTHER",
+              "python": "3.12.16",
+              "sched_ext_state": {
+                "path": "/sys/kernel/sched_ext/state",
+                "visible": false,
+                "status": "not_visible",
+                "readable": null
+              },
+              "kernel_config": {
+                "CONFIG_SCHED_CLASS_EXT": null,
+                "CONFIG_BPF": "y",
+                "CONFIG_BPF_SYSCALL": "y",
+                "CONFIG_BPF_JIT": "n",
+                "CONFIG_DEBUG_INFO_BTF": "n"
+              }
+            },
+            "implementation_sha256": "b68e0f0eb081a0132fd630c5a0de02882d0108efc43dbd3a3d22f8f2f7990661",
+            "profile": {
+              "window_ms": 500,
+              "period_ms": 20,
+              "workers": 2,
+              "foreground_iterations": 2000,
+              "worker_iterations": 4000
+            },
+            "foreground": [
+              {
+                "due_offset_ns": 0,
+                "status": "complete",
+                "wake_ns": 3356902,
+                "response_ns": 3557369
+              },
+              {
+                "due_offset_ns": 20000000,
+                "status": "complete",
+                "wake_ns": 3343505,
+                "response_ns": 3541849
+              },
+              {
+                "due_offset_ns": 40000000,
+                "status": "complete",
+                "wake_ns": 78150,
+                "response_ns": 247411
+              },
+              {
+                "due_offset_ns": 60000000,
+                "status": "complete",
+                "wake_ns": 3359354,
+                "response_ns": 3511369
+              },
+              {
+                "due_offset_ns": 80000000,
+                "status": "complete",
+                "wake_ns": 75601,
+                "response_ns": 250671
+              },
+              {
+                "due_offset_ns": 100000000,
+                "status": "complete",
+                "wake_ns": 80240,
+                "response_ns": 240278
+              },
+              {
+                "due_offset_ns": 120000000,
+                "status": "complete",
+                "wake_ns": 76207,
+                "response_ns": 250756
+              },
+              {
+                "due_offset_ns": 140000000,
+                "status": "complete",
+                "wake_ns": 78002,
+                "response_ns": 249156
+              },
+              {
+                "due_offset_ns": 160000000,
+                "status": "complete",
+                "wake_ns": 80278,
+                "response_ns": 250660
+              },
+              {
+                "due_offset_ns": 180000000,
+                "status": "complete",
+                "wake_ns": 79249,
+                "response_ns": 234379
+              },
+              {
+                "due_offset_ns": 200000000,
+                "status": "complete",
+                "wake_ns": 74935,
+                "response_ns": 244626
+              },
+              {
+                "due_offset_ns": 220000000,
+                "status": "complete",
+                "wake_ns": 72454,
+                "response_ns": 243678
+              },
+              {
+                "due_offset_ns": 240000000,
+                "status": "complete",
+                "wake_ns": 73157,
+                "response_ns": 229679
+              },
+              {
+                "due_offset_ns": 260000000,
+                "status": "complete",
+                "wake_ns": 3341583,
+                "response_ns": 3484775
+              },
+              {
+                "due_offset_ns": 280000000,
+                "status": "complete",
+                "wake_ns": 74235,
+                "response_ns": 245979
+              },
+              {
+                "due_offset_ns": 300000000,
+                "status": "complete",
+                "wake_ns": 76911,
+                "response_ns": 234594
+              },
+              {
+                "due_offset_ns": 320000000,
+                "status": "complete",
+                "wake_ns": 73889,
+                "response_ns": 230591
+              },
+              {
+                "due_offset_ns": 340000000,
+                "status": "complete",
+                "wake_ns": 78689,
+                "response_ns": 256423
+              },
+              {
+                "due_offset_ns": 360000000,
+                "status": "complete",
+                "wake_ns": 79162,
+                "response_ns": 235083
+              },
+              {
+                "due_offset_ns": 380000000,
+                "status": "complete",
+                "wake_ns": 71794,
+                "response_ns": 230349
+              },
+              {
+                "due_offset_ns": 400000000,
+                "status": "complete",
+                "wake_ns": 79858,
+                "response_ns": 260826
+              },
+              {
+                "due_offset_ns": 420000000,
+                "status": "complete",
+                "wake_ns": 75935,
+                "response_ns": 232247
+              },
+              {
+                "due_offset_ns": 440000000,
+                "status": "complete",
+                "wake_ns": 70709,
+                "response_ns": 238768
+              },
+              {
+                "due_offset_ns": 460000000,
+                "status": "complete",
+                "wake_ns": 69951,
+                "response_ns": 272091
+              },
+              {
+                "due_offset_ns": 480000000,
+                "status": "complete",
+                "wake_ns": 3347200,
+                "response_ns": 3497763
+              }
+            ],
+            "background": [
+              {
+                "worker": 0,
+                "completed": 771,
+                "longest_no_progress_ns": 9324616
+              },
+              {
+                "worker": 1,
+                "completed": 777,
+                "longest_no_progress_ns": 5232413
+              }
+            ],
+            "summary": {
+              "offered": 25,
+              "complete": 25,
+              "missed": 0,
+              "unfinished": 0,
+              "response_p95_ns": 3541849,
+              "wake_p95_ns": 3356902,
+              "background_units": 1548,
+              "longest_no_progress_ns": 9324616
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

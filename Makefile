@@ -43,3 +43,8 @@ week4:
 		$(PYTHON) scripts/run_week4.py > "$$out"; \
 		mv "$$out" "$$out.json"; \
 		echo "$$out.json"
+
+.PHONY: week5
+week5:
+	mkdir -p results/hafta5
+	@$(PYTHON) scripts/run_week5.py --output "results/hafta5/AA-$$(date -u +%Y%m%dT%H%M%SZ)-$$$$"

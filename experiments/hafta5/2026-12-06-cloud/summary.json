@@ -1,0 +1,280 @@
+{
+  "schema": 1,
+  "comparison": "AA_runner_control",
+  "pairs": 6,
+  "seed": 2209,
+  "order_counts": {
+    "AB": 3,
+    "BA": 3
+  },
+  "profile": {
+    "window_ms": 500,
+    "period_ms": 20,
+    "workers": 2,
+    "foreground_iterations": 2000,
+    "worker_iterations": 4000
+  },
+  "metrics": {
+    "offered": {
+      "pairs_with_values": 6,
+      "median_delta": 0.0,
+      "lowest_delta": 0,
+      "highest_delta": 0
+    },
+    "complete": {
+      "pairs_with_values": 6,
+      "median_delta": 0.0,
+      "lowest_delta": 0,
+      "highest_delta": 0
+    },
+    "missed": {
+      "pairs_with_values": 6,
+      "median_delta": 0.0,
+      "lowest_delta": 0,
+      "highest_delta": 0
+    },
+    "unfinished": {
+      "pairs_with_values": 6,
+      "median_delta": 0.0,
+      "lowest_delta": 0,
+      "highest_delta": 0
+    },
+    "response_p95_ns": {
+      "pairs_with_values": 6,
+      "median_delta": -464523.0,
+      "lowest_delta": -3042643,
+      "highest_delta": 3301689
+    },
+    "wake_p95_ns": {
+      "pairs_with_values": 6,
+      "median_delta": -1036773.5,
+      "lowest_delta": -5176795,
+      "highest_delta": 3291073
+    },
+    "background_units": {
+      "pairs_with_values": 6,
+      "median_delta": 49.5,
+      "lowest_delta": -212,
+      "highest_delta": 443
+    },
+    "longest_no_progress_ns": {
+      "pairs_with_values": 6,
+      "median_delta": -976318.5,
+      "lowest_delta": -8414236,
+      "highest_delta": 37045
+    }
+  },
+  "per_pair": [
+    {
+      "pair": 1,
+      "order": "BA",
+      "A": {
+        "offered": 25,
+        "complete": 25,
+        "missed": 0,
+        "unfinished": 0,
+        "response_p95_ns": 5813322,
+        "wake_p95_ns": 5671602,
+        "background_units": 1563,
+        "longest_no_progress_ns": 8512372
+      },
+      "B": {
+        "offered": 25,
+        "complete": 25,
+        "missed": 0,
+        "unfinished": 0,
+        "response_p95_ns": 3239141,
+        "wake_p95_ns": 3073215,
+        "background_units": 1522,
+        "longest_no_progress_ns": 8549417
+      },
+      "delta_B_minus_A": {
+        "offered": 0,
+        "complete": 0,
+        "missed": 0,
+        "unfinished": 0,
+        "response_p95_ns": -2574181,
+        "wake_p95_ns": -2598387,
+        "background_units": -41,
+        "longest_no_progress_ns": 37045
+      }
+    },
+    {
+      "pair": 2,
+      "order": "AB",
+      "A": {
+        "offered": 25,
+        "complete": 25,
+        "missed": 0,
+        "unfinished": 0,
+        "response_p95_ns": 5585780,
+        "wake_p95_ns": 5290427,
+        "background_units": 1346,
+        "longest_no_progress_ns": 10638542
+      },
+      "B": {
+        "offered": 25,
+        "complete": 25,
+        "missed": 0,
+        "unfinished": 0,
+        "response_p95_ns": 4277011,
+        "wake_p95_ns": 113632,
+        "background_units": 1590,
+        "longest_no_progress_ns": 8522568
+      },
+      "delta_B_minus_A": {
+        "offered": 0,
+        "complete": 0,
+        "missed": 0,
+        "unfinished": 0,
+        "response_p95_ns": -1308769,
+        "wake_p95_ns": -5176795,
+        "background_units": 244,
+        "longest_no_progress_ns": -2115974
+      }
+    },
+    {
+      "pair": 3,
+      "order": "AB",
+      "A": {
+        "offered": 25,
+        "complete": 25,
+        "missed": 0,
+        "unfinished": 0,
+        "response_p95_ns": 3173739,
+        "wake_p95_ns": 3031538,
+        "background_units": 1561,
+        "longest_no_progress_ns": 8442519
+      },
+      "B": {
+        "offered": 25,
+        "complete": 25,
+        "missed": 0,
+        "unfinished": 0,
+        "response_p95_ns": 6475428,
+        "wake_p95_ns": 6322611,
+        "background_units": 1543,
+        "longest_no_progress_ns": 8371513
+      },
+      "delta_B_minus_A": {
+        "offered": 0,
+        "complete": 0,
+        "missed": 0,
+        "unfinished": 0,
+        "response_p95_ns": 3301689,
+        "wake_p95_ns": 3291073,
+        "background_units": -18,
+        "longest_no_progress_ns": -71006
+      }
+    },
+    {
+      "pair": 4,
+      "order": "AB",
+      "A": {
+        "offered": 25,
+        "complete": 25,
+        "missed": 0,
+        "unfinished": 0,
+        "response_p95_ns": 5622021,
+        "wake_p95_ns": 5473501,
+        "background_units": 1404,
+        "longest_no_progress_ns": 9780284
+      },
+      "B": {
+        "offered": 25,
+        "complete": 25,
+        "missed": 0,
+        "unfinished": 0,
+        "response_p95_ns": 6001744,
+        "wake_p95_ns": 5861416,
+        "background_units": 1521,
+        "longest_no_progress_ns": 8389080
+      },
+      "delta_B_minus_A": {
+        "offered": 0,
+        "complete": 0,
+        "missed": 0,
+        "unfinished": 0,
+        "response_p95_ns": 379723,
+        "wake_p95_ns": 387915,
+        "background_units": 117,
+        "longest_no_progress_ns": -1391204
+      }
+    },
+    {
+      "pair": 5,
+      "order": "BA",
+      "A": {
+        "offered": 25,
+        "complete": 25,
+        "missed": 0,
+        "unfinished": 0,
+        "response_p95_ns": 8150646,
+        "wake_p95_ns": 7424149,
+        "background_units": 1098,
+        "longest_no_progress_ns": 17610532
+      },
+      "B": {
+        "offered": 25,
+        "complete": 25,
+        "missed": 0,
+        "unfinished": 0,
+        "response_p95_ns": 5108003,
+        "wake_p95_ns": 4962687,
+        "background_units": 1541,
+        "longest_no_progress_ns": 9196296
+      },
+      "delta_B_minus_A": {
+        "offered": 0,
+        "complete": 0,
+        "missed": 0,
+        "unfinished": 0,
+        "response_p95_ns": -3042643,
+        "wake_p95_ns": -2461462,
+        "background_units": 443,
+        "longest_no_progress_ns": -8414236
+      }
+    },
+    {
+      "pair": 6,
+      "order": "BA",
+      "A": {
+        "offered": 25,
+        "complete": 25,
+        "missed": 0,
+        "unfinished": 0,
+        "response_p95_ns": 3541849,
+        "wake_p95_ns": 3356902,
+        "background_units": 1548,
+        "longest_no_progress_ns": 9324616
+      },
+      "B": {
+        "offered": 25,
+        "complete": 25,
+        "missed": 0,
+        "unfinished": 0,
+        "response_p95_ns": 4676346,
+        "wake_p95_ns": 4518843,
+        "background_units": 1336,
+        "longest_no_progress_ns": 8763183
+      },
+      "delta_B_minus_A": {
+        "offered": 0,
+        "complete": 0,
+        "missed": 0,
+        "unfinished": 0,
+        "response_p95_ns": 1134497,
+        "wake_p95_ns": 1161941,
+        "background_units": -212,
+        "longest_no_progress_ns": -561433
+      }
+    }
+  ],
+  "notes": [
+    "A and B are identical ordinary Linux profiles, not different schedulers.",
+    "Deltas describe this sample only; no confidence interval or causal claim.",
+    "Response percentiles exclude missed and unfinished windows; check counts.",
+    "P95 is nearest rank; short windows can make it the maximum.",
+    "Separate guest policy load, scoping and rollback remain unverified."
+  ]
+}

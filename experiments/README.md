@@ -11,6 +11,8 @@ gözlemleri ayrı veri gruplarıdır.
 | [5 Kasım 2026 · Hafta 2](hafta2/2026-11-05/README.md) | Altı model ve altı gerçek Linux koşusu; 240 kısa iş gözlemi; 13 tarihsel test. | Ham CSV/JSON, özet, test günlüğü ve SHA-256 listesi. | [Deney raporu](../docs/hafta2/deney_sonuclari.md) |
 | [9 Kasım 2026 · Yerel Ubuntu/WSL](hafta2/2026-11-09-wsl/README.md) | Yürütücünün terminal kaydı; ayrı 40'ar gözlemli iki başlangıç ölçümü ve tam deney grubunun başarı bildirimi. | Terminal çıktısı ve yapılandırılmış kayıt; bildirilen tam grubun ham CSV/JSON dosyaları bu arşivde yoktur. | [Yerel doğrulama açıklaması](hafta2/2026-11-09-wsl/README.md) |
 | [16 Kasım 2026 · Hafta 3](hafta3/2026-11-16/README.md) | 21 politika ve zaman dilimi eşleşen 9 RR koşusu; 31 test; çekirdek ön kontrolü. | 30 görev CSV'si, 30 iz CSV'si, özet, manifest, test ve ortam kayıtları. | [Parametre pilotu raporu](../docs/hafta3/README.md) |
+| [6 Aralık 2026 · Hafta 4](hafta4/2026-12-06-cloud/README.md) | Sabit pencereli Linux düzeneğinin tek koşuluk pilotu. | Ham JSON, ön kontrol, 36 test ve SHA-256. | [Yöntem](../docs/hafta4/README.md) |
+| [6 Aralık 2026 · Hafta 5](hafta5/2026-12-06-cloud/README.md) | Aynı SCHED_OTHER ile 6 eşleşme ve 12 pencere. | Ham JSON, yeniden hesaplanabilir özet, 45 test ve SHA-256. | [A/A yöntemi](../docs/hafta5/README.md) |
 
 ## Verilerin anlamı
 

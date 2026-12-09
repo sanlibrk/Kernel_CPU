@@ -17,6 +17,15 @@ işlemciyi paylaşması üzerinden bir araştırma problemi tanımlanmıştır. 
 Linux altyapısı üzerinde geliştirilebilecek sınırlı bir zamanlama politikasının
 kapsamını, gerekçesini ve ileride nasıl değerlendirileceğini ortaya koymaktır.
 
+**Haftanın sonucu:** Geliştirilecek bileşen ve değerlendirilecek ödünleşim
+belirlendi. Bu hafta henüz kod, koşu veya ölçüm yok; PDF, aşağıda açıklanan
+kararların özgün sunum kaydıdır.
+
+**Sayfa içi rehber:** [Tasarım kararı](#4-önerilen-politika-ve-uygulama-yolu) ·
+[Değerlendirme planı](#5-planlanan-değerlendirme-yaklaşımı) ·
+[Kapsam ve riskler](#6-kapsam-sınırları-ve-teknik-riskler) ·
+[Haftanın çıktıları](#7-birinci-haftanın-tamamlanan-çıktıları)
+
 **[Özgün konu seçimi PDF'sini aç — 18 sayfa](Burak_Sanli_210504018_BitirmeProjesi_1_KonuSecimi.pdf)**
 
 ## 1. Ele alınan problem
@@ -53,6 +62,13 @@ adalet ve performans değerlendirmesini aynı geliştirme hedefinde birleştirir
 
 Başarı, her iş yükünde genel hızlanma elde etmek olarak tanımlanmamıştır.
 Araştırılan denge, kısa görevlerin beklemesi ile uzun işlerin ilerlemesidir.
+
+Bu kapsam ekip çalışmasına da sınır çizer: bellek, aygıtlar ve diğer çekirdek
+bileşenleri sistemin parçasıdır; bu bireysel katkının odağı CPU'ya hazır
+görevlerin seçim kuralıdır. Üç yetkinlik hedefi doğrudan bu işe bağlanır:
+çekirdek/kullanıcı alanı ve görev durumlarını anlamak; C/Linux ve seçilen yol
+gerektirirse BPF ile uygulama geliştirmek; açık kaynak kodunu okuyup karşılaştırmalı
+ölçümlerin nasıl yapıldığını ve sınırlarını açıklamak.
 
 ## 3. Ubuntu, Linux ve geliştirilecek bileşen
 
@@ -96,6 +112,13 @@ değişiklik yapmak, daha fazla geliştirme ve hata ayıklama gerektiren alterna
 `nice` ve cgroup ayarları karşılaştırmaya yardımcı mevcut seçeneklerdir;
 tek başına yeni bir zamanlayıcı gerçekleştirilmesi olarak değerlendirilmemiştir.
 
+| Yaklaşım | Tasarım kararındaki yeri |
+|---|---|
+| Varsayılan Linux davranışı | Gerçek sistemde anlamlı bir başlangıç karşılaştırması sağlar; değiştirilmiş politika ayrıca değerlendirilmelidir. |
+| CPU affinity, `nice` ve cgroup | Yerleşimi veya kaynak paylaşımını yönlendirebilir; problemin ne kadarının ayarlarla çözülebildiğini anlamaya yardımcı olur. |
+| `sched_ext` üzerinden özel politika | Çekirdek ve araç desteği doğrulanırsa hedef kuralları mevcut altyapı üzerinde denemek için aday yoldur. |
+| Çekirdek kaynak kodunu doğrudan değiştirmek | Alternatif uygulama yoludur; bakım, hata ayıklama ve güvenli test gereksinimi daha geniştir. |
+
 ## 5. Planlanan değerlendirme yaklaşımı
 
 Aynı iş yükünün mevcut Linux davranışı ve önerilen politika altında
@@ -112,6 +135,14 @@ tekrarların yapılması ve tek gözlemden genelleme yapılmaması yaklaşımın
 
 Bunlar ilk haftada **planlanan değerlendirme başlıklarıdır**. Doğrulanmış kazanç,
 test sonucu veya performans verisi bu aşamanın çıktısı değildir.
+
+Örnek değerlendirme mantığı: Arka planda CPU yoğun bir derleme sürerken hazır
+duruma gelen kısa görev CPU'yu erken alıyorsa bu ilk yanıt için olumlu bir
+işarettir. Ancak aynı deneyde uzun işin tamamlanması gecikiyor ya da düzenli
+ilerlemesi bozuluyorsa sonuç bir ödünleşim olarak raporlanır. Disk veya bellek
+baskısının baskın olduğu bir koşu, CPU seçim kuralının etkisini tek başına
+göstermez. Bu örnek bir deney sonucu değil, sonraki haftaların ölçüm tasarımını
+yönlendiren okuma kuralıdır.
 
 ## 6. Kapsam sınırları ve teknik riskler
 

@@ -8,6 +8,12 @@
 
 [Ana sayfa](../../README.md) · [Haftalık çalışmalar](../README.md) · [Hafta 1](../hafta1/README.md) · [Hafta 3](../hafta3/README.md)
 
+**Sayfa içi rehber:** [Deney katmanları](#5-model-ve-linux-iki-ayrı-deney-katmanı) ·
+[Model kuralları](#6-modelin-kuralları-ve-iş-yükleri) ·
+[Model sonuçları](#7-model-sonuçları-ve-yorum) ·
+[Linux ölçümleri](#9-gerçek-linux-başlangıç-ölçümü) ·
+[Yeniden çalıştırma](#11-yeniden-çalıştırma-ve-aşamanın-devamı)
+
 ## 1. Amaç ve aşamanın kapsamı
 
 Bu aşama, CPU zamanlama kurallarının C tabanlı bir modelde prototiplenmesini ve
@@ -62,7 +68,7 @@ Zamanlama ve gerçek süreç programları C11 ile, otomatik testler ve deney
 yürütücüsü Python ile yazılmıştır. PDF üretiminde Python, ReportLab ve Matplotlib
 kullanılır; C programlarını derlemek için bu PDF bağımlılıkları gerekmez.
 
-## 5. İki ayrı deney katmanı
+## 5. Model ve Linux: iki ayrı deney katmanı
 
 | Katman | Karşılaştırma ve ölçüt | Sonucun kapsamı |
 |---|---|---|
@@ -94,6 +100,17 @@ bir tercih kuralıdır; katı CPU kotası veya kesin gecikme sınırı değildir
 Görev sınıfları CSV'de açıkça belirtilmiştir; otomatik sınıflandırma yapılmaz.
 Aynı girdi ve parametrelerle model deterministik sonuç verir.
 
+Görev girdilerindeki varış ve CPU ihtiyacı tam sayı ms cinsindendir.
+Model önce gelen görevleri kabul eder, hazır kuyruğundan seçim yapar ve CPU
+ihtiyacından çalışılan süreyi düşer. Ölçümleri karşılaştırırken:
+
+| Ölçüt | Tanım |
+|---|---|
+| İlk yanıt | İlk çalışma zamanı − varış zamanı. |
+| Dönüş | Tamamlanma zamanı − varış zamanı. |
+| Toplam hazır bekleme | Bu tek patlamalı, I/O'suz modelde dönüş − CPU ihtiyacı. İlk çalışmadan sonraki beklemeleri de içerir. |
+| Son bitiş | Model başlangıcından son görevin tamamlanmasına kadar geçen süre. |
+
 ## 7. Model sonuçları ve yorum
 
 Aşağıdaki değerler etkileşimli görevlerin ortalamalarıdır; birim model ms'dir.
@@ -102,6 +119,12 @@ Aşağıdaki değerler etkileşimli görevlerin ortalamalarıdır; birim model m
 |---|---:|---:|---:|---:|
 | Karışık | 11 | 3 | 11 | 3 |
 | Yoğun etkileşimli | 31,333 | 19,333 | 252,667 | 303,833 |
+
+| İş yükü | Etkileşimli P95 ilk yanıt, RR → prototip (ms) | Ortalama arka plan dönüşü, her iki politika (ms) | Son bitiş, her iki politika (ms) |
+|---|---:|---:|---:|
+| Yalnız arka plan | Uygulanmaz | 356 | 360 |
+| Karışık | 11 → 3 | 372 | 376 |
+| Yoğun etkileşimli | 54 → 33 | 476 | 480 |
 
 Karışık model iş yükünde etkileşimli görevlerin ortalama ilk yanıt süresi RR için
 11 ms, prototip için 3 ms ölçülmüştür. Bununla birlikte yoğun etkileşimli model
@@ -139,11 +162,19 @@ ana süreç ve işçiler kullanılmıştır. Her tekrarda önce 0, sonra 2 işç
 240 gözlem elde edilmiştir. Kısa iş periyodu 20 ms, CPU hedefi 500 µs, her
 arka plan işçisinin CPU hedefi 800 ms'dir.
 
-| Tekrar | 0 işçi — P95 uyanma (ms) | 2 işçi — P95 uyanma (ms) |
-|---|---:|---:|
-| 1 | 0,289082 | 2,821243 |
-| 2 | 0,129169 | 2,969053 |
-| 3 | 0,165647 | 2,771535 |
+| Tekrar | Arka plan işçisi | Ortalama uyanma (ms) | P50 (ms) | P95 (ms) | En büyük (ms) |
+|---|---:|---:|---:|---:|---:|
+| 1 | 0 | 0,165194 | 0,147260 | 0,289082 | 0,414238 |
+| 1 | 2 | 1,095446 | 0,891242 | 2,821243 | 3,340732 |
+| 2 | 0 | 0,109157 | 0,106461 | 0,129169 | 0,158034 |
+| 2 | 2 | 1,122841 | 0,855589 | 2,969053 | 3,215313 |
+| 3 | 0 | 0,133546 | 0,114232 | 0,165647 | 0,664773 |
+| 3 | 2 | 1,099902 | 0,920860 | 2,771535 | 3,203890 |
+
+Gecikme, hedeflenen uyanma anından sürecin fiilen yeniden çalışıp zamanı
+okumasına kadar ölçülür. İki işçili koşularda işçiler kendi 800 ms CPU hedefleri
+için yaklaşık 1.621–1.625 saniye duvar saati harcadı. Bu duvar saati aralığı,
+ana sürecin işçileri beklediği süreden değil, işçilerin kendi ölçümünden gelir.
 
 Bu P95 değerleri her koşunun kendi 40 örneğinden hesaplanmıştır; tek bir birleşik
 yüzdelik değildir. Ölçüm timer, uyandırma, zamanlama ve sanallaştırma etkilerini
@@ -182,9 +213,19 @@ make experiment
 ```
 
 `make experiment` yeni sonuçları `results/` altında yeni bir dizine yazar;
-yayımlanmış arşivi değiştirmez. Güncel dalda `make test` üçüncü haftada genişleyen
-**31 yöntemlik** takımı çalıştırır. Bu güncel sayı, ikinci haftanın tarihsel
-13 testlik kaydının yerine yazılmamıştır.
+yayımlanmış arşivi değiştirmez. Güncel `main` daha sonraki haftaların
+testlerini de içerir; tam 13 yöntemlik tarihsel çalıştırma için
+[kaynak sürümü](https://github.com/sanlibrk/Kernel_CPU/commit/52ab344a5285801d61d806fcba96734222f4b4da)
+ve [arşivlenmiş çıktı](../../experiments/hafta2/2026-11-05/tests.txt) esas alınır.
+
+Arşivdeki verilerin saklanan karmalarla eşleştiğini denetlemek için:
+
+```bash
+(cd experiments/hafta2/2026-11-05 && sha256sum -c sha256sums.txt)
+```
+
+Aynı model girdisi aynı sonucu üretir; başka bir makinedeki Linux gecikmelerinin
+sayısal olarak aynı olması beklenmez.
 
 İkinci hafta, konu fikrinden çalışan ve test edilen bir prototipe geçişi
 tamamlamıştır. Genel açlık önleme, en iyi parametreler, çok çekirdekli davranış

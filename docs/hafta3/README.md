@@ -23,6 +23,11 @@ Pilotun temel bulgusu, bir ayarın başarısının iş yüküne ve değerlendiri
 ölçüte bağlı olduğudur. Gerçek çekirdeğe politika yükleme ve karşılaştırmalı
 Linux gecikme deneyi bu haftanın tamamlanan çıktıları arasında değildir.
 
+**Sayfa içi rehber:** [İz alanları](#2-model-ve-izleme-sözleşmesi) ·
+[Pilot matrisi](#3-pilot-tasarımı) · [Karışık yük](#5-karışık-iş-yükü-sonuçları) ·
+[Yoğun yük](#6-yoğun-etkileşimli-iş-yükü-sonuçları) ·
+[Testler](#8-test-sonuçları) · [Çalıştırma](#10-çalıştırma-ve-canlı-gösterim)
+
 - [PDF sunumu — 14 slayt](Burak_Sanli_Hafta3_CPU_Zamanlama.pdf)
 - [Sunum metni](sunum_metni.md)
 - [Ham sonuçlar, ortam ve test kayıtları](../../experiments/hafta3/2026-11-16/README.md)
@@ -217,6 +222,15 @@ yenilemesinden sonraki, çalışma öncesi değeri gösterir; gerçek kayıt ala
 *Şekil 3. Karışık P0 koşusunun ilk 40 model ms'sinde görev çalışması ve tercih
 bütçesi. Çalışma öncesi bütçe ile görev seçimi aynı zaman eksenindedir.*
 
+[Karışık P0 ham izi](../../experiments/hafta3/2026-11-16/traces/mixed-P0.csv)
+üzerinden üç somut kontrol:
+
+| Model zamanı | Arşivde gözlenen | Nasıl okunur? |
+|---|---|---|
+| 5–7 ms | Arka plan görevi 2 çalışmayı sürdürür; bütçe 8 ms kalır. | 5. ms'deki kısa iş varışı, yürüyen dilimi tek başına kesmez. |
+| 8–9 ms | Kısa görev 4 ilk kez 8. ms'de seçilir; iki çalışmada bütçe 8 → 7 → 6 ms olur. | Varışı 5. ms olduğundan ilk yanıt 3 ms'dir; iki CPU adımından sonra kalan ihtiyacı sıfırdır. |
+| 20 ms | `window_reset=1`; arka plan görevi 2 seçilir ve bütçe 8 → 8 olarak kaydedilir. | İşlem öncesi değer yeni pencereye aittir; arka plan işi tercih bütçesini harcamaz. |
+
 ## 8. Test sonuçları
 
 | Takım | Test yöntemi | Kapsam |
@@ -268,7 +282,7 @@ wsl -d Ubuntu
 Ubuntu/WSL terminalinde proje kökü:
 
 ```bash
-cd '/mnt/c/Users/sanli/Masaüstü/Kernel_CPU'
+cd /path/to/Kernel_CPU  # Kendi depo yolunuzla değiştirin.
 git pull --ff-only
 make
 make test
@@ -316,4 +330,4 @@ Parametreler henüz genel optimum olarak seçilmemiştir. Çekirdek uygulaması 
 gerçek karşılaştırmalı gecikme–ilerleme deneyleri sonraki aşamalardır;
 TÜBİTAK başvurusunda planlanan ana deneylerin yapılmış olduğu ileri sürülmez.
 
-[Önceki hafta: prototip ve başlangıç ölçümleri](../hafta2/README.md) · [Tüm haftalar](../README.md) · [Kod rehberi](../kod_rehberi.md)
+[Önceki hafta: prototip ve başlangıç ölçümleri](../hafta2/README.md) · [Tüm haftalar](../README.md) · [Sonraki hafta: izole Linux konuğu](../hafta4/README.md) · [Kod rehberi](../kod_rehberi.md)

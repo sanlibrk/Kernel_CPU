@@ -2,8 +2,6 @@
 
 [Ana sayfa](../../README.md) · [Haftalık belgeler](../README.md) · [Önceki hafta](../hafta9/README.md)
 
-**[Güncellenen sunum (PDF)](Kernel_CPU_Hafta_10_Guncel_Sunum.pdf)** · Yeni şema ve grafikler; özgün sunumun tüm sayfaları PDF’nin sonunda.
-
 **Gecikme Odaklı CPU Zamanlama · Burak Şanlı · Harran Üniversitesi Bilgisayar Mühendisliği**
 
 **Danışman: Prof. Dr. Dursun Akaslan · İP3 · Sinyalle kapanma, görev ilerlemesi ve yeniden bağlama · 6 Aralık 2026 UTC**
@@ -143,5 +141,5 @@ Yeni günlükler `BUILD` altında kalır; tarihsel arşivin üzerine yazılmaz. 
 Bu sayfa araştırma sorusunu, yöntemi, bulguları ve sınırlamaları doğrudan içerir. Aşağıdaki belgeler arşiv incelemesi ve sunum için ayrıca erişilebilir:
 
 - [Teknik rapor PDF](Burak_Sanli_Hafta10_Teknik_Rapor.pdf) · [Rapor kaynağı](teknik_rapor.md)
-- [14 slaytlık PDF sunum](Burak_Sanli_Hafta10_CPU_Zamanlama.pdf) · [Sunum metni](sunum_metni.md)
+- [Sunum PDF](Kernel_CPU_Hafta_10_Guncel_Sunum.pdf) · [Sunum metni](sunum_metni.md)
 - [Deney arşivi ve doğrulama dosyaları](../../experiments/hafta10/2026-12-06-recovery/README.md)

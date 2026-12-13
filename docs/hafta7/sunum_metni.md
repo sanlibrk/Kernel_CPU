@@ -2,7 +2,7 @@
 
 **Gecikme Odaklı CPU Zamanlama · Burak Şanlı · 6 Aralık 2026 UTC**
 
-[14 slaytlık sunum](Burak_Sanli_Hafta7_CPU_Zamanlama.pdf) · [Teknik rapor](teknik_rapor.md)
+[14 slaytlık sunum](Kernel_CPU_Hafta_07_Guncel_Sunum.pdf#page=13) · [Teknik rapor](teknik_rapor.md)
 
 ## Slayt 1 — Gecikme Odaklı CPU Zamanlama
 

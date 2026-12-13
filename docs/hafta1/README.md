@@ -2,8 +2,6 @@
 
 [Ana sayfa](../../README.md) · [Haftalık belgeler](../README.md) · [Hafta 2 →](../hafta2/README.md)
 
-**[Güncellenen sunum (PDF)](Kernel_CPU_Hafta_01_Guncel_Sunum.pdf)** · Yeni şema ve grafikler; özgün sunumun tüm sayfaları PDF’nin sonunda.
-
 **Gecikme Odaklı CPU Zamanlama**
 
 | Proje bilgisi | Açıklama |
@@ -28,7 +26,7 @@ kararların özgün sunum kaydıdır.
 [Kapsam ve riskler](#6-kapsam-sınırları-ve-teknik-riskler) ·
 [Haftanın çıktıları](#7-birinci-haftanın-tamamlanan-çıktıları)
 
-**[Özgün konu seçimi PDF'sini aç — 18 sayfa](Burak_Sanli_210504018_BitirmeProjesi_1_KonuSecimi.pdf)**
+**[Sunum PDF](Kernel_CPU_Hafta_01_Guncel_Sunum.pdf)**
 
 ## 1. Ele alınan problem
 

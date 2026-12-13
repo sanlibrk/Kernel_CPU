@@ -2,8 +2,6 @@
 
 [Ana sayfa](../../README.md) · [Haftalık belgeler](../README.md) · [Önceki hafta](../hafta2/README.md)
 
-**[Güncellenen sunum (PDF)](Kernel_CPU_Hafta_03_Guncel_Sunum.pdf)** · Yeni şema ve grafikler; özgün sunumun tüm sayfaları PDF’nin sonunda.
-
 **Gecikme Odaklı CPU Zamanlama · 16 Kasım 2026**  
 **Burak Şanlı · Harran Üniversitesi · Bilgisayar Mühendisliği**  
 **Danışman: Prof. Dr. Dursun Akaslan**
@@ -30,7 +28,7 @@ Linux gecikme deneyi bu haftanın tamamlanan çıktıları arasında değildir.
 [Yoğun yük](#6-yoğun-etkileşimli-iş-yükü-sonuçları) ·
 [Testler](#8-test-sonuçları) · [Çalıştırma](#10-çalıştırma-ve-canlı-gösterim)
 
-- [PDF sunumu — 14 slayt](Burak_Sanli_Hafta3_CPU_Zamanlama.pdf)
+- [Sunum PDF](Kernel_CPU_Hafta_03_Guncel_Sunum.pdf)
 - [Sunum metni](sunum_metni.md)
 - [Ham sonuçlar, ortam ve test kayıtları](../../experiments/hafta3/2026-11-16/README.md)
 - [30 koşunun sayısal özeti](../../experiments/hafta3/2026-11-16/summary.csv)

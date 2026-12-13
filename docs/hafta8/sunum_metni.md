@@ -2,7 +2,7 @@
 
 **Gecikme Odaklı CPU Zamanlama · Burak Şanlı**
 
-[14 slaytlık sunum](Burak_Sanli_Hafta8_CPU_Zamanlama.pdf) · [Teknik rapor](teknik_rapor.md) · [Geçiş sözleşmesi](gecis_sozlesmesi.md)
+[14 slaytlık sunum](Kernel_CPU_Hafta_08_Guncel_Sunum.pdf#page=13) · [Teknik rapor](teknik_rapor.md) · [Geçiş sözleşmesi](gecis_sozlesmesi.md)
 
 ## Slayt 1 — Gecikme Odaklı CPU Zamanlama
 

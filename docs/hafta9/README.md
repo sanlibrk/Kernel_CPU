@@ -2,8 +2,6 @@
 
 [Ana sayfa](../../README.md) · [Haftalık belgeler](../README.md) · [Önceki hafta](../hafta8/README.md) · [Sonraki hafta](../hafta10/README.md)
 
-**[Güncellenen sunum (PDF)](Kernel_CPU_Hafta_09_Guncel_Sunum.pdf)** · Yeni şema ve grafikler; özgün sunumun tüm sayfaları PDF’nin sonunda.
-
 **Gecikme Odaklı CPU Zamanlama · Burak Şanlı · Harran Üniversitesi Bilgisayar Mühendisliği**
 
 **Danışman: Prof. Dr. Dursun Akaslan · İP3 · Özel çekirdek politikası ve normal geri dönüş · 6 Aralık 2026 UTC**
@@ -169,6 +167,6 @@ Aynı deneyin iki açılışındaki ikili karmaları eşleşmelidir. Yeni derlem
 Bu sayfa araştırma sorusunu, yöntemi, bulguları ve sınırlamaları doğrudan içerir. Aşağıdaki belgeler arşiv incelemesi ve sunum için ayrıca erişilebilir:
 
 - [Teknik rapor PDF](Burak_Sanli_Hafta9_Teknik_Rapor.pdf) · [Rapor kaynağı](teknik_rapor.md)
-- [14 slaytlık PDF sunum](Burak_Sanli_Hafta9_CPU_Zamanlama.pdf) · [Sunum metni](sunum_metni.md)
+- [Sunum PDF](Kernel_CPU_Hafta_09_Guncel_Sunum.pdf) · [Sunum metni](sunum_metni.md)
 - [Deney arşivi ve doğrulama dosyaları](../../experiments/hafta9/2026-12-06-guest/README.md)
 - [Prototip ve iş yükü kaynakları](../../src/hafta9/) · [Misafir koşucusu](../../scripts/hafta9/)

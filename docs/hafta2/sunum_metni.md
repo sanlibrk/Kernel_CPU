@@ -5,7 +5,7 @@
 Sunum: CPU yönetimi ve süreç zamanlama — Hafta 2: C prototipi ve ilk deneyler.
 Yürütücü: Burak Şanlı. Danışman: Prof. Dr. Dursun Akaslan.
 
-Metin, [18 slaytlık PDF'in](Burak_Sanli_Hafta2_CPU_Zamanlama.pdf) sırasını ve
+Metin, [18 slaytlık PDF'in](Kernel_CPU_Hafta_02_Guncel_Sunum.pdf#page=13) sırasını ve
 ölçümlerini izler. Ana bölüm konuşma dilindedir. Canlı gösterim ve soru-cevap
 notları ayrı bölümlerdir. Okuma hızına göre yaklaşık 20 dakikalık anlatım
 öngörülebilir; canlı gösterim ek süre gerektirir. Sayısal sonuçlar 5 Kasım 2026

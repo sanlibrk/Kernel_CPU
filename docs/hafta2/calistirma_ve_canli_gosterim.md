@@ -216,7 +216,7 @@ Sunumdaki tarihsel verilerin bütünlüğünü kontrol etme:
 Ubuntu kabuğundan PowerShell'e dönmek için önce `exit` yazılır. Ardından:
 
 ```powershell
-Start-Process '.\docs\hafta2\Burak_Sanli_Hafta2_CPU_Zamanlama.pdf'
+Start-Process '.\docs\hafta2\Kernel_CPU_Hafta_02_Guncel_Sunum.pdf'
 Start-Process '.\docs\hafta2\sunum_metni.md'
 ```
 

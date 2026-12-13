@@ -1,7 +1,7 @@
 # Hafta 5 — Sunum metni
 
 **Gecikme Odaklı CPU Zamanlama · Burak Şanlı · 6 Aralık 2026 UTC**  
-[14 slaytlık PDF](Burak_Sanli_Hafta5_CPU_Zamanlama.pdf) · [Teknik rapor](teknik_rapor.md)
+[14 slaytlık PDF](Kernel_CPU_Hafta_05_Guncel_Sunum.pdf#page=14) · [Teknik rapor](teknik_rapor.md)
 
 ## Slayt 1 — Gecikme Odaklı CPU Zamanlama
 

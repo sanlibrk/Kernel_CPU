@@ -2,8 +2,6 @@
 
 [Proje ana sayfası](../../README.md) · [Haftalık dizin](../README.md) · [Hafta 3](../hafta3/README.md) · [Hafta 5](../hafta5/README.md)
 
-**[Güncellenen sunum (PDF)](Kernel_CPU_Hafta_04_Guncel_Sunum.pdf)** · Yeni şema ve grafikler; özgün sunumun tüm sayfaları PDF’nin sonunda.
-
 **Gecikme Odaklı CPU Zamanlama · Harran Üniversitesi, Bilgisayar Mühendisliği Bitirme Projesi**
 **Burak Şanlı · Danışman: Prof. Dr. Dursun Akaslan**
 
@@ -20,7 +18,7 @@
 
 ## Rapor, sunum ve deney dosyaları
 
-[Rapor PDF (9 sayfa)](Burak_Sanli_Hafta4_Rapor.pdf) · [Rapor metni](rapor.md) · [Sunum PDF (14 slayt)](Burak_Sanli_Hafta4_CPU_Zamanlama.pdf) · [Konuşma metni](sunum_metni.md)
+[Rapor PDF (9 sayfa)](Burak_Sanli_Hafta4_Rapor.pdf) · [Rapor metni](rapor.md) · [Sunum PDF](Kernel_CPU_Hafta_04_Guncel_Sunum.pdf) · [Konuşma metni](sunum_metni.md)
 
 [Paylaşımlı Linux arşivi](../../experiments/hafta4/2026-12-06-cloud/README.md) · [Yalıtılmış QEMU kanıtı](../../experiments/hafta4/2026-12-06-vm/README.md)
 

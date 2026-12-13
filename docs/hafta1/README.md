@@ -2,6 +2,8 @@
 
 [Ana sayfa](../../README.md) · [Haftalık belgeler](../README.md) · [Hafta 2 →](../hafta2/README.md)
 
+**[Güncellenen sunum (PDF)](Kernel_CPU_Hafta_01_Guncel_Sunum.pdf)** · Yeni şema ve grafikler; özgün sunumun tüm sayfaları PDF’nin sonunda.
+
 **Gecikme Odaklı CPU Zamanlama**
 
 | Proje bilgisi | Açıklama |

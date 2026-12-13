@@ -8,6 +8,8 @@
 
 [Ana sayfa](../../README.md) · [Haftalık çalışmalar](../README.md) · [Hafta 1](../hafta1/README.md) · [Hafta 3](../hafta3/README.md)
 
+**[Güncellenen sunum (PDF)](Kernel_CPU_Hafta_02_Guncel_Sunum.pdf)** · Yeni şema ve grafikler; özgün sunumun tüm sayfaları PDF’nin sonunda.
+
 **Sayfa içi rehber:** [Deney katmanları](#5-model-ve-linux-iki-ayrı-deney-katmanı) ·
 [Model kuralları](#6-modelin-kuralları-ve-iş-yükleri) ·
 [Model sonuçları](#7-model-sonuçları-ve-yorum) ·

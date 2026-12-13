@@ -2,6 +2,8 @@
 
 [Proje ana sayfası](../../README.md) · [Haftalık dizin](../README.md) · [Hafta 4](../hafta4/README.md) · [Hafta 6](../hafta6/README.md)
 
+**[Güncellenen sunum (PDF)](Kernel_CPU_Hafta_05_Guncel_Sunum.pdf)** · Yeni şema ve grafikler; özgün sunumun tüm sayfaları PDF’nin sonunda.
+
 **Gecikme Odaklı CPU Zamanlama · Harran Üniversitesi, Bilgisayar Mühendisliği Bitirme Projesi**
 **Burak Şanlı · Danışman: Prof. Dr. Dursun Akaslan**
 

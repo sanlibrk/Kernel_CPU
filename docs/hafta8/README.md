@@ -2,6 +2,8 @@
 
 [Ana sayfa](../../README.md) · [Haftalık belgeler](../README.md) · [Önceki hafta](../hafta7/README.md) · [Sonraki hafta](../hafta9/README.md)
 
+**[Güncellenen sunum (PDF)](Kernel_CPU_Hafta_08_Guncel_Sunum.pdf)** · Yeni şema ve grafikler; özgün sunumun tüm sayfaları PDF’nin sonunda.
+
 **Gecikme Odaklı CPU Zamanlama · Burak Şanlı · Harran Üniversitesi Bilgisayar Mühendisliği**
 
 **Danışman: Prof. Dr. Dursun Akaslan · İP2 · Duyarlılık deneyleri ve çekirdeğe geçiş · 6 Aralık 2026 UTC**

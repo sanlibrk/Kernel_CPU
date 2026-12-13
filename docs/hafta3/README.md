@@ -28,7 +28,7 @@ Linux gecikme deneyi bu haftanın tamamlanan çıktıları arasında değildir.
 [Yoğun yük](#6-yoğun-etkileşimli-iş-yükü-sonuçları) ·
 [Testler](#8-test-sonuçları) · [Çalıştırma](#10-çalıştırma-ve-canlı-gösterim)
 
-- [Sunum PDF](Kernel_CPU_Hafta_03_Guncel_Sunum.pdf)
+- [Teknik rapor PDF](Burak_Sanli_Hafta3_Teknik_Rapor.pdf) · [Sunum PDF](Kernel_CPU_Hafta_03_Guncel_Sunum.pdf)
 - [Sunum metni](sunum_metni.md)
 - [Ham sonuçlar, ortam ve test kayıtları](../../experiments/hafta3/2026-11-16/README.md)
 - [30 koşunun sayısal özeti](../../experiments/hafta3/2026-11-16/summary.csv)

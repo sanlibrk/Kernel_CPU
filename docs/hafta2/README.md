@@ -45,7 +45,7 @@ koşusu** vardır. Sonraki haftada eklenen izleme ve testler kendi
 - [Uygulama mimarisi ve algoritma ayrıntıları](uygulama.md)
 - [Deney yöntemi, tüm koşular ve sonuçların değerlendirilmesi](deney_sonuclari.md)
 - [Aşama değerlendirmesi ve sonraki adımlar](degerlendirme_ve_sonraki_adimlar.md)
-- [Sunum PDF](Kernel_CPU_Hafta_02_Guncel_Sunum.pdf)
+- [Teknik rapor PDF](Burak_Sanli_Hafta2_Teknik_Rapor.pdf) · [Sunum PDF](Kernel_CPU_Hafta_02_Guncel_Sunum.pdf)
 - [Arşivlenmiş ham veriler](../../experiments/hafta2/2026-11-05)
 
 Uygulama belgesi, veri yapıları ve fonksiyonları, seçim kurallarını, komut satırı

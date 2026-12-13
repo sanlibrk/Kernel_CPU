@@ -26,7 +26,7 @@ kararların özgün sunum kaydıdır.
 [Kapsam ve riskler](#6-kapsam-sınırları-ve-teknik-riskler) ·
 [Haftanın çıktıları](#7-birinci-haftanın-tamamlanan-çıktıları)
 
-**[Sunum PDF](Kernel_CPU_Hafta_01_Guncel_Sunum.pdf)**
+**[Teknik rapor PDF](Burak_Sanli_Hafta1_Teknik_Rapor.pdf) · [Sunum PDF](Kernel_CPU_Hafta_01_Guncel_Sunum.pdf)**
 
 ## 1. Ele alınan problem
 

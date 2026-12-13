@@ -1,0 +1,15 @@
+{
+  "schema": 1, "scope": "single-vCPU isolated QEMU/Q35, P0 partial switch",
+  "design": "5 lifecycle/policy phases by 5 nice values: 25 distinct profile-phase cells; repeat the same 25 on a second cold boot",
+  "nice": [-5, 0, 1, 5, 19],
+  "phases": [
+    {"name":"before_other","state":"disabled","policy":0,"membership":0,"seq":0},
+    {"name":"before_ext","state":"disabled","policy":7,"membership":0,"seq":0},
+    {"name":"attached_other","state":"enabled","policy":0,"membership":0,"seq":1},
+    {"name":"attached_ext","state":"enabled","policy":7,"membership":1,"seq":1},
+    {"name":"after_ext","state":"disabled","policy":7,"membership":0,"seq":1}
+  ],
+  "work_steps": 1000000,
+  "accept": "each case must have its requested nice value and policy, expected actual sched_ext membership before and after its deterministic work, correct output checksum, kernel state/sequence, and clean power-off",
+  "limits": "does not prove all G1-G8 demands, SMP, watchdog recovery, same-PID continuity in this matrix, or performance; counts unique phase/nice cells and repetition separately"
+}

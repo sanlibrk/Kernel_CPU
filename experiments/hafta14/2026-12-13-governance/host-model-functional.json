@@ -1,0 +1,11 @@
+{
+  "acceptance_ready": false,
+  "archives": [],
+  "benchmark_ready": false,
+  "claim": "functional",
+  "decision": "refused",
+  "evidence": "host-model",
+  "new_execution": false,
+  "reason": "host-model-is-not-guest-functional-evidence",
+  "schema": 1
+}

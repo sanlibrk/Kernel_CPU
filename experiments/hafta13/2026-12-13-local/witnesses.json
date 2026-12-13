@@ -1,0 +1,371 @@
+[
+  {
+    "case": "preemption_mid_quantum",
+    "family": "preemption",
+    "assumption": "no dispatch or stop callback before expiry at t=12",
+    "model_native_row": {
+      "time_ms": 9,
+      "task_id": 2,
+      "class": "background",
+      "reason": "background_budget",
+      "budget_before_ms": 0,
+      "budget_after_ms": 0,
+      "remaining_ms": 4,
+      "ready_wait_ms": 0,
+      "window_index": 0,
+      "window_reset": 0,
+      "dispatched": 1
+    },
+    "portable": {
+      "event": "continued by stipulation; helper not called",
+      "selected_class": "interactive"
+    },
+    "agreement": false
+  },
+  {
+    "case": "preemption_at_boundary",
+    "family": "preemption",
+    "assumption": "dispatch boundary exposed at t=8",
+    "model_native_row": {
+      "time_ms": 8,
+      "task_id": 2,
+      "class": "background",
+      "reason": "background_budget",
+      "budget_before_ms": 0,
+      "budget_after_ms": 0,
+      "remaining_ms": 4,
+      "ready_wait_ms": 0,
+      "window_index": 0,
+      "window_reset": 0,
+      "dispatched": 1
+    },
+    "portable": {
+      "event": "explicit dispatch",
+      "helper_inputs_ns": [
+        0,
+        0,
+        8000000
+      ],
+      "selected_class": "background",
+      "reason_code": 7
+    },
+    "agreement": true
+  },
+  {
+    "case": "preemption_after_finish",
+    "family": "preemption",
+    "assumption": "dispatch boundary exposed by completion at t=9",
+    "model_native_row": {
+      "time_ms": 9,
+      "task_id": 2,
+      "class": "background",
+      "reason": "background_budget",
+      "budget_before_ms": 0,
+      "budget_after_ms": 0,
+      "remaining_ms": 4,
+      "ready_wait_ms": 0,
+      "window_index": 0,
+      "window_reset": 0,
+      "dispatched": 1
+    },
+    "portable": {
+      "event": "explicit dispatch",
+      "helper_inputs_ns": [
+        18446744073709551615,
+        0,
+        9000000
+      ],
+      "selected_class": "background",
+      "reason_code": 9
+    },
+    "agreement": true
+  },
+  {
+    "case": "tie_aged_background_id_first",
+    "family": "tie",
+    "assumption": "explicit comparison of oldest class heads, not a real DSQ replay",
+    "model_native_row": {
+      "time_ms": 40,
+      "task_id": 10,
+      "class": "background",
+      "reason": "aging",
+      "budget_before_ms": 8,
+      "budget_after_ms": 8,
+      "remaining_ms": 1,
+      "ready_wait_ms": 31,
+      "window_index": 2,
+      "window_reset": 1,
+      "dispatched": 1
+    },
+    "portable": {
+      "helper_inputs_ns": [
+        31000000,
+        31000000,
+        0
+      ],
+      "selected_class": "interactive",
+      "reason_code": 4
+    },
+    "agreement": false
+  },
+  {
+    "case": "tie_aged_interactive_id_first",
+    "family": "tie",
+    "assumption": "explicit comparison of oldest class heads, not a real DSQ replay",
+    "model_native_row": {
+      "time_ms": 40,
+      "task_id": 10,
+      "class": "interactive",
+      "reason": "aging",
+      "budget_before_ms": 8,
+      "budget_after_ms": 7,
+      "remaining_ms": 1,
+      "ready_wait_ms": 31,
+      "window_index": 2,
+      "window_reset": 1,
+      "dispatched": 1
+    },
+    "portable": {
+      "helper_inputs_ns": [
+        31000000,
+        31000000,
+        0
+      ],
+      "selected_class": "interactive",
+      "reason_code": 4
+    },
+    "agreement": true
+  },
+  {
+    "case": "tie_aged_background_strictly_older",
+    "family": "tie",
+    "assumption": "explicit comparison of oldest class heads, not a real DSQ replay",
+    "model_native_row": {
+      "time_ms": 40,
+      "task_id": 10,
+      "class": "background",
+      "reason": "aging",
+      "budget_before_ms": 8,
+      "budget_after_ms": 8,
+      "remaining_ms": 1,
+      "ready_wait_ms": 31,
+      "window_index": 2,
+      "window_reset": 1,
+      "dispatched": 1
+    },
+    "portable": {
+      "helper_inputs_ns": [
+        30000000,
+        31000000,
+        0
+      ],
+      "selected_class": "background",
+      "reason_code": 5
+    },
+    "agreement": true
+  },
+  {
+    "case": "window_stops_at_edge",
+    "family": "window",
+    "model_native_rows": [
+      {
+        "time_ms": 16,
+        "task_id": 1,
+        "class": "interactive",
+        "reason": "interactive",
+        "budget_before_ms": 8,
+        "budget_after_ms": 7,
+        "remaining_ms": 3,
+        "ready_wait_ms": 0,
+        "window_index": 0,
+        "window_reset": 0,
+        "dispatched": 1
+      },
+      {
+        "time_ms": 17,
+        "task_id": 1,
+        "class": "interactive",
+        "reason": "continue",
+        "budget_before_ms": 7,
+        "budget_after_ms": 6,
+        "remaining_ms": 2,
+        "ready_wait_ms": 0,
+        "window_index": 0,
+        "window_reset": 0,
+        "dispatched": 0
+      },
+      {
+        "time_ms": 18,
+        "task_id": 1,
+        "class": "interactive",
+        "reason": "continue",
+        "budget_before_ms": 6,
+        "budget_after_ms": 5,
+        "remaining_ms": 1,
+        "ready_wait_ms": 0,
+        "window_index": 0,
+        "window_reset": 0,
+        "dispatched": 0
+      },
+      {
+        "time_ms": 19,
+        "task_id": 1,
+        "class": "interactive",
+        "reason": "continue",
+        "budget_before_ms": 5,
+        "budget_after_ms": 4,
+        "remaining_ms": 0,
+        "ready_wait_ms": 0,
+        "window_index": 0,
+        "window_reset": 0,
+        "dispatched": 0
+      }
+    ],
+    "model_charged_by_window_ms": {
+      "0": 4
+    },
+    "portable": {
+      "helper_inputs_ns": [
+        16000000,
+        20000000
+      ],
+      "stop_window": 1,
+      "clipped_ns": 0,
+      "cumulative_from_this_stop_only_ns": 0
+    },
+    "assumption": "one explicitly simulated stop; no live CPU or timing assertion",
+    "agreement": false
+  },
+  {
+    "case": "window_crosses_edge",
+    "family": "window",
+    "model_native_rows": [
+      {
+        "time_ms": 18,
+        "task_id": 1,
+        "class": "interactive",
+        "reason": "interactive",
+        "budget_before_ms": 8,
+        "budget_after_ms": 7,
+        "remaining_ms": 3,
+        "ready_wait_ms": 0,
+        "window_index": 0,
+        "window_reset": 0,
+        "dispatched": 1
+      },
+      {
+        "time_ms": 19,
+        "task_id": 1,
+        "class": "interactive",
+        "reason": "continue",
+        "budget_before_ms": 7,
+        "budget_after_ms": 6,
+        "remaining_ms": 2,
+        "ready_wait_ms": 0,
+        "window_index": 0,
+        "window_reset": 0,
+        "dispatched": 0
+      },
+      {
+        "time_ms": 20,
+        "task_id": 1,
+        "class": "interactive",
+        "reason": "continue",
+        "budget_before_ms": 8,
+        "budget_after_ms": 7,
+        "remaining_ms": 1,
+        "ready_wait_ms": 0,
+        "window_index": 1,
+        "window_reset": 1,
+        "dispatched": 0
+      },
+      {
+        "time_ms": 21,
+        "task_id": 1,
+        "class": "interactive",
+        "reason": "continue",
+        "budget_before_ms": 7,
+        "budget_after_ms": 6,
+        "remaining_ms": 0,
+        "ready_wait_ms": 0,
+        "window_index": 1,
+        "window_reset": 0,
+        "dispatched": 0
+      }
+    ],
+    "model_charged_by_window_ms": {
+      "0": 2,
+      "1": 2
+    },
+    "portable": {
+      "helper_inputs_ns": [
+        18000000,
+        22000000
+      ],
+      "stop_window": 1,
+      "clipped_ns": 2000000,
+      "cumulative_from_this_stop_only_ns": 2000000
+    },
+    "assumption": "one explicitly simulated stop; no live CPU or timing assertion",
+    "agreement": false
+  },
+  {
+    "case": "window_inside_one_window",
+    "family": "window",
+    "model_native_rows": [
+      {
+        "time_ms": 21,
+        "task_id": 1,
+        "class": "interactive",
+        "reason": "interactive",
+        "budget_before_ms": 8,
+        "budget_after_ms": 7,
+        "remaining_ms": 2,
+        "ready_wait_ms": 0,
+        "window_index": 1,
+        "window_reset": 0,
+        "dispatched": 1
+      },
+      {
+        "time_ms": 22,
+        "task_id": 1,
+        "class": "interactive",
+        "reason": "continue",
+        "budget_before_ms": 7,
+        "budget_after_ms": 6,
+        "remaining_ms": 1,
+        "ready_wait_ms": 0,
+        "window_index": 1,
+        "window_reset": 0,
+        "dispatched": 0
+      },
+      {
+        "time_ms": 23,
+        "task_id": 1,
+        "class": "interactive",
+        "reason": "continue",
+        "budget_before_ms": 6,
+        "budget_after_ms": 5,
+        "remaining_ms": 0,
+        "ready_wait_ms": 0,
+        "window_index": 1,
+        "window_reset": 0,
+        "dispatched": 0
+      }
+    ],
+    "model_charged_by_window_ms": {
+      "1": 3
+    },
+    "portable": {
+      "helper_inputs_ns": [
+        21000000,
+        24000000
+      ],
+      "stop_window": 1,
+      "clipped_ns": 3000000,
+      "cumulative_from_this_stop_only_ns": 3000000
+    },
+    "assumption": "one explicitly simulated stop; no live CPU or timing assertion",
+    "agreement": true
+  }
+]

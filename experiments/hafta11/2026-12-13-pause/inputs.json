@@ -1,0 +1,30 @@
+{
+  "artifacts": {
+    "guest_probe": "508ced0a275a7b859b15dcb87d38066e2edef4ac7baace9e2ede24543d7f42be",
+    "initramfs.cpio.gz": "66ae3bb00ec1a9a21c425abc7b5b22ffdd092de111d98a28fa5b291491ff40ab",
+    "kcpu_p0": "2a19848e33627e509d07e4d30141a616e429a31ea0f44cdbab7fe1dadc79bc2e",
+    "vmlinux": "57bd346a705b53a0c6eb6bfd0da2779888513a533e3456929b09e7a322328fa9",
+    "vmlinuz-7.0.0-14-generic": "6f11cd68fc0d181bb4f9a72e2d0ec6a1c2a69a59f7b9bd6bf9538630d1102456"
+  },
+  "original_unredacted_captures_sha256": {
+    "boot-a.log": "5645e4074c0f341a5bdfcc7b254e0bf0be2b7bb6bc1cef5c83f8d7af7afef53b",
+    "boot-b.log": "7c1be9fce9ab6a2b7aa9d12767d345da1e75d13a1efe54af4884e7e3e7ab7105",
+    "build.txt": "513e0623b4e01cb123aafce30923f54446dfc971a08fde38159373657d798601"
+  },
+  "redaction": "Only absolute host directory prefixes replaced in the public copies; remaining bytes, including serial CRLF, preserved.",
+  "source_sha256": {
+    "scripts/hafta11/guest-init.sh": "80e6386de6135de5bf7e1fb05d45a02ea271a3a94a810cb4120adcd93dbaba5b",
+    "scripts/hafta11/run_pause.sh": "1b4f000a6417974997cc8ecea89b174ea5f7cebfa3da6cb60e4b2cd9cddc8181",
+    "scripts/hafta9/build.sh": "55b421fdccd375b00e9d7503459dd0ccd8f663f5440deb925f5208e2898e9205",
+    "scripts/hafta9/mkinit.py": "c226d59a7a11602b352c04510379578fdadd358407e737caee84d387372cf8a8",
+    "scripts/hafta9/run_guest.sh": "62b2af0c46b0a529901bfd5fd8f98a3fa51697e44c55341d243866e2a7976098",
+    "scripts/verify_week10_recovery.py": "66805beab76235f0e5931f4d91c79c1b540fa973f23aa7e9190b88d02ef0794b",
+    "scripts/verify_week11_pause.py": "1059b18d804e8318cef2adf0b31db8c778220bd1ee52e9a883c9060cf512be5e",
+    "scripts/verify_week9_guest.py": "bf2a7f620dd7396512287b783eaa35e750999b256dd7042e50052da149d73cb9",
+    "src/hafta9/guest_probe.c": "fcb24d169790e26a79f724538bf7d6ae9b4b2e1f96913062de8518ba7209ee8e",
+    "src/hafta9/kcpu_p0.bpf.c": "b34bff9fdb22ae67ab36b14d4352e09c4518733e7d683d4312bddfe553d571ad",
+    "src/hafta9/kcpu_p0.c": "2374033113c258cb12c1525e8bb26f00a59d038c35595117c27070660fd7267e",
+    "src/hafta9/p0_contract.h": "5fbc2ec35608e1b867ec9fdaa1821c73dead4fd2c73ba86852edf488e8541910",
+    "tests/test_week11_pause.py": "c335745839b1fb2274567ca8a1494d1c334906123aad82206012eabf7a43f8f0"
+  }
+}

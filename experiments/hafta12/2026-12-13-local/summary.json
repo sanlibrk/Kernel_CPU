@@ -1,0 +1,20 @@
+{
+  "scope": "compiled portable P0 header only; not BPF or live Linux",
+  "cases": {
+    "available": 9,
+    "overlap": 576,
+    "pick": 900,
+    "window_translation": 147
+  },
+  "all_match": true,
+  "faults_killed": 8,
+  "faults_total": 8,
+  "sources": {
+    "src/hafta9/p0_contract.h": "5fbc2ec35608e1b867ec9fdaa1821c73dead4fd2c73ba86852edf488e8541910",
+    "src/hafta12/contract_adapter.c": "79ec0cd628a37f99b5764a61f193111f70ecbb18e62a5fac8fd07da61b9ec963",
+    "scripts/run_week12_contract.py": "5583694d08d314e92b0c22cf6b8e30153ef6b442079906c33e6205b38cb00325"
+  },
+  "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+  "machine": "x86_64",
+  "python": "3.12.16"
+}

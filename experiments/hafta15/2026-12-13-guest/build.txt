@@ -1,0 +1,18 @@
+Debian clang version 19.1.7 (3+b1)
+bpftool v7.5.0
+using libbpf v1.5
+features:
+gcc (Debian 14.2.0-19) 14.2.0
+2e3746922479e46934a032f38d84016881aca2f1653b269e75bf10c7566e7888  <lab>/linux-7.0/tools/sched_ext/build/include/vmlinux.h
++ <lab>/llvm/usr/lib/llvm-19/bin/clang -target bpf -mcpu=v3 -D__TARGET_ARCH_x86 -O2 -g -Wall -Werror -Wno-missing-declarations -I<lab>/linux-7.0/tools/sched_ext/build/include -I<lab>/linux-7.0/tools/sched_ext/include -I<work>/repo/src/hafta9 -c <work>/repo/src/hafta9/kcpu_p0.bpf.c -o <work>/live15/kcpu_p0.bpf.o
++ <lab>/llvm/usr/sbin/bpftool gen skeleton <work>/live15/kcpu_p0.bpf.o name kcpu_p0
++ gcc -g -O2 -std=gnu11 -Wall -Wextra -Werror -Wno-unused-parameter -Wno-sign-compare -I<work>/live15 -I<lab>/linux-7.0/tools/sched_ext/build/include -I<lab>/linux-7.0/tools/sched_ext/include -I<lab>/linux-7.0/tools/include/uapi <work>/repo/src/hafta9/kcpu_p0.c <lab>/linux-7.0/tools/sched_ext/build/obj/libbpf/libbpf.a -l:libelf.so.1 -lz -lpthread -o <work>/live15/kcpu_p0
++ gcc -static -g -O2 -std=c11 -Wall -Wextra -Werror <work>/repo/src/hafta9/guest_probe.c -o <work>/live15/guest_probe
++ sha256sum <work>/live15/kcpu_p0.bpf.o <work>/live15/kcpu_p0 <work>/live15/guest_probe
+77eab1346122c2c16fa09aef72440b92e267ac543eb672322aa59fbae0b06fe8  <work>/live15/kcpu_p0.bpf.o
+b37281cd368a81b59f210be0f2b7dcf6956ac2e47f943bf9277452d307672fa0  <work>/live15/kcpu_p0
+ef27bcde99e5ae33e74b1c8a1516d4f7dc66285d7cc44d41fc6212ed2719de8b  <work>/live15/guest_probe
+host guard returned 78 without running the workload
+gcc (Debian 14.2.0-19) 14.2.0
+46a2ae3db1bf79e53ef7eabddcd96c508bc1f5f83c3c5774a369673d2a706cad  <work>/live15/guest_probe
+0b142dd8a550bc3d00cf783e5883458b48621cbd6f45a1449897e8895852987b  <work>/repo/src/hafta15/guest_pair_probe.c

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "kind": "isolated_guest_matched_pilot",
+  "groups": {"A": "stock SCHED_OTHER", "B": "kernel_cpu_p0 with explicit SCHED_EXT task membership"},
+  "orders": ["AB", "BA", "BA", "AB"],
+  "boots": 2,
+  "pair_definition": "adjacent arms within same boot and pair, one A and one B",
+  "workload": {"vcpus": 1, "background_workers": 2, "background_nice": 5, "foreground_nice": 0, "window_ns": 600000000, "period_ns": 20000000, "phase_ns": 10000000, "short_jobs": 30, "foreground_steps": 12000, "background_steps_per_unit": 16000},
+  "primary": "per-run nearest-rank wake P95 among started foreground jobs; report misses and unfinished totals next to every P95",
+  "secondary": "both worker unit counts and total completed units inside the window",
+  "provenance_gate": "Q35 single-vCPU root initramfs with explicit marker, pinned kernel and no network or host directories, actual task membership before and after window, state and version from kernel, successful detach",
+  "results": "compare per pair B minus A descriptively, no significance, no tuning, no data pooling with stock-only experiment, no promotion to main experiment",
+  "limits": "single profile in TCG; 30 offered jobs per run, below preregistered main minimum of 1000; execution duration includes emulation and host contention; 8 pairs are not 8 independent physical machines"
+}

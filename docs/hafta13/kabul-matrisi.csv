@@ -1,0 +1,26 @@
+rule,scenario,criterion,evidence_level,new_live_guest,outcome,evidence,bounds
+G1,01,QEMU deneyinde SCHED_OTHER özel kapsama girmez,historical_guest,no,bounded,experiments/hafta10/2026-12-06-recovery/boot-a.log,İş çıktı ve ext.enabled=0; başka sınıflara genellenmez
+G1,02,SCHED_EXT isteği etkin özel üyelikle eşleşir,historical_guest,no,bounded,experiments/hafta10/2026-12-06-recovery/boot-b.log,Yalnız arşivlenmiş kontrollü görevler
+G1,03,Yetki/BTF engeli ve hatalı konuk işaretçisi reddi canlı matris,not_run,no,open,,Önceki konuk kısıtları bütün olumsuz yolları doğrulamaz
+G2,04,Eşit yaşta sınıflar arası bağ çözümü,local_differential,no,difference,experiments/hafta13/2026-12-13-local/witnesses.json,Model bilet; taşıyıcı eşit yaşta etkileşimli baş seçer
+G2,05,Yaşlar eşit değilken en eski baş,local_differential,no,agreement,experiments/hafta13/2026-12-13-local/witnesses.json,Verilen iki baş; gerçek DSQ gözlemi yok
+G2,06,Canlı yeniden girişte yaş ve tek DSQ üyeliği,not_run,no,open,,İş bazında enqueue / move izleri gerekli
+G3,07,Tam pencere sınırındaki stop veya pencereyi aşan aralık,local_differential,no,difference,experiments/hafta13/2026-12-13-local/witnesses.json,Model slotları ikiye ayırır; yardımcı yalnız stop penceresini yazar
+G3,08,Tam pencere ötelemesi ve çok pencere sıçraması,portable_contract,no,bounded,experiments/hafta12/2026-12-13-local/cases.csv,p0_overlap sözleşmesi; BPF reset_window durumu canlı gözlenmedi
+G3,09,Canlı reset sırası ve önce/sonra pencere sayaçları,not_run,no,open,,BPF olay ve durum izleri gerekli
+G4,10,"Bütçe sıfırı, sınır ve 64-bit aşırı değer",portable_contract,no,bounded,experiments/hafta12/2026-12-13-local/cases.csv,Doyurma yardımcısı; BPF birikim taşması hakkında hüküm değil
+G4,11,CPU saati ile duvar saati ayrımı,not_run,no,open,,Mevcut BPF ölçümü monoton zaman yaklaşımı; iki saat kaydı gerekli
+G4,12,Arka plan/boşta canlı sayaç değişmezliği,not_run,no,open,,BPF çağrı sırası ve sayaç deltaları gerekli
+G5,13,Bütçe sıfırken yalnız etkileşimli baş,portable_contract,no,bounded,experiments/hafta12/2026-12-13-local/cases.csv,P0_ONLY_I seçimi
+G5,14,Bütçe sıfırken iki taze baş,portable_contract,no,bounded,experiments/hafta12/2026-12-13-local/cases.csv,P0_BUDGET_B seçimi
+G5,15,Yaş eşiği ve bütçe istisnası,portable_contract,no,bounded,experiments/hafta12/2026-12-13-local/cases.csv,Eşiğin ±1 ns ve eşit yaş komşuluğu
+G5,16,Üç istisnada canlı karar ve iş kimliği,not_run,no,open,,Baş kimliği / bekleme / karar nedeni birlikte gerekli
+G6,17,Karma yüke dilim ortasında yeni arka plan gelişi,local_differential,no,conditional_difference,experiments/hafta13/2026-12-13-local/witnesses.json,Model hemen seçer; taşınabilir tarafta çağrı verilmediği varsayıldı
+G6,18,Dilim sınırı ve iş tamamlamasında yeni seçim,local_differential,no,agreement,experiments/hafta13/2026-12-13-local/witnesses.json,Sınır varsayıldı; gerçek kesme veya zamanlama garantisi değil
+G6,19,Canlı ortadaki gelme ve donukken fiziksel zamanlama,not_run,no,open,,Kernel dispatch/stop/wakeup zaman çizelgesi gerekli
+G7,20,Ayrılmadan sonra aynı PID ve iş devamı,historical_guest,no,bounded,experiments/hafta10/2026-12-06-recovery/boot-a.log,Sinyal bekleyen gözlemci için; koşturan işin kesinti süresi yok
+G7,21,Erken sonlanan işin tekrar seçilememesi,not_run,no,open,,Canlı iş bazlı yaşam döngüsü izi gerekli
+G7,22,Sayaç hatası / görev depolama reddi / ömür sınırı,not_run,no,open,,Taşınabilir mutantlar BPF hata koşusu değildir
+G8,23,Normal TERM sonrası varsayılana dönüş,historical_guest,no,bounded,experiments/hafta10/2026-12-06-recovery/boot-a.log,Tarihsel dört normal kapanış; yeni önyükleme yok
+G8,24,KILL sonrası aynı PID ve yeniden bağlanma,historical_guest,no,bounded,experiments/hafta10/2026-12-06-recovery/boot-b.log,Tarihsel dört zorunlu kapanış; yeni yükleyiciyi koşucu başlatır
+G8,25,Watchdog/donma ve kontrollü yeniden başlatma,not_run,no,open,,Bu dosya Week 11 veya yeni canlı sonuç raporu değildir; kendi kanıtı ayrıca bağlanır

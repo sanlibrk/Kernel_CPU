@@ -1,0 +1,28 @@
+{
+  "scope": "live C model plus compiled P0 helper; no BPF callbacks or guest executed",
+  "cases": 9,
+  "matches": 5,
+  "disagreements": 4,
+  "families": {
+    "preemption": {
+      "cases": 3,
+      "disagreements": 1
+    },
+    "tie": {
+      "cases": 3,
+      "disagreements": 1
+    },
+    "window": {
+      "cases": 3,
+      "disagreements": 2
+    }
+  },
+  "sources": {
+    "src/scheduler_sim.c": "1fa2cd914c23febd824bc885dca0836a7d0ef590a69a14ed4ba4315c598bf750",
+    "src/hafta9/p0_contract.h": "5fbc2ec35608e1b867ec9fdaa1821c73dead4fd2c73ba86852edf488e8541910",
+    "src/hafta12/contract_adapter.c": "79ec0cd628a37f99b5764a61f193111f70ecbb18e62a5fac8fd07da61b9ec963",
+    "scripts/run_week13_crosswalk.py": "c4ba849fda288b06aa3b6f6080acdc8d220aba7d579a069090e7e2194e430cfe",
+    "scripts/run_week12_contract.py": "5583694d08d314e92b0c22cf6b8e30153ef6b442079906c33e6205b38cb00325"
+  },
+  "compiler": "gcc (Debian 14.2.0-19) 14.2.0"
+}

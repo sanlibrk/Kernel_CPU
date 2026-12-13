@@ -1,0 +1,156 @@
+[
+  {
+    "name": "age_excludes_exact_boundary",
+    "divergent_rows": 81,
+    "first_witness": {
+      "operation": "pick",
+      "inputs": [
+        0,
+        20000000,
+        0
+      ],
+      "expected": [
+        1,
+        5
+      ],
+      "observed": [
+        0,
+        6
+      ]
+    }
+  },
+  {
+    "name": "background_wins_equal_age",
+    "divergent_rows": 45,
+    "first_witness": {
+      "operation": "pick",
+      "inputs": [
+        20000000,
+        20000000,
+        0
+      ],
+      "expected": [
+        0,
+        4
+      ],
+      "observed": [
+        1,
+        5
+      ]
+    }
+  },
+  {
+    "name": "overflow_after_exhaustion",
+    "divergent_rows": 68,
+    "first_witness": {
+      "operation": "pick",
+      "inputs": [
+        0,
+        0,
+        8000001
+      ],
+      "expected": [
+        1,
+        7
+      ],
+      "observed": [
+        0,
+        6
+      ]
+    }
+  },
+  {
+    "name": "charge_previous_window",
+    "divergent_rows": 239,
+    "first_witness": {
+      "operation": "overlap",
+      "inputs": [
+        0,
+        20000000
+      ],
+      "expected": [
+        0
+      ],
+      "observed": [
+        20000000
+      ]
+    }
+  },
+  {
+    "name": "charge_one_nanosecond_extra",
+    "divergent_rows": 276,
+    "first_witness": {
+      "operation": "overlap",
+      "inputs": [
+        0,
+        1
+      ],
+      "expected": [
+        1
+      ],
+      "observed": [
+        2
+      ]
+    }
+  },
+  {
+    "name": "prefer_after_exhaustion",
+    "divergent_rows": 144,
+    "first_witness": {
+      "operation": "pick",
+      "inputs": [
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        6
+      ],
+      "observed": [
+        1,
+        7
+      ]
+    }
+  },
+  {
+    "name": "one_class_uses_wrong_reason",
+    "divergent_rows": 81,
+    "first_witness": {
+      "operation": "pick",
+      "inputs": [
+        0,
+        18446744073709551615,
+        0
+      ],
+      "expected": [
+        0,
+        8
+      ],
+      "observed": [
+        0,
+        6
+      ]
+    }
+  },
+  {
+    "name": "empty_writes_reason",
+    "divergent_rows": 9,
+    "first_witness": {
+      "operation": "pick",
+      "inputs": [
+        18446744073709551615,
+        18446744073709551615,
+        0
+      ],
+      "expected": [
+        -1,
+        -97
+      ],
+      "observed": [
+        -1,
+        9
+      ]
+    }
+  }
+]

@@ -20,6 +20,12 @@ gözlemleri ayrı veri gruplarıdır.
 | [6 Aralık 2026 · Hafta 8, İP2 modeli](hafta8/2026-12-06-model/README.md) | 150 stres koşusu ve 30 değişmezlik kontrolü; P0 yalnız çekirdek başlangıç referansı olarak devredildi. | Ham CSV ZIP’i, özet, kontrol ve karar tabloları, geçiş sözleşmesi. | [Hafta 8 yöntem ve bulguları](../docs/hafta8/README.md) |
 | [6 Aralık 2026 · Hafta 9, izole Linux konuğu](hafta9/2026-12-06-guest/README.md) | İP3 başlangıcı: ayrı QEMU konuğunda iki soğuk açılışta altı yükleme ve normal geri dönüş, 18 test işi tamamlandı. | BPF kaynakları, ham seri kayıtlar, yeniden hesaplanmış özet ve SHA-256. | [Hafta 9 yöntem ve bulguları](../docs/hafta9/README.md) |
 | [6 Aralık 2026 · Hafta 10, yükleyici kaybı](hafta10/2026-12-06-recovery/README.md) | İki temiz açılışta dört normal ve dört zorunlu kapanış, 24 katılımcı iş. | Tam seri kayıtlar, derleme kimliği, özet ve 82 test. | [Yöntem ve bulgular](../docs/hafta10/README.md) |
+| [13 Aralık 2026 · Hafta 11](hafta11/2026-12-13-pause/README.md) | İki soğuk açılışta iki kontrol ve iki duraklatma; yükleyici askıdayken iş ilerlemesi ve aynı PID ile devam. | Protokol, ham kayıtlar, doğrulayıcı ve türetilmiş özet. | [Teknik anlatım](../docs/hafta11/README.md) |
+| [13 Aralık 2026 · Hafta 12](hafta12/2026-12-13-local/README.md) | 1.632 taşınabilir C karşılaştırması ve 8 kasıtlı bozulma; canlı çekirdek testi değil. | Protokol, ham kayıtlar, doğrulayıcı ve türetilmiş özet. | [Teknik anlatım](../docs/hafta12/README.md) |
+| [13 Aralık 2026 · Hafta 13](hafta13/2026-12-13-local/README.md) | 9 tanık: 5 uyum, 4 ayrışma. G1–G8 kanıt envanteri ve açık canlı kontroller. | Protokol, ham kayıtlar, doğrulayıcı ve türetilmiş özet. | [Teknik anlatım](../docs/hafta13/README.md) |
+| [13 Aralık 2026 · Hafta 14](hafta14/2026-12-13-guest-matrix/README.md) | Tek vCPU’lu Linux konuğunda 25 farklı hücre iki açılışta geçti; arşiv denetimi ayrı. | Protokol, ham kayıtlar, doğrulayıcı ve türetilmiş özet. | [Teknik anlatım](../docs/hafta14/README.md) |
+| [13 Aralık 2026 · Hafta 15](hafta15/2026-12-13-guest/README.md) | 32 stok A/A çifti ayrı; aynı konukta 8 A/B çiftinde P0 uyanma P95’i daha yüksek. Ana deney açık. | Protokol, ham kayıtlar, doğrulayıcı ve türetilmiş özet. | [Teknik anlatım](../docs/hafta15/README.md) |
+| [13 Aralık 2026 · Hafta 15 stok A/A](hafta15/2026-12-13-stock-aa/README.md) | İki stok seri, her biri 16 çift. | Ham JSON, özet, manifest ve [tekrar kayıtları](hafta15/2026-12-13-stock-aa-repeat/README.md). | P0 etkisi değildir. |
 
 ## Verilerin anlamı
 
@@ -27,9 +33,7 @@ gözlemleri ayrı veri gruplarıdır.
 benzetimindeki davranışıdır. Aynı girdinin deterministik tekrarı bağımsız
 istatistiksel örnek oluşturmaz.
 
-**Gerçek Linux kayıtları**, mevcut SCHED_OTHER altında çalışan süreçlerin
-gözlemidir. Özel zamanlama politikasının çekirdek üzerinde kazancını ölçmez.
-Bulut ve kişisel Ubuntu/WSL ortamları birbirine karıştırılmaz.
+**Stok Linux kayıtları**, SCHED_OTHER altında çalışan süreçlerin gözlemidir. **QEMU konuk kayıtları** işlevsel çalıştırmaları ve Hafta 15’in ayrı A/B pilotunu içerir. Model, konteyner ve QEMU sonuçları birbirine karıştırılmaz.
 
 **Ön kontrol**, süreçten görülen arayüz, yapılandırma, araç ve yetki bilgisidir.
 Politika yükleme veya varsayılan zamanlamaya geri dönüş deneyi değildir.

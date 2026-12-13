@@ -73,3 +73,42 @@ week9-verify:
 .PHONY: week10-verify
 week10-verify:
 	@$(PYTHON) scripts/verify_week10_recovery.py experiments/hafta10/2026-12-06-recovery
+
+.PHONY: verify-weeks-11-15 week12-contract week13-crosswalk week11-live week14-live week15-live week15-stock-pilot
+# Offline evidence and executable regression tests; does not load BPF or start a VM.
+verify-weeks-11-15: test
+	$(PYTHON) scripts/verify_week11_pause.py experiments/hafta11/2026-12-13-pause
+	$(PYTHON) scripts/verify_week14_evidence.py --evidence archived --claim functional
+	$(PYTHON) scripts/hafta14/verify_guest_matrix.py experiments/hafta14/2026-12-13-guest-matrix
+	$(PYTHON) scripts/run_week15_pilot.py --verify experiments/hafta15/2026-12-13-stock-aa
+	$(PYTHON) scripts/run_week15_pilot.py --verify experiments/hafta15/2026-12-13-stock-aa-repeat
+	$(PYTHON) scripts/hafta15/verify_guest_pairs.py experiments/hafta15/2026-12-13-guest
+
+week12-contract:
+	mkdir -p results/hafta12
+	$(PYTHON) scripts/run_week12_contract.py --output "results/hafta12/new-$$(date -u +%Y%m%dT%H%M%SZ)-$$$$"
+
+week13-crosswalk: all
+	mkdir -p results/hafta13
+	$(PYTHON) scripts/run_week13_crosswalk.py --output "results/hafta13/new-$$(date -u +%Y%m%dT%H%M%SZ)-$$$$"
+
+week15-stock-pilot:
+	mkdir -p results/hafta15
+	$(PYTHON) scripts/run_week15_pilot.py --output "results/hafta15/stock-$$(date -u +%Y%m%dT%H%M%SZ)-$$$$"
+
+# Supply a prepared offline guest lab and a new output path. The shell wrappers
+# use a one-vCPU TCG guest without networking, shared mounts, or attached disks.
+week11-live:
+	@test -n "$(LAB)" && test -n "$(OUT)" || { echo "Usage: make $@ LAB=/path/to/lab OUT=/path/to/new-dir"; exit 2; }
+	bash scripts/hafta11/run_pause.sh "$(LAB)" "$(OUT)"
+	$(PYTHON) scripts/verify_week11_pause.py "$(OUT)"
+
+week14-live:
+	@test -n "$(LAB)" && test -n "$(OUT)" || { echo "Usage: make $@ LAB=/path/to/lab OUT=/path/to/new-dir"; exit 2; }
+	bash scripts/hafta14/run_guest_matrix.sh "$(LAB)" "$(OUT)"
+	$(PYTHON) scripts/hafta14/verify_guest_matrix.py "$(OUT)"
+
+week15-live:
+	@test -n "$(LAB)" && test -n "$(OUT)" || { echo "Usage: make $@ LAB=/path/to/lab OUT=/path/to/new-dir"; exit 2; }
+	bash scripts/hafta15/run_guest_pairs.sh "$(LAB)" "$(OUT)"
+	$(PYTHON) scripts/hafta15/verify_guest_pairs.py "$(OUT)"

@@ -1,6 +1,6 @@
 # Proje belgeleri
 
-[Proje ana sayfası](../README.md) · [Kod ve deney rehberi](kod_rehberi.md) · [Deney arşivi](../experiments/README.md)
+[Proje ana sayfası](../README.md) · [Kod ve deney rehberi](kod_rehberi.md) · [Danışman için çalıştırma](hafta11-15-calistirma.md) · [Deney arşivi](../experiments/README.md)
 
 **Gecikme Odaklı CPU Zamanlama**
 
@@ -27,11 +27,16 @@ sunum kaydı; kaynak kod ve ham veriler uygulamanın ve sonuçların kanıtıdı
 | [Hafta 8](hafta8/README.md) | 150 stres koşusu ve 30 değişmezlik kontrolü; P0 yalnız çekirdek başlangıç referansı olarak devredildi. | [Akademik rapor PDF](hafta8/Burak_Sanli_Hafta8_Teknik_Rapor.pdf) | [Sunum PDF](hafta8/Kernel_CPU_Hafta_08_Guncel_Sunum.pdf) · [Sunum metni](hafta8/sunum_metni.md) |
 | [Hafta 9](hafta9/README.md) | İP3 başlangıcı: ayrı QEMU konuğunda iki soğuk açılışta altı yükleme ve normal geri dönüş, 18 test işi tamamlandı. | [Akademik rapor PDF](hafta9/Burak_Sanli_Hafta9_Teknik_Rapor.pdf) | [Sunum PDF](hafta9/Kernel_CPU_Hafta_09_Guncel_Sunum.pdf) · [Sunum metni](hafta9/sunum_metni.md) |
 | [Hafta 10](hafta10/README.md) | İP3: KILL kontrolü, aynı PID ile varsayılana dönüş ve tekrar bağlanma. | [Akademik rapor PDF](hafta10/Burak_Sanli_Hafta10_Teknik_Rapor.pdf) | [Sunum PDF](hafta10/Kernel_CPU_Hafta_10_Guncel_Sunum.pdf) · [Sunum metni](hafta10/sunum_metni.md) |
+| [Hafta 11](hafta11/README.md) | İki soğuk açılışta iki kontrol ve iki duraklatma; yükleyici askıdayken iş ilerlemesi ve aynı PID ile devam. | [Teknik rapor PDF](hafta11/Burak_Sanli_Hafta11_Teknik_Rapor.pdf) | [Sunum PDF](hafta11/Kernel_CPU_Hafta_11_Guncel_Sunum.pdf) · [Sunum metni](hafta11/sunum_metni.md) |
+| [Hafta 12](hafta12/README.md) | 1.632 taşınabilir C karşılaştırması ve 8 kasıtlı bozulma; canlı çekirdek testi değil. | [Teknik rapor PDF](hafta12/Burak_Sanli_Hafta12_Teknik_Rapor.pdf) | [Sunum PDF](hafta12/Kernel_CPU_Hafta_12_Guncel_Sunum.pdf) · [Sunum metni](hafta12/sunum_metni.md) |
+| [Hafta 13](hafta13/README.md) | 9 tanık: 5 uyum, 4 ayrışma. G1–G8 kanıt envanteri ve açık canlı kontroller. | [Teknik rapor PDF](hafta13/Burak_Sanli_Hafta13_Teknik_Rapor.pdf) | [Sunum PDF](hafta13/Kernel_CPU_Hafta_13_Guncel_Sunum.pdf) · [Sunum metni](hafta13/sunum_metni.md) |
+| [Hafta 14](hafta14/README.md) | Tek vCPU’lu Linux konuğunda 25 farklı hücre iki açılışta geçti; arşiv denetimi ayrı. | [Teknik rapor PDF](hafta14/Burak_Sanli_Hafta14_Teknik_Rapor.pdf) | [Sunum PDF](hafta14/Kernel_CPU_Hafta_14_Guncel_Sunum.pdf) · [Sunum metni](hafta14/sunum_metni.md) |
+| [Hafta 15](hafta15/README.md) | 32 stok A/A çifti ayrı; aynı konukta 8 A/B çiftinde P0 uyanma P95’i daha yüksek. Ana deney açık. | [Teknik rapor PDF](hafta15/Burak_Sanli_Hafta15_Teknik_Rapor.pdf) | [Sunum PDF](hafta15/Kernel_CPU_Hafta_15_Guncel_Sunum.pdf) · [Sunum metni](hafta15/sunum_metni.md) |
 
 Birinci haftanın özgün PDF'si konu seçimini belgeler. Sonraki haftalarda alınan
 sayısal sonuçlar ilk haftaya ait bulgular olarak sunulmaz. İkinci haftanın
 13 testi ve üçüncü haftanın 31 testi tarihsel kayıtlardır; güncel `make test`
-komutu 82 test yöntemi çalıştırır.
+komutu 124 test yöntemi çalıştırır.
 
 ## 2. Teknik içeriğe erişim
 

@@ -1,0 +1,1179 @@
+{
+  "schema": 1,
+  "kind": "stock_linux_AA",
+  "p0_runs": 0,
+  "AB_performance_claim": null,
+  "pairs": 16,
+  "warmup_excluded": 2,
+  "order_counts": {
+    "AB": 8,
+    "BA": 8
+  },
+  "profile": {
+    "window_ms": 1000,
+    "period_ms": 10,
+    "workers": 2,
+    "foreground_iterations": 2000,
+    "worker_iterations": 4000
+  },
+  "machine": {
+    "kernel": "6.18.64",
+    "architecture": "x86_64",
+    "cpu": 0,
+    "scheduler": "SCHED_OTHER",
+    "python": "3.12.16",
+    "sched_ext_state": {
+      "path": "/sys/kernel/sched_ext/state",
+      "visible": false,
+      "status": "not_visible",
+      "readable": null
+    },
+    "kernel_config": {
+      "CONFIG_SCHED_CLASS_EXT": null,
+      "CONFIG_BPF": "y",
+      "CONFIG_BPF_SYSCALL": "y",
+      "CONFIG_BPF_JIT": "n",
+      "CONFIG_DEBUG_INFO_BTF": "n"
+    }
+  },
+  "total_offered": 3200,
+  "total_complete": 3193,
+  "total_missed": 7,
+  "total_unfinished": 0,
+  "run_metric_statistics": {
+    "offered": {
+      "n": 32,
+      "min": 100,
+      "median": 100.0,
+      "max": 100
+    },
+    "complete": {
+      "n": 32,
+      "min": 98,
+      "median": 100.0,
+      "max": 100
+    },
+    "missed": {
+      "n": 32,
+      "min": 0,
+      "median": 0.0,
+      "max": 2
+    },
+    "unfinished": {
+      "n": 32,
+      "min": 0,
+      "median": 0.0,
+      "max": 0
+    },
+    "wake_p95_ns": {
+      "n": 32,
+      "min": 3089591,
+      "median": 4340093.5,
+      "max": 5850895
+    },
+    "response_p95_ns": {
+      "n": 32,
+      "min": 3265522,
+      "median": 4614729.5,
+      "max": 6787499
+    },
+    "background_units": {
+      "n": 32,
+      "min": 2421,
+      "median": 2951.0,
+      "max": 3212
+    },
+    "longest_no_progress_ns": {
+      "n": 32,
+      "min": 8508267,
+      "median": 11201307.5,
+      "max": 30615189
+    }
+  },
+  "B_minus_A_statistics": {
+    "offered": {
+      "n": 16,
+      "min": 0,
+      "median": 0.0,
+      "max": 0,
+      "p90_absolute_delta": 0
+    },
+    "complete": {
+      "n": 16,
+      "min": -1,
+      "median": 0.0,
+      "max": 2,
+      "p90_absolute_delta": 1
+    },
+    "missed": {
+      "n": 16,
+      "min": -2,
+      "median": 0.0,
+      "max": 1,
+      "p90_absolute_delta": 1
+    },
+    "unfinished": {
+      "n": 16,
+      "min": 0,
+      "median": 0.0,
+      "max": 0,
+      "p90_absolute_delta": 0
+    },
+    "wake_p95_ns": {
+      "n": 16,
+      "min": -1635323,
+      "median": -267884.5,
+      "max": 1671834,
+      "p90_absolute_delta": 1635323
+    },
+    "response_p95_ns": {
+      "n": 16,
+      "min": -2026705,
+      "median": 3591.0,
+      "max": 1647703,
+      "p90_absolute_delta": 1650165
+    },
+    "background_units": {
+      "n": 16,
+      "min": -460,
+      "median": -41.0,
+      "max": 426,
+      "p90_absolute_delta": 426
+    },
+    "longest_no_progress_ns": {
+      "n": 16,
+      "min": -21869733,
+      "median": -1098583.5,
+      "max": 10364905,
+      "p90_absolute_delta": 15653528
+    }
+  },
+  "relative_B_minus_A_statistics": {
+    "wake_p95_ns": {
+      "n": 16,
+      "min": -27.949963210756646,
+      "median": -5.543955052921902,
+      "max": 54.111822568100436,
+      "p90_absolute_delta": 32.430904372085664
+    },
+    "background_units": {
+      "n": 16,
+      "min": -15.379471748579071,
+      "median": -1.3494867076757584,
+      "max": 17.596034696406445,
+      "p90_absolute_delta": 15.379471748579071
+    }
+  },
+  "relative_wake_by_order": {
+    "AB": {
+      "n": 8,
+      "min": -27.949963210756646,
+      "median": -2.892284262775428,
+      "max": 54.111822568100436,
+      "p90_absolute_delta": 54.111822568100436
+    },
+    "BA": {
+      "n": 8,
+      "min": -25.617327082697543,
+      "median": -10.547330138072255,
+      "max": 7.596025721054992,
+      "p90_absolute_delta": 25.617327082697543
+    }
+  },
+  "first_observation_utc": "2026-12-13T18:09:35.431618+00:00",
+  "last_observation_utc": "2026-12-13T18:10:09.942596+00:00",
+  "per_pair": [
+    {
+      "id": 1,
+      "order": "BA",
+      "B": {
+        "offered": 100,
+        "complete": 100,
+        "missed": 0,
+        "unfinished": 0,
+        "response_p95_ns": 5426032,
+        "wake_p95_ns": 4006221,
+        "background_units": 3158,
+        "longest_no_progress_ns": 10317390,
+        "workers": [
+          {
+            "worker": 0,
+            "completed": 1570,
+            "longest_no_progress_ns": 10317390
+          },
+          {
+            "worker": 1,
+            "completed": 1588,
+            "longest_no_progress_ns": 8382465
+          }
+        ]
+      },
+      "A": {
+        "offered": 100,
+        "complete": 100,
+        "missed": 0,
+        "unfinished": 0,
+        "response_p95_ns": 5174838,
+        "wake_p95_ns": 5032985,
+        "background_units": 3188,
+        "longest_no_progress_ns": 11166716,
+        "workers": [
+          {
+            "worker": 0,
+            "completed": 1616,
+            "longest_no_progress_ns": 9832082
+          },
+          {
+            "worker": 1,
+            "completed": 1572,
+            "longest_no_progress_ns": 11166716
+          }
+        ]
+      },
+      "B_minus_A": {
+        "offered": 0,
+        "complete": 0,
+        "missed": 0,
+        "unfinished": 0,
+        "wake_p95_ns": -1026764,
+        "response_p95_ns": 251194,
+        "background_units": -30,
+        "longest_no_progress_ns": -849326
+      },
+      "B_minus_A_pct": {
+        "wake_p95_ns": -20.400696604500112,
+        "background_units": -0.9410288582183187
+      }
+    },
+    {
+      "id": 2,
+      "order": "AB",
+      "A": {
+        "offered": 100,
+        "complete": 100,
+        "missed": 0,
+        "unfinished": 0,
+        "response_p95_ns": 5268350,
+        "wake_p95_ns": 5100822,
+        "background_units": 3000,
+        "longest_no_progress_ns": 11235899,
+        "workers": [
+          {
+            "worker": 0,
+            "completed": 1496,
+            "longest_no_progress_ns": 8742696
+          },
+          {
+            "worker": 1,
+            "completed": 1504,
+            "longest_no_progress_ns": 11235899
+          }
+        ]
+      },
+      "B": {
+        "offered": 100,
+        "complete": 100,
+        "missed": 0,
+        "unfinished": 0,
+        "response_p95_ns": 3955497,
+        "wake_p95_ns": 3702161,
+        "background_units": 2909,
+        "longest_no_progress_ns": 9220302,
+        "workers": [
+          {
+            "worker": 0,
+            "completed": 1497,
+            "longest_no_progress_ns": 8469737
+          },
+          {
+            "worker": 1,
+            "completed": 1412,
+            "longest_no_progress_ns": 9220302
+          }
+        ]
+      },
+      "B_minus_A": {
+        "offered": 0,
+        "complete": 0,
+        "missed": 0,
+        "unfinished": 0,
+        "wake_p95_ns": -1398661,
+        "response_p95_ns": -1312853,
+        "background_units": -91,
+        "longest_no_progress_ns": -2015597
+      },
+      "B_minus_A_pct": {
+        "wake_p95_ns": -27.420305982055442,
+        "background_units": -3.033333333333333
+      }
+    },
+    {
+      "id": 3,
+      "order": "AB",
+      "A": {
+        "offered": 100,
+        "complete": 99,
+        "missed": 1,
+        "unfinished": 0,
+        "response_p95_ns": 4479427,
+        "wake_p95_ns": 4328010,
+        "background_units": 3032,
+        "longest_no_progress_ns": 14654268,
+        "workers": [
+          {
+            "worker": 0,
+            "completed": 1528,
+            "longest_no_progress_ns": 8492320
+          },
+          {
+            "worker": 1,
+            "completed": 1504,
+            "longest_no_progress_ns": 14654268
+          }
+        ]
+      },
+      "B": {
+        "offered": 100,
+        "complete": 100,
+        "missed": 0,
+        "unfinished": 0,
+        "response_p95_ns": 3727742,
+        "wake_p95_ns": 3576084,
+        "background_units": 3018,
+        "longest_no_progress_ns": 12130954,
+        "workers": [
+          {
+            "worker": 0,
+            "completed": 1518,
+            "longest_no_progress_ns": 12130954
+          },
+          {
+            "worker": 1,
+            "completed": 1500,
+            "longest_no_progress_ns": 8646459
+          }
+        ]
+      },
+      "B_minus_A": {
+        "offered": 0,
+        "complete": 1,
+        "missed": -1,
+        "unfinished": 0,
+        "wake_p95_ns": -751926,
+        "response_p95_ns": -751685,
+        "background_units": -14,
+        "longest_no_progress_ns": -2523314
+      },
+      "B_minus_A_pct": {
+        "wake_p95_ns": -17.373481114877276,
+        "background_units": -0.46174142480211083
+      }
+    },
+    {
+      "id": 4,
+      "order": "BA",
+      "B": {
+        "offered": 100,
+        "complete": 100,
+        "missed": 0,
+        "unfinished": 0,
+        "response_p95_ns": 4455503,
+        "wake_p95_ns": 4311158,
+        "background_units": 3043,
+        "longest_no_progress_ns": 8737394,
+        "workers": [
+          {
+            "worker": 0,
+            "completed": 1508,
+            "longest_no_progress_ns": 8737394
+          },
+          {
+            "worker": 1,
+            "completed": 1535,
+            "longest_no_progress_ns": 8529022
+          }
+        ]
+      },
+      "A": {
+        "offered": 100,
+        "complete": 100,
+        "missed": 0,
+        "unfinished": 0,
+        "response_p95_ns": 4326922,
+        "wake_p95_ns": 4182526,
+        "background_units": 2944,
+        "longest_no_progress_ns": 10073198,
+        "workers": [
+          {
+            "worker": 0,
+            "completed": 1456,
+            "longest_no_progress_ns": 10073198
+          },
+          {
+            "worker": 1,
+            "completed": 1488,
+            "longest_no_progress_ns": 8850895
+          }
+        ]
+      },
+      "B_minus_A": {
+        "offered": 0,
+        "complete": 0,
+        "missed": 0,
+        "unfinished": 0,
+        "wake_p95_ns": 128632,
+        "response_p95_ns": 128581,
+        "background_units": 99,
+        "longest_no_progress_ns": -1335804
+      },
+      "B_minus_A_pct": {
+        "wake_p95_ns": 3.0754620533141934,
+        "background_units": 3.3627717391304346
+      }
+    },
+    {
+      "id": 5,
+      "order": "AB",
+      "A": {
+        "offered": 100,
+        "complete": 100,
+        "missed": 0,
+        "unfinished": 0,
+        "response_p95_ns": 3991959,
+        "wake_p95_ns": 3780671,
+        "background_units": 2773,
+        "longest_no_progress_ns": 15245165,
+        "workers": [
+          {
+            "worker": 0,
+            "completed": 1383,
+            "longest_no_progress_ns": 9007475
+          },
+          {
+            "worker": 1,
+            "completed": 1390,
+            "longest_no_progress_ns": 15245165
+          }
+        ]
+      },
+      "B": {
+        "offered": 100,
+        "complete": 100,
+        "missed": 0,
+        "unfinished": 0,
+        "response_p95_ns": 4899242,
+        "wake_p95_ns": 4753344,
+        "background_units": 2701,
+        "longest_no_progress_ns": 14383802,
+        "workers": [
+          {
+            "worker": 0,
+            "completed": 1349,
+            "longest_no_progress_ns": 12400999
+          },
+          {
+            "worker": 1,
+            "completed": 1352,
+            "longest_no_progress_ns": 14383802
+          }
+        ]
+      },
+      "B_minus_A": {
+        "offered": 0,
+        "complete": 0,
+        "missed": 0,
+        "unfinished": 0,
+        "wake_p95_ns": 972673,
+        "response_p95_ns": 907283,
+        "background_units": -72,
+        "longest_no_progress_ns": -861363
+      },
+      "B_minus_A_pct": {
+        "wake_p95_ns": 25.727522971451364,
+        "background_units": -2.5964659213847816
+      }
+    },
+    {
+      "id": 6,
+      "order": "BA",
+      "B": {
+        "offered": 100,
+        "complete": 100,
+        "missed": 0,
+        "unfinished": 0,
+        "response_p95_ns": 5170481,
+        "wake_p95_ns": 5031372,
+        "background_units": 2531,
+        "longest_no_progress_ns": 8804936,
+        "workers": [
+          {
+            "worker": 0,
+            "completed": 1262,
+            "longest_no_progress_ns": 8562673
+          },
+          {
+            "worker": 1,
+            "completed": 1269,
+            "longest_no_progress_ns": 8804936
+          }
+        ]
+      },
+      "A": {
+        "offered": 100,
+        "complete": 99,
+        "missed": 1,
+        "unfinished": 0,
+        "response_p95_ns": 4818190,
+        "wake_p95_ns": 4676169,
+        "background_units": 2991,
+        "longest_no_progress_ns": 12864365,
+        "workers": [
+          {
+            "worker": 0,
+            "completed": 1488,
+            "longest_no_progress_ns": 10065617
+          },
+          {
+            "worker": 1,
+            "completed": 1503,
+            "longest_no_progress_ns": 12864365
+          }
+        ]
+      },
+      "B_minus_A": {
+        "offered": 0,
+        "complete": 1,
+        "missed": -1,
+        "unfinished": 0,
+        "wake_p95_ns": 355203,
+        "response_p95_ns": 352291,
+        "background_units": -460,
+        "longest_no_progress_ns": -4059429
+      },
+      "B_minus_A_pct": {
+        "wake_p95_ns": 7.596025721054992,
+        "background_units": -15.379471748579071
+      }
+    },
+    {
+      "id": 7,
+      "order": "BA",
+      "B": {
+        "offered": 100,
+        "complete": 100,
+        "missed": 0,
+        "unfinished": 0,
+        "response_p95_ns": 4063690,
+        "wake_p95_ns": 3914807,
+        "background_units": 3000,
+        "longest_no_progress_ns": 13096790,
+        "workers": [
+          {
+            "worker": 0,
+            "completed": 1485,
+            "longest_no_progress_ns": 10295559
+          },
+          {
+            "worker": 1,
+            "completed": 1515,
+            "longest_no_progress_ns": 13096790
+          }
+        ]
+      },
+      "A": {
+        "offered": 100,
+        "complete": 100,
+        "missed": 0,
+        "unfinished": 0,
+        "response_p95_ns": 5267058,
+        "wake_p95_ns": 5120662,
+        "background_units": 3212,
+        "longest_no_progress_ns": 9188368,
+        "workers": [
+          {
+            "worker": 0,
+            "completed": 1612,
+            "longest_no_progress_ns": 9188368
+          },
+          {
+            "worker": 1,
+            "completed": 1600,
+            "longest_no_progress_ns": 8303351
+          }
+        ]
+      },
+      "B_minus_A": {
+        "offered": 0,
+        "complete": 0,
+        "missed": 0,
+        "unfinished": 0,
+        "wake_p95_ns": -1205855,
+        "response_p95_ns": -1203368,
+        "background_units": -212,
+        "longest_no_progress_ns": 3908422
+      },
+      "B_minus_A_pct": {
+        "wake_p95_ns": -23.548810681118965,
+        "background_units": -6.60024906600249
+      }
+    },
+    {
+      "id": 8,
+      "order": "AB",
+      "A": {
+        "offered": 100,
+        "complete": 100,
+        "missed": 0,
+        "unfinished": 0,
+        "response_p95_ns": 3265522,
+        "wake_p95_ns": 3089591,
+        "background_units": 3054,
+        "longest_no_progress_ns": 12745713,
+        "workers": [
+          {
+            "worker": 0,
+            "completed": 1519,
+            "longest_no_progress_ns": 12745713
+          },
+          {
+            "worker": 1,
+            "completed": 1535,
+            "longest_no_progress_ns": 8692115
+          }
+        ]
+      },
+      "B": {
+        "offered": 100,
+        "complete": 100,
+        "missed": 0,
+        "unfinished": 0,
+        "response_p95_ns": 4913225,
+        "wake_p95_ns": 4761425,
+        "background_units": 2785,
+        "longest_no_progress_ns": 8758234,
+        "workers": [
+          {
+            "worker": 0,
+            "completed": 1348,
+            "longest_no_progress_ns": 8569460
+          },
+          {
+            "worker": 1,
+            "completed": 1437,
+            "longest_no_progress_ns": 8758234
+          }
+        ]
+      },
+      "B_minus_A": {
+        "offered": 0,
+        "complete": 0,
+        "missed": 0,
+        "unfinished": 0,
+        "wake_p95_ns": 1671834,
+        "response_p95_ns": 1647703,
+        "background_units": -269,
+        "longest_no_progress_ns": -3987479
+      },
+      "B_minus_A_pct": {
+        "wake_p95_ns": 54.111822568100436,
+        "background_units": -8.808120497707923
+      }
+    },
+    {
+      "id": 9,
+      "order": "AB",
+      "A": {
+        "offered": 100,
+        "complete": 99,
+        "missed": 1,
+        "unfinished": 0,
+        "response_p95_ns": 4257366,
+        "wake_p95_ns": 4095708,
+        "background_units": 3005,
+        "longest_no_progress_ns": 20346742,
+        "workers": [
+          {
+            "worker": 0,
+            "completed": 1504,
+            "longest_no_progress_ns": 9145695
+          },
+          {
+            "worker": 1,
+            "completed": 1501,
+            "longest_no_progress_ns": 20346742
+          }
+        ]
+      },
+      "B": {
+        "offered": 100,
+        "complete": 100,
+        "missed": 0,
+        "unfinished": 0,
+        "response_p95_ns": 4422033,
+        "wake_p95_ns": 4278758,
+        "background_units": 3018,
+        "longest_no_progress_ns": 12594387,
+        "workers": [
+          {
+            "worker": 0,
+            "completed": 1499,
+            "longest_no_progress_ns": 8488369
+          },
+          {
+            "worker": 1,
+            "completed": 1519,
+            "longest_no_progress_ns": 12594387
+          }
+        ]
+      },
+      "B_minus_A": {
+        "offered": 0,
+        "complete": 1,
+        "missed": -1,
+        "unfinished": 0,
+        "wake_p95_ns": 183050,
+        "response_p95_ns": 164667,
+        "background_units": 13,
+        "longest_no_progress_ns": -7752355
+      },
+      "B_minus_A_pct": {
+        "wake_p95_ns": 4.469312753741233,
+        "background_units": 0.43261231281198004
+      }
+    },
+    {
+      "id": 10,
+      "order": "BA",
+      "B": {
+        "offered": 100,
+        "complete": 100,
+        "missed": 0,
+        "unfinished": 0,
+        "response_p95_ns": 4091185,
+        "wake_p95_ns": 3938747,
+        "background_units": 2783,
+        "longest_no_progress_ns": 18873172,
+        "workers": [
+          {
+            "worker": 0,
+            "completed": 1400,
+            "longest_no_progress_ns": 18873172
+          },
+          {
+            "worker": 1,
+            "completed": 1383,
+            "longest_no_progress_ns": 18747935
+          }
+        ]
+      },
+      "A": {
+        "offered": 100,
+        "complete": 100,
+        "missed": 0,
+        "unfinished": 0,
+        "response_p95_ns": 5446016,
+        "wake_p95_ns": 5295248,
+        "background_units": 2932,
+        "longest_no_progress_ns": 8508267,
+        "workers": [
+          {
+            "worker": 0,
+            "completed": 1468,
+            "longest_no_progress_ns": 8508267
+          },
+          {
+            "worker": 1,
+            "completed": 1464,
+            "longest_no_progress_ns": 8419866
+          }
+        ]
+      },
+      "B_minus_A": {
+        "offered": 0,
+        "complete": 0,
+        "missed": 0,
+        "unfinished": 0,
+        "wake_p95_ns": -1356501,
+        "response_p95_ns": -1354831,
+        "background_units": -149,
+        "longest_no_progress_ns": 10364905
+      },
+      "B_minus_A_pct": {
+        "wake_p95_ns": -25.617327082697543,
+        "background_units": -5.081855388813097
+      }
+    },
+    {
+      "id": 11,
+      "order": "BA",
+      "B": {
+        "offered": 100,
+        "complete": 100,
+        "missed": 0,
+        "unfinished": 0,
+        "response_p95_ns": 4730128,
+        "wake_p95_ns": 4579312,
+        "background_units": 3033,
+        "longest_no_progress_ns": 8973929,
+        "workers": [
+          {
+            "worker": 0,
+            "completed": 1486,
+            "longest_no_progress_ns": 8555641
+          },
+          {
+            "worker": 1,
+            "completed": 1547,
+            "longest_no_progress_ns": 8973929
+          }
+        ]
+      },
+      "A": {
+        "offered": 100,
+        "complete": 100,
+        "missed": 0,
+        "unfinished": 0,
+        "response_p95_ns": 4764205,
+        "wake_p95_ns": 4617826,
+        "background_units": 3128,
+        "longest_no_progress_ns": 9701090,
+        "workers": [
+          {
+            "worker": 0,
+            "completed": 1571,
+            "longest_no_progress_ns": 8480439
+          },
+          {
+            "worker": 1,
+            "completed": 1557,
+            "longest_no_progress_ns": 9701090
+          }
+        ]
+      },
+      "B_minus_A": {
+        "offered": 0,
+        "complete": 0,
+        "missed": 0,
+        "unfinished": 0,
+        "wake_p95_ns": -38514,
+        "response_p95_ns": -34077,
+        "background_units": -95,
+        "longest_no_progress_ns": -727161
+      },
+      "B_minus_A_pct": {
+        "wake_p95_ns": -0.8340288265517151,
+        "background_units": -3.0370843989769822
+      }
+    },
+    {
+      "id": 12,
+      "order": "AB",
+      "A": {
+        "offered": 100,
+        "complete": 99,
+        "missed": 1,
+        "unfinished": 0,
+        "response_p95_ns": 6016338,
+        "wake_p95_ns": 5850895,
+        "background_units": 2806,
+        "longest_no_progress_ns": 24377612,
+        "workers": [
+          {
+            "worker": 0,
+            "completed": 1365,
+            "longest_no_progress_ns": 18937102
+          },
+          {
+            "worker": 1,
+            "completed": 1441,
+            "longest_no_progress_ns": 24377612
+          }
+        ]
+      },
+      "B": {
+        "offered": 100,
+        "complete": 100,
+        "missed": 0,
+        "unfinished": 0,
+        "response_p95_ns": 4366173,
+        "wake_p95_ns": 4215572,
+        "background_units": 3005,
+        "longest_no_progress_ns": 8724084,
+        "workers": [
+          {
+            "worker": 0,
+            "completed": 1501,
+            "longest_no_progress_ns": 8714510
+          },
+          {
+            "worker": 1,
+            "completed": 1504,
+            "longest_no_progress_ns": 8724084
+          }
+        ]
+      },
+      "B_minus_A": {
+        "offered": 0,
+        "complete": 1,
+        "missed": -1,
+        "unfinished": 0,
+        "wake_p95_ns": -1635323,
+        "response_p95_ns": -1650165,
+        "background_units": 199,
+        "longest_no_progress_ns": -15653528
+      },
+      "B_minus_A_pct": {
+        "wake_p95_ns": -27.949963210756646,
+        "background_units": 7.091945830363507
+      }
+    },
+    {
+      "id": 13,
+      "order": "BA",
+      "B": {
+        "offered": 100,
+        "complete": 100,
+        "missed": 0,
+        "unfinished": 0,
+        "response_p95_ns": 4375287,
+        "wake_p95_ns": 4212578,
+        "background_units": 2906,
+        "longest_no_progress_ns": 17832946,
+        "workers": [
+          {
+            "worker": 0,
+            "completed": 1443,
+            "longest_no_progress_ns": 17832946
+          },
+          {
+            "worker": 1,
+            "completed": 1463,
+            "longest_no_progress_ns": 13008891
+          }
+        ]
+      },
+      "A": {
+        "offered": 100,
+        "complete": 100,
+        "missed": 0,
+        "unfinished": 0,
+        "response_p95_ns": 4334028,
+        "wake_p95_ns": 4184044,
+        "background_units": 2958,
+        "longest_no_progress_ns": 9085696,
+        "workers": [
+          {
+            "worker": 0,
+            "completed": 1478,
+            "longest_no_progress_ns": 9085696
+          },
+          {
+            "worker": 1,
+            "completed": 1480,
+            "longest_no_progress_ns": 8733978
+          }
+        ]
+      },
+      "B_minus_A": {
+        "offered": 0,
+        "complete": 0,
+        "missed": 0,
+        "unfinished": 0,
+        "wake_p95_ns": 28534,
+        "response_p95_ns": 41259,
+        "background_units": -52,
+        "longest_no_progress_ns": 8747250
+      },
+      "B_minus_A_pct": {
+        "wake_p95_ns": 0.6819717957076933,
+        "background_units": -1.7579445571331982
+      }
+    },
+    {
+      "id": 14,
+      "order": "BA",
+      "B": {
+        "offered": 100,
+        "complete": 100,
+        "missed": 0,
+        "unfinished": 0,
+        "response_p95_ns": 4760794,
+        "wake_p95_ns": 4612271,
+        "background_units": 2847,
+        "longest_no_progress_ns": 8745456,
+        "workers": [
+          {
+            "worker": 0,
+            "completed": 1477,
+            "longest_no_progress_ns": 8531305
+          },
+          {
+            "worker": 1,
+            "completed": 1370,
+            "longest_no_progress_ns": 8745456
+          }
+        ]
+      },
+      "A": {
+        "offered": 100,
+        "complete": 98,
+        "missed": 2,
+        "unfinished": 0,
+        "response_p95_ns": 6787499,
+        "wake_p95_ns": 5784183,
+        "background_units": 2421,
+        "longest_no_progress_ns": 30615189,
+        "workers": [
+          {
+            "worker": 0,
+            "completed": 1231,
+            "longest_no_progress_ns": 30615189
+          },
+          {
+            "worker": 1,
+            "completed": 1190,
+            "longest_no_progress_ns": 29957141
+          }
+        ]
+      },
+      "B_minus_A": {
+        "offered": 0,
+        "complete": 2,
+        "missed": -2,
+        "unfinished": 0,
+        "wake_p95_ns": -1171912,
+        "response_p95_ns": -2026705,
+        "background_units": 426,
+        "longest_no_progress_ns": -21869733
+      },
+      "B_minus_A_pct": {
+        "wake_p95_ns": -20.260631449592793,
+        "background_units": 17.596034696406445
+      }
+    },
+    {
+      "id": 15,
+      "order": "AB",
+      "A": {
+        "offered": 100,
+        "complete": 100,
+        "missed": 0,
+        "unfinished": 0,
+        "response_p95_ns": 5003225,
+        "wake_p95_ns": 4849432,
+        "background_units": 2565,
+        "longest_no_progress_ns": 8976685,
+        "workers": [
+          {
+            "worker": 0,
+            "completed": 1259,
+            "longest_no_progress_ns": 8976685
+          },
+          {
+            "worker": 1,
+            "completed": 1306,
+            "longest_no_progress_ns": 8737846
+          }
+        ]
+      },
+      "B": {
+        "offered": 100,
+        "complete": 100,
+        "missed": 0,
+        "unfinished": 0,
+        "response_p95_ns": 4499331,
+        "wake_p95_ns": 4352177,
+        "background_units": 2675,
+        "longest_no_progress_ns": 8758497,
+        "workers": [
+          {
+            "worker": 0,
+            "completed": 1340,
+            "longest_no_progress_ns": 8541160
+          },
+          {
+            "worker": 1,
+            "completed": 1335,
+            "longest_no_progress_ns": 8758497
+          }
+        ]
+      },
+      "B_minus_A": {
+        "offered": 0,
+        "complete": 0,
+        "missed": 0,
+        "unfinished": 0,
+        "wake_p95_ns": -497255,
+        "response_p95_ns": -503894,
+        "background_units": 110,
+        "longest_no_progress_ns": -218188
+      },
+      "B_minus_A_pct": {
+        "wake_p95_ns": -10.25388127929209,
+        "background_units": 4.288499025341131
+      }
+    },
+    {
+      "id": 16,
+      "order": "AB",
+      "A": {
+        "offered": 100,
+        "complete": 100,
+        "missed": 0,
+        "unfinished": 0,
+        "response_p95_ns": 3809576,
+        "wake_p95_ns": 3588722,
+        "background_units": 2598,
+        "longest_no_progress_ns": 15154384,
+        "workers": [
+          {
+            "worker": 0,
+            "completed": 1268,
+            "longest_no_progress_ns": 10395296
+          },
+          {
+            "worker": 1,
+            "completed": 1330,
+            "longest_no_progress_ns": 15154384
+          }
+        ]
+      },
+      "B": {
+        "offered": 100,
+        "complete": 99,
+        "missed": 1,
+        "unfinished": 0,
+        "response_p95_ns": 4909642,
+        "wake_p95_ns": 4752577,
+        "background_units": 2655,
+        "longest_no_progress_ns": 14391094,
+        "workers": [
+          {
+            "worker": 0,
+            "completed": 1316,
+            "longest_no_progress_ns": 14391094
+          },
+          {
+            "worker": 1,
+            "completed": 1339,
+            "longest_no_progress_ns": 9744691
+          }
+        ]
+      },
+      "B_minus_A": {
+        "offered": 0,
+        "complete": -1,
+        "missed": 1,
+        "unfinished": 0,
+        "wake_p95_ns": 1163855,
+        "response_p95_ns": 1100066,
+        "background_units": 57,
+        "longest_no_progress_ns": -763290
+      },
+      "B_minus_A_pct": {
+        "wake_p95_ns": 32.430904372085664,
+        "background_units": 2.1939953810623556
+      }
+    }
+  ]
+}

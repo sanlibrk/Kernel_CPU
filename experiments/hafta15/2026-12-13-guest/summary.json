@@ -1,0 +1,317 @@
+{
+  "aggregate": {
+    "A": {
+      "background_units": 140687,
+      "foreground": {
+        "complete": 240,
+        "missed": 0,
+        "unfinished": 0
+      },
+      "median_run_wake_p95_ns": 939382.0
+    },
+    "B": {
+      "background_units": 140308,
+      "foreground": {
+        "complete": 240,
+        "missed": 0,
+        "unfinished": 0
+      },
+      "median_run_wake_p95_ns": 4742534.0
+    }
+  },
+  "hashes": {
+    "/bin/guest_probe": "46a2ae3db1bf79e53ef7eabddcd96c508bc1f5f83c3c5774a369673d2a706cad",
+    "/bin/kcpu_p0": "b37281cd368a81b59f210be0f2b7dcf6956ac2e47f943bf9277452d307672fa0",
+    "/sys/kernel/btf/vmlinux": "57bd346a705b53a0c6eb6bfd0da2779888513a533e3456929b09e7a322328fa9",
+    "initramfs.cpio.gz": "ddf6e635a6bf230696cfd8b6c8d765b0a090af88f2e2f5734094645c10949d9a"
+  },
+  "median_paired_background_delta_pct": -0.07164999999999999,
+  "median_paired_wake_p95_delta_ns": 3713727.0,
+  "pairs": [
+    {
+      "arms": {
+        "A": {
+          "background_total": 18693,
+          "background_units": [
+            9219,
+            9474
+          ],
+          "foreground": {
+            "complete": 30,
+            "missed": 0,
+            "unfinished": 0
+          },
+          "wake_p95_ns": 458662
+        },
+        "B": {
+          "background_total": 17573,
+          "background_units": [
+            8956,
+            8617
+          ],
+          "foreground": {
+            "complete": 30,
+            "missed": 0,
+            "unfinished": 0
+          },
+          "wake_p95_ns": 4854652
+        }
+      },
+      "background_delta_pct": -5.9915,
+      "boot": 1,
+      "order": "AB",
+      "pair": 1,
+      "wake_p95_delta_ns": 4395990
+    },
+    {
+      "arms": {
+        "A": {
+          "background_total": 16922,
+          "background_units": [
+            8468,
+            8454
+          ],
+          "foreground": {
+            "complete": 30,
+            "missed": 0,
+            "unfinished": 0
+          },
+          "wake_p95_ns": 1510864
+        },
+        "B": {
+          "background_total": 17711,
+          "background_units": [
+            8868,
+            8843
+          ],
+          "foreground": {
+            "complete": 30,
+            "missed": 0,
+            "unfinished": 0
+          },
+          "wake_p95_ns": 5021450
+        }
+      },
+      "background_delta_pct": 4.6626,
+      "boot": 1,
+      "order": "BA",
+      "pair": 2,
+      "wake_p95_delta_ns": 3510586
+    },
+    {
+      "arms": {
+        "A": {
+          "background_total": 18819,
+          "background_units": [
+            9488,
+            9331
+          ],
+          "foreground": {
+            "complete": 30,
+            "missed": 0,
+            "unfinished": 0
+          },
+          "wake_p95_ns": 821436
+        },
+        "B": {
+          "background_total": 18594,
+          "background_units": [
+            9423,
+            9171
+          ],
+          "foreground": {
+            "complete": 30,
+            "missed": 0,
+            "unfinished": 0
+          },
+          "wake_p95_ns": 4771338
+        }
+      },
+      "background_delta_pct": -1.1956,
+      "boot": 1,
+      "order": "BA",
+      "pair": 3,
+      "wake_p95_delta_ns": 3949902
+    },
+    {
+      "arms": {
+        "A": {
+          "background_total": 18397,
+          "background_units": [
+            9215,
+            9182
+          ],
+          "foreground": {
+            "complete": 30,
+            "missed": 0,
+            "unfinished": 0
+          },
+          "wake_p95_ns": 663641
+        },
+        "B": {
+          "background_total": 18412,
+          "background_units": [
+            9114,
+            9298
+          ],
+          "foreground": {
+            "complete": 30,
+            "missed": 0,
+            "unfinished": 0
+          },
+          "wake_p95_ns": 4580245
+        }
+      },
+      "background_delta_pct": 0.0815,
+      "boot": 1,
+      "order": "AB",
+      "pair": 4,
+      "wake_p95_delta_ns": 3916604
+    },
+    {
+      "arms": {
+        "A": {
+          "background_total": 17793,
+          "background_units": [
+            8886,
+            8907
+          ],
+          "foreground": {
+            "complete": 30,
+            "missed": 0,
+            "unfinished": 0
+          },
+          "wake_p95_ns": 2848227
+        },
+        "B": {
+          "background_total": 17753,
+          "background_units": [
+            8707,
+            9046
+          ],
+          "foreground": {
+            "complete": 30,
+            "missed": 0,
+            "unfinished": 0
+          },
+          "wake_p95_ns": 4642625
+        }
+      },
+      "background_delta_pct": -0.2248,
+      "boot": 2,
+      "order": "AB",
+      "pair": 1,
+      "wake_p95_delta_ns": 1794398
+    },
+    {
+      "arms": {
+        "A": {
+          "background_total": 15296,
+          "background_units": [
+            7791,
+            7505
+          ],
+          "foreground": {
+            "complete": 30,
+            "missed": 0,
+            "unfinished": 0
+          },
+          "wake_p95_ns": 4340110
+        },
+        "B": {
+          "background_total": 16298,
+          "background_units": [
+            8086,
+            8212
+          ],
+          "foreground": {
+            "complete": 30,
+            "missed": 0,
+            "unfinished": 0
+          },
+          "wake_p95_ns": 4713730
+        }
+      },
+      "background_delta_pct": 6.5507,
+      "boot": 2,
+      "order": "BA",
+      "pair": 2,
+      "wake_p95_delta_ns": 373620
+    },
+    {
+      "arms": {
+        "A": {
+          "background_total": 17731,
+          "background_units": [
+            8986,
+            8745
+          ],
+          "foreground": {
+            "complete": 30,
+            "missed": 0,
+            "unfinished": 0
+          },
+          "wake_p95_ns": 976090
+        },
+        "B": {
+          "background_total": 16807,
+          "background_units": [
+            8405,
+            8402
+          ],
+          "foreground": {
+            "complete": 30,
+            "missed": 0,
+            "unfinished": 0
+          },
+          "wake_p95_ns": 4897642
+        }
+      },
+      "background_delta_pct": -5.2112,
+      "boot": 2,
+      "order": "BA",
+      "pair": 3,
+      "wake_p95_delta_ns": 3921552
+    },
+    {
+      "arms": {
+        "A": {
+          "background_total": 17036,
+          "background_units": [
+            8572,
+            8464
+          ],
+          "foreground": {
+            "complete": 30,
+            "missed": 0,
+            "unfinished": 0
+          },
+          "wake_p95_ns": 902674
+        },
+        "B": {
+          "background_total": 17160,
+          "background_units": [
+            8671,
+            8489
+          ],
+          "foreground": {
+            "complete": 30,
+            "missed": 0,
+            "unfinished": 0
+          },
+          "wake_p95_ns": 4413524
+        }
+      },
+      "background_delta_pct": 0.7279,
+      "boot": 2,
+      "order": "AB",
+      "pair": 4,
+      "wake_p95_delta_ns": 3510850
+    }
+  ],
+  "scope": "descriptive isolated single-vCPU TCG pilot; not the main experiment",
+  "serial_sha256": [
+    "4a79bf2852912287c8de6473d1d0f89572b52fb6aa7d0294ba0060c493640e94",
+    "816a303fe0cfacddd851498979abd448b41f14e591f3da65a3ce92ccabcbec08"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "acceptance_ready": false,
+  "archives": [],
+  "benchmark_ready": false,
+  "claim": "functional",
+  "decision": "refused",
+  "evidence": "fresh",
+  "new_execution": false,
+  "reason": "fresh-attestation-not-verified-by-this-command",
+  "schema": 1
+}

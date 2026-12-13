@@ -1,0 +1,15 @@
+time_ms,task_id,class,reason,budget_before_ms,budget_after_ms,remaining_ms,ready_wait_ms,window_index,window_reset,dispatched
+0,1,interactive,interactive,8,7,8,0,0,1,1
+1,1,interactive,continue,7,6,7,0,0,0,0
+2,1,interactive,continue,6,5,6,0,0,0,0
+3,1,interactive,continue,5,4,5,0,0,0,0
+4,1,interactive,interactive,4,3,4,0,0,0,1
+5,1,interactive,continue,3,2,3,0,0,0,0
+6,1,interactive,continue,2,1,2,0,0,0,0
+7,1,interactive,continue,1,0,1,0,0,0,0
+8,1,interactive,interactive,0,0,0,0,0,0,1
+9,2,background,background_budget,0,0,4,0,0,0,1
+10,2,background,continue,0,0,3,0,0,0,0
+11,2,background,continue,0,0,2,0,0,0,0
+12,2,background,continue,0,0,1,0,0,0,0
+13,2,background,background_budget,0,0,0,0,0,0,1

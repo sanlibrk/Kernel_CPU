@@ -1,0 +1,193 @@
+{
+  "boots": 2,
+  "observations": 50,
+  "scenarios": [
+    {
+      "checksum": 2830380723,
+      "ext_enabled": 0,
+      "nice": -5,
+      "phase": "before_other",
+      "policy": 0
+    },
+    {
+      "checksum": 1469123512,
+      "ext_enabled": 0,
+      "nice": 0,
+      "phase": "before_other",
+      "policy": 0
+    },
+    {
+      "checksum": 2055865529,
+      "ext_enabled": 0,
+      "nice": 1,
+      "phase": "before_other",
+      "policy": 0
+    },
+    {
+      "checksum": 107866301,
+      "ext_enabled": 0,
+      "nice": 5,
+      "phase": "before_other",
+      "policy": 0
+    },
+    {
+      "checksum": 4027287243,
+      "ext_enabled": 0,
+      "nice": 19,
+      "phase": "before_other",
+      "policy": 0
+    },
+    {
+      "checksum": 1375040279,
+      "ext_enabled": 0,
+      "nice": -5,
+      "phase": "before_ext",
+      "policy": 7
+    },
+    {
+      "checksum": 13783068,
+      "ext_enabled": 0,
+      "nice": 0,
+      "phase": "before_ext",
+      "policy": 7
+    },
+    {
+      "checksum": 600525085,
+      "ext_enabled": 0,
+      "nice": 1,
+      "phase": "before_ext",
+      "policy": 7
+    },
+    {
+      "checksum": 2947493153,
+      "ext_enabled": 0,
+      "nice": 5,
+      "phase": "before_ext",
+      "policy": 7
+    },
+    {
+      "checksum": 2571946799,
+      "ext_enabled": 0,
+      "nice": 19,
+      "phase": "before_ext",
+      "policy": 7
+    },
+    {
+      "checksum": 4214667131,
+      "ext_enabled": 0,
+      "nice": -5,
+      "phase": "attached_other",
+      "policy": 0
+    },
+    {
+      "checksum": 2853409920,
+      "ext_enabled": 0,
+      "nice": 0,
+      "phase": "attached_other",
+      "policy": 0
+    },
+    {
+      "checksum": 3440151937,
+      "ext_enabled": 0,
+      "nice": 1,
+      "phase": "attached_other",
+      "policy": 0
+    },
+    {
+      "checksum": 1492152709,
+      "ext_enabled": 0,
+      "nice": 5,
+      "phase": "attached_other",
+      "policy": 0
+    },
+    {
+      "checksum": 1116606355,
+      "ext_enabled": 0,
+      "nice": 19,
+      "phase": "attached_other",
+      "policy": 0
+    },
+    {
+      "checksum": 2759326687,
+      "ext_enabled": 1,
+      "nice": -5,
+      "phase": "attached_ext",
+      "policy": 7
+    },
+    {
+      "checksum": 1398069476,
+      "ext_enabled": 1,
+      "nice": 0,
+      "phase": "attached_ext",
+      "policy": 7
+    },
+    {
+      "checksum": 1984811493,
+      "ext_enabled": 1,
+      "nice": 1,
+      "phase": "attached_ext",
+      "policy": 7
+    },
+    {
+      "checksum": 36812265,
+      "ext_enabled": 1,
+      "nice": 5,
+      "phase": "attached_ext",
+      "policy": 7
+    },
+    {
+      "checksum": 3956233207,
+      "ext_enabled": 1,
+      "nice": 19,
+      "phase": "attached_ext",
+      "policy": 7
+    },
+    {
+      "checksum": 1303986243,
+      "ext_enabled": 0,
+      "nice": -5,
+      "phase": "after_ext",
+      "policy": 7
+    },
+    {
+      "checksum": 4237696328,
+      "ext_enabled": 0,
+      "nice": 0,
+      "phase": "after_ext",
+      "policy": 7
+    },
+    {
+      "checksum": 529471049,
+      "ext_enabled": 0,
+      "nice": 1,
+      "phase": "after_ext",
+      "policy": 7
+    },
+    {
+      "checksum": 2876439117,
+      "ext_enabled": 0,
+      "nice": 5,
+      "phase": "after_ext",
+      "policy": 7
+    },
+    {
+      "checksum": 2500892763,
+      "ext_enabled": 0,
+      "nice": 19,
+      "phase": "after_ext",
+      "policy": 7
+    }
+  ],
+  "scope": "functional matrix only; 5 phases x 5 nice values; no performance or same-PID claim",
+  "serial_sha256": [
+    "e00105847e6197d60151a2ca589e81f4a186d9c631fd94158001e756f95eae52",
+    "9f9e9614e82e3104c710fdb765056bf7ea886d35d78e8f899928645ab17df028"
+  ],
+  "signatures": {
+    "/bin/guest_probe": "b5ef3cd2c0bf8e9de1e8881a2418dd6836844959078cfd68d2cf0a87ad30a64b",
+    "/bin/kcpu_p0": "e87f0d1fa566a7d97d7b34024f910c4b0c3fd70377bc3fc2f4c51a106323913f",
+    "/sys/kernel/btf/vmlinux": "57bd346a705b53a0c6eb6bfd0da2779888513a533e3456929b09e7a322328fa9",
+    "initramfs.cpio.gz": "bc2ad94c61767a368da0a06d51ad5eba39f626f7b71c8daa189a2f6cc47931bd"
+  },
+  "unique_scenarios": 25
+}

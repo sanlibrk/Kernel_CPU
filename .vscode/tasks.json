@@ -1,0 +1,22 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Kernel CPU: derle ve otomatik testleri çalıştır",
+      "type": "process",
+      "command": "make",
+      "args": ["test"],
+      "options": {"cwd": "${workspaceFolder}"},
+      "group": {"kind": "test", "isDefault": true},
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "Kernel CPU: 11–15. hafta kanıtlarını doğrula (QEMU gerekmez)",
+      "type": "process",
+      "command": "make",
+      "args": ["verify-weeks-11-15"],
+      "options": {"cwd": "${workspaceFolder}"},
+      "problemMatcher": "$gcc"
+    }
+  ]
+}

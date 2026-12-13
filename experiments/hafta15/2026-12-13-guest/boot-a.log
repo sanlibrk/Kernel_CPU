@@ -1,0 +1,720 @@
+W9_HOST_BEGIN 2026-12-13T18:09:43Z
+QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)
+6f11cd68fc0d181bb4f9a72e2d0ec6a1c2a69a59f7b9bd6bf9538630d1102456  <lab>/guest/boot/vmlinuz-7.0.0-14-generic
+ddf6e635a6bf230696cfd8b6c8d765b0a090af88f2e2f5734094645c10949d9a  <work>/live15/initramfs.cpio.gz
+[    0.000000] Linux version 7.0.0-14-generic (buildd@lcy02-amd64-043) (x86_64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #14-Ubuntu SMP PREEMPT_DYNAMIC Mon Apr 13 11:09:53 UTC 2026 (Ubuntu 7.0.0-14.14-generic 7.0.0)
+[    0.000000] Command line: console=ttyS0 rdinit=/init panic=-1 kernel_week9_lab=isolated-single-vcpu
+[    0.000000] KERNEL supported cpus:
+[    0.000000]   Intel GenuineIntel
+[    0.000000]   AMD AuthenticAMD
+[    0.000000]   Hygon HygonGenuine
+[    0.000000]   Centaur CentaurHauls
+[    0.000000]   zhaoxin   Shanghai  
+[    0.000000] BIOS-provided physical RAM map:
+[    0.000000] BIOS-e820: [mem 0x0000000000000000-0x000000000009fbff]  System RAM
+[    0.000000] BIOS-e820: [mem 0x000000000009fc00-0x000000000009ffff]  device reserved
+[    0.000000] BIOS-e820: [gap 0x00000000000a0000-0x00000000000effff]
+[    0.000000] BIOS-e820: [mem 0x00000000000f0000-0x00000000000fffff]  device reserved
+[    0.000000] BIOS-e820: [mem 0x0000000000100000-0x000000007ffdffff]  System RAM
+[    0.000000] BIOS-e820: [mem 0x000000007ffe0000-0x000000007fffffff]  device reserved
+[    0.000000] BIOS-e820: [gap 0x0000000080000000-0x00000000afffffff]
+[    0.000000] BIOS-e820: [mem 0x00000000b0000000-0x00000000bfffffff]  device reserved
+[    0.000000] BIOS-e820: [gap 0x00000000c0000000-0x00000000fed1bfff]
+[    0.000000] BIOS-e820: [mem 0x00000000fed1c000-0x00000000fed1ffff]  device reserved
+[    0.000000] BIOS-e820: [gap 0x00000000fed20000-0x00000000fffbffff]
+[    0.000000] BIOS-e820: [mem 0x00000000fffc0000-0x00000000ffffffff]  device reserved
+[    0.000000] BIOS-e820: [mem 0x0000000100000000-0x000000017fffffff]  System RAM
+[    0.000000] BIOS-e820: [gap 0x0000000180000000-0x000000fcffffffff]
+[    0.000000] BIOS-e820: [mem 0x000000fd00000000-0x000000ffffffffff]  device reserved
+[    0.000000] NX (Execute Disable) protection: active
+[    0.000000] APIC: Static calls initialized
+[    0.000000] SMBIOS 2.8 present.
+[    0.000000] DMI: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[    0.000000] DMI: Memory slots populated: 1/1
+[    0.000000] tsc: Fast TSC calibration using PIT
+[    0.000000] tsc: Detected 2596.082 MHz processor
+[    0.007270] last_pfn = 0x180000 max_arch_pfn = 0x10000000000
+[    0.008056] MTRR map: 4 entries (3 fixed + 1 variable; max 19), built from 8 variable MTRRs
+[    0.008292] x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
+[    0.009733] last_pfn = 0x7ffe0 max_arch_pfn = 0x10000000000
+[    0.028546] found SMP MP-table at [mem 0x000f5480-0x000f548f]
+[    0.031218] Using GB pages for direct mapping
+[    0.036969] RAMDISK: [mem 0x7fc3d000-0x7ffdffff]
+[    0.037503] ACPI: Early table checksum verification disabled
+[    0.038013] ACPI: RSDP 0x00000000000F52A0 000014 (v00 BOCHS )
+[    0.038422] ACPI: RSDT 0x000000007FFE22E0 000038 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.039195] ACPI: FACP 0x000000007FFE20D8 0000F4 (v03 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.039955] ACPI: DSDT 0x000000007FFE0040 002098 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.040034] ACPI: FACS 0x000000007FFE0000 000040
+[    0.040093] ACPI: APIC 0x000000007FFE21CC 000078 (v03 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.040118] ACPI: HPET 0x000000007FFE2244 000038 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.040141] ACPI: MCFG 0x000000007FFE227C 00003C (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.040164] ACPI: WAET 0x000000007FFE22B8 000028 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.040278] ACPI: Reserving FACP table memory at [mem 0x7ffe20d8-0x7ffe21cb]
+[    0.040307] ACPI: Reserving DSDT table memory at [mem 0x7ffe0040-0x7ffe20d7]
+[    0.040316] ACPI: Reserving FACS table memory at [mem 0x7ffe0000-0x7ffe003f]
+[    0.040322] ACPI: Reserving APIC table memory at [mem 0x7ffe21cc-0x7ffe2243]
+[    0.040328] ACPI: Reserving HPET table memory at [mem 0x7ffe2244-0x7ffe227b]
+[    0.040335] ACPI: Reserving MCFG table memory at [mem 0x7ffe227c-0x7ffe22b7]
+[    0.040341] ACPI: Reserving WAET table memory at [mem 0x7ffe22b8-0x7ffe22df]
+[    0.044473] No NUMA configuration found
+[    0.044504] Faking a node at [mem 0x0000000000000000-0x000000017fffffff]
+[    0.045506] NODE_DATA(0) allocated [mem 0x17ffd3280-0x17fffdfff]
+[    0.048607] ACPI: PM-Timer IO Port: 0x608
+[    0.049084] ACPI: LAPIC_NMI (acpi_id[0xff] dfl dfl lint[0x1])
+[    0.049651] IOAPIC[0]: apic_id 0, version 32, address 0xfec00000, GSI 0-23
+[    0.049787] ACPI: INT_SRC_OVR (bus 0 bus_irq 0 global_irq 2 dfl dfl)
+[    0.050120] ACPI: INT_SRC_OVR (bus 0 bus_irq 5 global_irq 5 high level)
+[    0.050178] ACPI: INT_SRC_OVR (bus 0 bus_irq 9 global_irq 9 high level)
+[    0.050283] ACPI: INT_SRC_OVR (bus 0 bus_irq 10 global_irq 10 high level)
+[    0.050292] ACPI: INT_SRC_OVR (bus 0 bus_irq 11 global_irq 11 high level)
+[    0.050543] ACPI: Using ACPI (MADT) for SMP configuration information
+[    0.050594] ACPI: HPET id: 0x8086a201 base: 0xfed00000
+[    0.051052] CPU topo: Max. logical packages:   1
+[    0.051140] CPU topo: Max. logical nodes:      1
+[    0.051151] CPU topo: Num. nodes per package:  1
+[    0.051217] CPU topo: Max. logical dies:       1
+[    0.051227] CPU topo: Max. dies per package:   1
+[    0.051274] CPU topo: Max. threads per core:   1
+[    0.051431] CPU topo: Num. cores per package:     1
+[    0.051448] CPU topo: Num. threads per package:   1
+[    0.051456] CPU topo: Allowing 1 present CPUs plus 0 hotplug CPUs
+[    0.052479] PM: hibernation: Registered nosave memory: [mem 0x00000000-0x00000fff]
+[    0.052518] PM: hibernation: Registered nosave memory: [mem 0x0009f000-0x000fffff]
+[    0.052529] PM: hibernation: Registered nosave memory: [mem 0x7ffe0000-0xffffffff]
+[    0.052668] [gap 0xc0000000-0xfed1bfff] available for PCI devices
+[    0.052735] Booting paravirtualized kernel on bare hardware
+[    0.053081] clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1910969940391419 ns
+[    0.056182] Zone ranges:
+[    0.056214]   DMA      [mem 0x0000000000001000-0x0000000000ffffff]
+[    0.056313]   DMA32    [mem 0x0000000001000000-0x00000000ffffffff]
+[    0.056324]   Normal   [mem 0x0000000100000000-0x000000017fffffff]
+[    0.056340]   Device   empty
+[    0.056574] Movable zone start for each node
+[    0.057237] Early memory node ranges
+[    0.057275]   node   0: [mem 0x0000000000001000-0x000000000009efff]
+[    0.057444]   node   0: [mem 0x0000000000100000-0x000000007ffdffff]
+[    0.057480]   node   0: [mem 0x0000000100000000-0x000000017fffffff]
+[    0.057630] Initmem setup node 0 [mem 0x0000000000001000-0x000000017fffffff]
+[    0.059517] On node 0, zone DMA: 1 pages in unavailable ranges
+[    0.059781] On node 0, zone DMA: 97 pages in unavailable ranges
+[    0.099827] On node 0, zone Normal: 32 pages in unavailable ranges
+[    0.100997] setup_percpu: NR_CPUS:8192 nr_cpumask_bits:1 nr_cpu_ids:1 nr_node_ids:1
+[    0.103603] percpu: Embedded 85 pages/cpu s225280 r8192 d114688 u2097152
+[    0.105323] Kernel command line: console=ttyS0 rdinit=/init panic=-1 kernel_week9_lab=isolated-single-vcpu
+[    0.106794] Unknown kernel command line parameters "kernel_week9_lab=isolated-single-vcpu", will be passed to user space.
+[    0.107654] random: crng init done
+[    0.107754] printk: log buffer data + meta data: 262144 + 1114112 = 1376256 bytes
+[    0.110018] Dentry cache hash table entries: 524288 (order: 10, 4194304 bytes, linear)
+[    0.110894] Inode-cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.114930] software IO TLB: area num 1.
+[    0.161976] Fallback order for Node 0: 0 
+[    0.162417] Built 1 zonelists, mobility grouping on.  Total pages: 1048446
+[    0.162447] Policy zone: Normal
+[    0.163106] mem auto-init: stack:all(zero), heap alloc:on, heap free:off
+[    0.213417] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[    0.324898] ftrace: allocating 63887 entries in 252 pages
+[    0.325154] ftrace: allocated 252 pages with 6 groups
+[    0.338751] Dynamic Preempt: lazy
+[    0.343664] rcu: Preemptible hierarchical RCU implementation.
+[    0.343712] rcu: 	RCU restricting CPUs from NR_CPUS=8192 to nr_cpu_ids=1.
+[    0.344009] 	Trampoline variant of Tasks RCU enabled.
+[    0.344022] 	Rude variant of Tasks RCU enabled.
+[    0.344029] 	Tracing variant of Tasks RCU enabled.
+[    0.344157] rcu: RCU calculated value of scheduler-enlistment delay is 100 jiffies.
+[    0.344191] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1
+[    0.345813] RCU Tasks: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+[    0.345847] RCU Tasks Rude: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+[    0.388410] NR_IRQS: 524544, nr_irqs: 256, preallocated irqs: 16
+[    0.402057] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.411117] Console: colour *CGA 80x25
+[    0.413258] printk: legacy console [ttyS0] enabled
+[    0.426271] ACPI: Core revision 20251212
+[    0.434082] clocksource: hpet: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604467 ns
+[    0.440194] APIC: Switch to symmetric I/O mode setup
+[    0.440953] x2apic: IRQ remapping doesn't support X2APIC mode
+[    0.446035] ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+[    0.451958] clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x256bc6eb513, max_idle_ns: 440795276693 ns
+[    0.454855] Calibrating delay loop (skipped), value calculated using timer frequency.. 5192.16 BogoMIPS (lpj=2596082)
+[    0.461754] x86/cpu: User Mode Instruction Prevention (UMIP) activated
+[    0.473845] Last level iTLB entries: 4KB 0, 2MB 0, 4MB 0
+[    0.474087] Last level dTLB entries: 4KB 0, 2MB 0, 4MB 0, 1GB 0
+[    0.476220] mitigations: Enabled attack vectors: user_kernel, user_user, guest_host, guest_guest, SMT mitigations: auto
+[    0.476972] Speculative Store Bypass: Vulnerable
+[    0.477687] Spectre V2 : Mitigation: Retpolines
+[    0.477880] Spectre V1 : Mitigation: usercopy/swapgs barriers and __user pointer sanitization
+[    0.478124] Spectre V2 : Spectre v2 / SpectreRSB: Filling RSB on context switch and VMEXIT
+[    0.483398] x86/fpu: Supporting XSAVE feature 0x001: 'x87 floating point registers'
+[    0.485907] x86/fpu: Supporting XSAVE feature 0x002: 'SSE registers'
+[    0.486017] x86/fpu: Supporting XSAVE feature 0x004: 'AVX registers'
+[    0.486109] x86/fpu: Supporting XSAVE feature 0x008: 'MPX bounds registers'
+[    0.486186] x86/fpu: Supporting XSAVE feature 0x010: 'MPX CSR'
+[    0.486585] x86/fpu: Supporting XSAVE feature 0x200: 'Protection Keys User registers'
+[    0.486811] x86/fpu: xstate_offset[2]:  576, xstate_sizes[2]:  256
+[    0.487382] x86/fpu: xstate_offset[3]:  960, xstate_sizes[3]:   64
+[    0.487461] x86/fpu: xstate_offset[4]: 1024, xstate_sizes[4]:   64
+[    0.487586] x86/fpu: xstate_offset[9]: 2688, xstate_sizes[9]:    8
+[    0.487677] x86/fpu: Enabled xstate features 0x21f, context size is 2696 bytes, using 'standard' format.
+[    1.122428] Freeing SMP alternatives memory: 56K
+[    1.123908] pid_max: default: 32768 minimum: 301
+[    1.136965] landlock: Up and running.
+[    1.137115] Yama: becoming mindful.
+[    1.142360] AppArmor: AppArmor initialized
+[    1.142562] AppArmor: AppArmor secmark mediation reserved: ready to be enabled
+[    1.149298] Mount-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    1.150599] Mountpoint-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    1.162167] VFS: Finished mounting rootfs on nullfs
+[    1.296495] smpboot: CPU0: AMD QEMU TCG CPU version 2.5+ (family: 0x6, model: 0x6, stepping: 0x3)
+[    1.317555] Performance Events: PMU not available due to virtualization, using software events only.
+[    1.319912] signal: max sigframe size: 3632
+[    1.324590] rcu: Hierarchical SRCU implementation.
+[    1.324759] rcu: 	Max phase no-delay instances is 400.
+[    1.339191] NMI watchdog: Perf NMI watchdog permanently disabled
+[    1.345233] smp: Bringing up secondary CPUs ...
+[    1.347394] smp: Brought up 1 node, 1 CPU
+[    1.347642] smpboot: Total of 1 processors activated (5192.16 BogoMIPS)
+[    1.356465] Memory: 3315716K/4193784K available (23771K kernel code, 4949K rwdata, 16748K rodata, 5292K init, 5860K bss, 870980K reserved, 0K cma-reserved)
+[    1.366463] devtmpfs: initialized
+[    1.371068] x86/mm: Memory block size: 128MB
+[    1.385648] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1911260446275000 ns
+[    1.386334] posixtimers hash table entries: 512 (order: 1, 8192 bytes, linear)
+[    1.386879] futex hash table entries: 256 (16384 bytes on 1 NUMA nodes, total 16 KiB, linear).
+[    1.398437] PM: RTC time: 18:09:45, date: 2026-12-13
+[    1.418850] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    1.427468] DMA: preallocated 512 KiB GFP_KERNEL pool for atomic allocations
+[    1.429105] DMA: preallocated 512 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    1.430116] DMA: preallocated 512 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    1.430527] audit: initializing netlink subsys (disabled)
+[    1.432869] audit: type=2000 audit(1797185384.990:1): state=initialized audit_enabled=0 res=1
+[    1.437904] thermal_sys: Registered thermal governor 'fair_share'
+[    1.437946] thermal_sys: Registered thermal governor 'bang_bang'
+[    1.438043] thermal_sys: Registered thermal governor 'step_wise'
+[    1.438105] thermal_sys: Registered thermal governor 'user_space'
+[    1.438163] thermal_sys: Registered thermal governor 'power_allocator'
+[    1.438863] cpuidle: using governor ladder
+[    1.439096] cpuidle: using governor menu
+[    1.441017] acpiphp: ACPI Hot Plug PCI Controller Driver version: 0.5
+[    1.444631] PCI: ECAM [mem 0xb0000000-0xbfffffff] (base 0xb0000000) for domain 0000 [bus 00-ff]
+[    1.445595] PCI: ECAM [mem 0xb0000000-0xbfffffff] reserved as E820 entry
+[    1.448556] PCI: Using configuration type 1 for base access
+[    1.451640] kprobes: kprobe jump-optimization is enabled. All kprobes are optimized if possible.
+[    1.468713] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[    1.468929] HugeTLB: 16380 KiB vmemmap can be freed for a 1.00 GiB page
+[    1.469009] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    1.469075] HugeTLB: 28 KiB vmemmap can be freed for a 2.00 MiB page
+[    1.567618] ACPI: Added _OSI(Module Device)
+[    1.567868] ACPI: Added _OSI(Processor Device)
+[    1.567956] ACPI: Added _OSI(Processor Aggregator Device)
+[    1.657694] ACPI: 1 ACPI AML tables successfully acquired and loaded
+[    1.727283] ACPI: \_SB_: platform _OSC: OS support mask [006e7eff]
+[    1.744815] ACPI: Interpreter enabled
+[    1.748738] ACPI: PM: (supports S0 S3 S4 S5)
+[    1.748850] ACPI: Using IOAPIC for interrupt routing
+[    1.753069] PCI: Using host bridge windows from ACPI; if necessary, use "pci=nocrs" and report a bug
+[    1.753216] PCI: Using E820 reservations for host bridge windows
+[    1.757241] ACPI: Enabled 2 GPEs in block 00 to 3F
+[    1.799635] ACPI: PCI Root Bridge [PCI0] (domain 0000 [bus 00-ff])
+[    1.800603] acpi PNP0A08:00: _OSC: OS supports [ExtendedConfig ASPM ClockPM Segments MSI EDR HPX-Type3]
+[    1.802438] acpi PNP0A08:00: _OSC: platform does not support [PCIeHotplug LTR DPC]
+[    1.803525] acpi PNP0A08:00: _OSC: OS now controls [SHPCHotplug PME AER PCIeCapability]
+[    1.809652] PCI host bridge to bus 0000:00
+[    1.810193] pci_bus 0000:00: root bus resource [io  0x0000-0x0cf7 window]
+[    1.810513] pci_bus 0000:00: root bus resource [io  0x0d00-0xffff window]
+[    1.810589] pci_bus 0000:00: root bus resource [mem 0x000a0000-0x000bffff window]
+[    1.810665] pci_bus 0000:00: root bus resource [mem 0x80000000-0xafffffff window]
+[    1.810738] pci_bus 0000:00: root bus resource [mem 0xc0000000-0xfebfffff window]
+[    1.810821] pci_bus 0000:00: root bus resource [mem 0x180000000-0x97fffffff window]
+[    1.811044] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    1.812825] pci 0000:00:00.0: [8086:29c0] type 00 class 0x060000 conventional PCI endpoint
+[    1.821734] pci 0000:00:1f.0: [8086:2918] type 00 class 0x060100 conventional PCI endpoint
+[    1.822778] pci 0000:00:1f.0: quirk: [io  0x0600-0x067f] claimed by ICH6 ACPI/GPIO/TCO
+[    1.824023] pci 0000:00:1f.2: [8086:2922] type 00 class 0x010601 conventional PCI endpoint
+[    1.824893] pci 0000:00:1f.2: BAR 4 [io  0xc040-0xc05f]
+[    1.825022] pci 0000:00:1f.2: BAR 5 [mem 0xfebff000-0xfebfffff]
+[    1.826079] pci 0000:00:1f.3: [8086:2930] type 00 class 0x0c0500 conventional PCI endpoint
+[    1.826528] pci 0000:00:1f.3: BAR 4 [io  0x0700-0x073f]
+[    1.832552] ACPI: PCI: Interrupt link LNKA configured for IRQ 10
+[    1.833694] ACPI: PCI: Interrupt link LNKB configured for IRQ 10
+[    1.834396] ACPI: PCI: Interrupt link LNKC configured for IRQ 11
+[    1.835169] ACPI: PCI: Interrupt link LNKD configured for IRQ 11
+[    1.835853] ACPI: PCI: Interrupt link LNKE configured for IRQ 10
+[    1.836670] ACPI: PCI: Interrupt link LNKF configured for IRQ 10
+[    1.837399] ACPI: PCI: Interrupt link LNKG configured for IRQ 11
+[    1.838436] ACPI: PCI: Interrupt link LNKH configured for IRQ 11
+[    1.838744] ACPI: PCI: Interrupt link GSIA configured for IRQ 16
+[    1.838895] ACPI: PCI: Interrupt link GSIB configured for IRQ 17
+[    1.839100] ACPI: PCI: Interrupt link GSIC configured for IRQ 18
+[    1.839383] ACPI: PCI: Interrupt link GSID configured for IRQ 19
+[    1.839605] ACPI: PCI: Interrupt link GSIE configured for IRQ 20
+[    1.839780] ACPI: PCI: Interrupt link GSIF configured for IRQ 21
+[    1.839984] ACPI: PCI: Interrupt link GSIG configured for IRQ 22
+[    1.840556] ACPI: PCI: Interrupt link GSIH configured for IRQ 23
+[    1.845823] iommu: Default domain type: Translated
+[    1.845929] iommu: DMA domain TLB invalidation policy: lazy mode
+[    1.851215] SCSI subsystem initialized
+[    1.853951] ACPI: bus type USB registered
+[    1.854449] usbcore: registered new interface driver usbfs
+[    1.854844] usbcore: registered new interface driver hub
+[    1.855077] usbcore: registered new device driver usb
+[    1.855935] pps_core: LinuxPPS API ver. 1 registered
+[    1.856408] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    1.856588] PTP clock support registered
+[    1.859258] EDAC MC: Ver: 3.0.0
+[    1.875328] NetLabel: Initializing
+[    1.875464] NetLabel:  domain hash size = 128
+[    1.875533] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+[    1.877018] NetLabel:  unlabeled traffic allowed by default
+[    1.882772] mctp: management component transport protocol core
+[    1.882874] NET: Registered PF_MCTP protocol family
+[    1.883659] PCI: Using ACPI for IRQ routing
+[    1.891628] e820: register RAM buffer resource [mem 0x0009fc00-0x0009ffff]
+[    1.891910] e820: register RAM buffer resource [mem 0x7ffe0000-0x7fffffff]
+[    1.893554] vgaarb: loaded
+[    1.895068] hpet0: at MMIO 0xfed00000, IRQs 2, 8, 0
+[    1.895379] hpet0: 3 comparators, 64-bit 100.000000 MHz counter
+[    1.909141] clocksource: Switched to clocksource tsc-early
+[    1.925922] VFS: Disk quotas dquot_6.6.0
+[    1.926377] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    1.934130] AppArmor: AppArmor Filesystem Enabled
+[    1.934717] acpi PNP0C01:00: Reserved [mem 0xb0000000-0xbfffffff]
+[    1.935406] pnp: PnP ACPI init
+[    1.942359] pnp: PnP ACPI: found 4 devices
+[    1.973246] clocksource: acpi_pm: mask: 0xffffff max_cycles: 0xffffff, max_idle_ns: 2085701024 ns
+[    1.974716] NET: Registered PF_INET protocol family
+[    1.977512] IP idents hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    2.130555] tcp_listen_portaddr_hash hash table entries: 2048 (order: 3, 32768 bytes, linear)
+[    2.131669] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    2.132456] TCP established hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    2.135038] TCP bind hash table entries: 32768 (order: 8, 1048576 bytes, linear)
+[    2.135824] TCP: Hash tables configured (established 32768 bind 32768)
+[    2.138175] MPTCP token hash table entries: 4096 (order: 5, 98304 bytes, linear)
+[    2.139231] UDP hash table entries: 2048 (order: 5, 131072 bytes, linear)
+[    2.140144] UDP-Lite hash table entries: 2048 (order: 5, 131072 bytes, linear)
+[    2.142683] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    2.143306] NET: Registered PF_XDP protocol family
+[    2.144395] pci_bus 0000:00: resource 4 [io  0x0000-0x0cf7 window]
+[    2.144589] pci_bus 0000:00: resource 5 [io  0x0d00-0xffff window]
+[    2.144775] pci_bus 0000:00: resource 6 [mem 0x000a0000-0x000bffff window]
+[    2.144905] pci_bus 0000:00: resource 7 [mem 0x80000000-0xafffffff window]
+[    2.144977] pci_bus 0000:00: resource 8 [mem 0xc0000000-0xfebfffff window]
+[    2.145046] pci_bus 0000:00: resource 9 [mem 0x180000000-0x97fffffff window]
+[    2.145684] PCI: CLS 0 bytes, default 64
+[    2.148762] PCI-DMA: Using software bounce buffering for IO (SWIOTLB)
+[    2.148884] software IO TLB: mapped [mem 0x000000007bc3d000-0x000000007fc3d000] (64MB)
+[    2.164907] Trying to unpack rootfs image as initramfs...
+[    2.179261] Initialise system trusted keyrings
+[    2.185770] Key type blacklist registered
+[    2.189230] workingset: timestamp_bits=36 max_order=20 bucket_order=0
+[    2.198680] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    2.206909] fuse: init (API version 7.45)
+[    2.213634] integrity: Platform Keyring initialized
+[    2.218053] integrity: Machine keyring initialized
+[    2.440897] Key type asymmetric registered
+[    2.441187] Asymmetric key parser 'x509' registered
+[    2.441619] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 242)
+[    2.441619] io scheduler mq-deadline registered
+[    2.441619] ledtrig-cpu: registered to indicate activity on CPUs
+[    2.456575] input: Power Button as /devices/platform/LNXPWRBN:00/input/input0
+[    2.460482] ACPI: button: Power Button [PWRF]
+[    2.474542] Serial: 8250/16550 driver, 32 ports, IRQ sharing enabled
+[    2.530209] 00:02: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A
+[    2.593057] Linux agpgart interface v0.103
+[    2.662915] loop: module loaded
+[    2.668979] ACPI: bus type drm_connector registered
+[    2.676410] tun: Universal TUN/TAP device driver, 1.6
+[    2.679146] PPP generic driver version 2.4.2
+[    2.684745] i8042: PNP: PS/2 Controller [PNP0303:KBD,PNP0f13:MOU] at 0x60,0x64 irq 1,12
+[    2.685855] Freeing initrd memory: 3724K
+[    2.689634] serio: i8042 KBD port at 0x60,0x64 irq 1
+[    2.689968] serio: i8042 AUX port at 0x60,0x64 irq 12
+[    2.692854] mousedev: PS/2 mouse device common for all mice
+[    2.696810] input: AT Translated Set 2 keyboard as /devices/platform/i8042/serio0/input/input1
+[    2.697972] rtc_cmos 00:03: RTC can wake from S4
+[    2.702783] rtc_cmos 00:03: registered as rtc0
+[    2.707681] rtc_cmos 00:03: setting system clock to 2026-12-13T18:09:47 UTC (1797185387)
+[    2.709373] rtc_cmos 00:03: alarms up to one day, y3k, 242 bytes nvram, hpet irqs
+[    2.709695] i2c_dev: i2c /dev entries driver
+[    2.710233] device-mapper: core: CONFIG_IMA_DISABLE_HTABLE is disabled. Duplicate IMA measurements will not be recorded in the IMA log.
+[    2.710523] device-mapper: uevent: version 1.0.3
+[    2.711516] device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
+[    2.712190] amd_pstate: the _CPC object is not present in SBIOS or ACPI disabled
+[    2.713400] drop_monitor: Initializing network drop monitor service
+[    2.715016] NET: Registered PF_INET6 protocol family
+[    2.729835] Segment Routing with IPv6
+[    2.730199] In-situ OAM (IOAM) with IPv6
+[    2.730893] NET: Registered PF_PACKET protocol family
+[    2.731836] Key type dns_resolver registered
+[    2.735409] IPI shorthand broadcast: enabled
+[    2.755522] sched_clock: Marking stable (2716494810, 38555991)->(2766382879, -11332078)
+[    2.759874] registered taskstats version 1
+[    2.764033] Loading compiled-in X.509 certificates
+[    2.787438] Loaded X.509 cert 'Build time autogenerated kernel key: 9f2447cfa7c28d59d120e61c9760dd35ebc0ec03'
+[    2.791046] Loaded X.509 cert 'Canonical Ltd. Live Patch Signing 2025 Kmod: d541cef61dc7e793b7eb7e899970a2eef0b5dc8c'
+[    2.792865] Loaded X.509 cert 'Canonical Ltd. Live Patch Signing: 14df34d1a87cf37625abec039ef2bf521249b969'
+[    2.794395] Loaded X.509 cert 'Canonical Ltd. Kernel Module Signing 2025 Kmod: 4627603d2357a2a3f81006370894c221175893e9'
+[    2.795982] Loaded X.509 cert 'Canonical Ltd. Kernel Module Signing: 88f752e560a1e0737e31163a466ad7b70a850c19'
+[    2.796292] blacklist: Loading compiled-in revocation X.509 certificates
+[    2.796970] Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing: 61482aa2830d0ab2ad5af10b7250da9033ddcef0'
+[    2.797361] Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (2017): 242ade75ac4a15e50d50c84b0d45ff3eae707a03'
+[    2.797569] Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (ESM 2018): 365188c1d374d6b07c3c8f240f8ef722433d6a8b'
+[    2.797966] Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (2019): c0746fd6c5da3ae827864651ad66ae47fe24b3e8'
+[    2.798201] Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (2021 v1): a8d54bbb3825cfb94fa13c9f8a594a195c107b8d'
+[    2.798440] Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (2021 v2): 4cf046892d6fd3c9a5b03f98d845f90851dc6a8c'
+[    2.798689] Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (2021 v3): 100437bb6de6e469b581e61cd66bce3ef4ed53af'
+[    2.798878] Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (Ubuntu Core 2019): c1d57b8f6b743f23ee41f4f7ee292f06eecadfb9'
+[    2.848032] Demotion targets for Node 0: null
+[    2.849943] Key type .fscrypt registered
+[    2.850021] Key type fscrypt-provisioning registered
+[    2.851677] Key type big_key registered
+[    2.865246] Key type encrypted registered
+[    2.865422] AppArmor: AppArmor sha256 policy hashing enabled
+[    2.865867] ima: No TPM chip found, activating TPM-bypass!
+[    2.866013] Loading compiled-in module X.509 certificates
+[    2.867856] Loaded X.509 cert 'Build time autogenerated kernel key: 9f2447cfa7c28d59d120e61c9760dd35ebc0ec03'
+[    2.868049] ima: Allocated hash algorithm: sha256
+[    2.871182] ima: No architecture policies found
+[    2.872177] evm: Initialising EVM extended attributes:
+[    2.872437] evm: security.selinux
+[    2.872523] evm: security.SMACK64
+[    2.872562] evm: security.SMACK64EXEC
+[    2.872671] evm: security.SMACK64TRANSMUTE
+[    2.872719] evm: security.SMACK64MMAP
+[    2.872760] evm: security.apparmor
+[    2.872797] evm: security.ima
+[    2.872831] evm: security.capability
+[    2.872886] evm: HMAC attrs: 0x1
+[    2.876165] PM:   Magic number: 6:540:190
+[    2.878725] RAS: Correctable Errors collector initialized.
+[    2.882220] clk: Disabling unused clocks
+[    2.882540] PM: genpd: Disabling unused power domains
+[    2.944316] Freeing unused decrypted memory: 2028K
+[    3.039371] Freeing unused kernel image (initmem) memory: 5292K
+[    3.039958] Write protecting the kernel read-only data: 43008k
+[    3.043266] Freeing unused kernel image (text/rodata gap) memory: 804K
+[    3.045006] Freeing unused kernel image (rodata/data gap) memory: 1684K
+[    3.163236] tsc: Refined TSC clocksource calibration: 2596.102 MHz
+[    3.163998] clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x256bd9b8fe6, max_idle_ns: 440795207649 ns
+[    3.164308] clocksource: Switched to clocksource tsc
+[    3.217162] x86/mm: Checked W+X mappings: passed, no W+X pages found.
+[    3.217682] Run /init as init process
+W15_BOOT state=disabled seq=0 vcpu=1
+7.0.0-14-generic
+57bd346a705b53a0c6eb6bfd0da2779888513a533e3456929b09e7a322328fa9  /sys/kernel/btf/vmlinux
+b37281cd368a81b59f210be0f2b7dcf6956ac2e47f943bf9277452d307672fa0  /bin/kcpu_p0
+46a2ae3db1bf79e53ef7eabddcd96c508bc1f5f83c3c5774a369673d2a706cad  /bin/guest_probe
+W15_PAIR id=1 order=AB
+W15_ARM pair=1 label=A state=disabled seq=0
+W15_RUN arm=A t0=3746797843 end=4346797843 policy=0 ext_before=0 ext_after=0
+W15_JOB id=0 status=complete due=3756797843 begun=3757256505 done=3757361142 checksum=1790804449
+W15_JOB id=1 status=complete due=3776797843 begun=3777175779 done=3777193245 checksum=3050218850
+W15_JOB id=2 status=complete due=3796797843 begun=3796965297 done=3796982403 checksum=14665955
+W15_JOB id=3 status=complete due=3816797843 begun=3816957239 done=3816974245 checksum=1274080356
+W15_JOB id=4 status=complete due=3836797843 begun=3836955421 done=3836972276 checksum=2533494757
+W15_JOB id=5 status=complete due=3856797843 begun=3856963277 done=3856980543 checksum=3792909158
+W15_JOB id=6 status=complete due=3876797843 begun=3876980828 done=3877068619 checksum=757356263
+W15_JOB id=7 status=complete due=3896797843 begun=3897222484 done=3897292169 checksum=2016770664
+W15_JOB id=8 status=complete due=3916797843 begun=3917105994 done=3917122819 checksum=3276185065
+W15_JOB id=9 status=complete due=3936797843 begun=3937105768 done=3937122733 checksum=240632170
+W15_JOB id=10 status=complete due=3956797843 begun=3957088406 done=3957105522 checksum=1500046571
+W15_JOB id=11 status=complete due=3976797843 begun=3977071064 done=3977088631 checksum=2759460972
+W15_JOB id=12 status=complete due=3996797843 begun=3996969226 done=3996985991 checksum=4018875373
+W15_JOB id=13 status=complete due=4016797843 begun=4017175660 done=4017192936 checksum=983322478
+W15_JOB id=14 status=complete due=4036797843 begun=4037155183 done=4037172429 checksum=2242736879
+W15_JOB id=15 status=complete due=4056797843 begun=4057149549 done=4057166865 checksum=3502151280
+W15_JOB id=16 status=complete due=4076797843 begun=4077025017 done=4077167771 checksum=466598385
+W15_JOB id=17 status=complete due=4096797843 begun=4097119623 done=4097136979 checksum=1726012786
+W15_JOB id=18 status=complete due=4116797843 begun=4117086688 done=4117103913 checksum=2985427187
+W15_JOB id=19 status=complete due=4136797843 begun=4137083387 done=4137100793 checksum=4244841588
+W15_JOB id=20 status=complete due=4156797843 begun=4157086526 done=4157103682 checksum=1209288693
+W15_JOB id=21 status=complete due=4176797843 begun=4177186740 done=4177203906 checksum=2468703094
+W15_JOB id=22 status=complete due=4196797843 begun=4196985032 done=4197070781 checksum=3728117495
+W15_JOB id=23 status=complete due=4216797843 begun=4216967530 done=4216984656 checksum=692564600
+W15_JOB id=24 status=complete due=4236797843 begun=4237113834 done=4237131050 checksum=1951979001
+W15_JOB id=25 status=complete due=4256797843 begun=4256983803 done=4257020328 checksum=3211393402
+W15_JOB id=26 status=complete due=4276797843 begun=4278351388 done=4278368974 checksum=175840507
+W15_JOB id=27 status=complete due=4296797843 begun=4296987267 done=4297025424 checksum=1435254908
+W15_JOB id=28 status=complete due=4316797843 begun=4316966971 done=4316984077 checksum=2694669309
+W15_JOB id=29 status=complete due=4336797843 begun=4336968758 done=4336986014 checksum=3954083710
+W15_WORK id=0 units=9219 checksum=3724502913 nice=5 policy_before=0 policy_after=0 ext_before=0 ext_after=0
+W15_WORK id=1 units=9474 checksum=1166440706 nice=5 policy_before=0 policy_after=0 ext_before=0 ext_after=0
+W15_RUN_OK
+W15_END_ARM pair=1 label=A state=disabled seq=0
+[    5.604408] sched_ext: BPF scheduler "kernel_cpu_p0" enabled (partial)
+W15_ARM pair=1 label=B state=enabled seq=1
+W15_RUN arm=B t0=5698333812 end=6298333812 policy=7 ext_before=1 ext_after=1
+W15_JOB id=0 status=complete due=5708333812 begun=5709417322 done=5709435018 checksum=1790804449
+W15_JOB id=1 status=complete due=5728333812 begun=5731135322 done=5731152257 checksum=3050218850
+W15_JOB id=2 status=complete due=5748333812 begun=5751152171 done=5751179642 checksum=14665955
+W15_JOB id=3 status=complete due=5768333812 begun=5771122922 done=5771150173 checksum=1274080356
+W15_JOB id=4 status=complete due=5788333812 begun=5791117498 done=5791144999 checksum=2533494757
+W15_JOB id=5 status=complete due=5808333812 begun=5811127137 done=5811144132 checksum=3792909158
+W15_JOB id=6 status=complete due=5828333812 begun=5831093811 done=5831110916 checksum=757356263
+W15_JOB id=7 status=complete due=5848333812 begun=5851112012 done=5851128918 checksum=2016770664
+W15_JOB id=8 status=complete due=5868333812 begun=5870106299 done=5870123685 checksum=3276185065
+W15_JOB id=9 status=complete due=5888333812 begun=5890175737 done=5890193013 checksum=240632170
+W15_JOB id=10 status=complete due=5908333812 begun=5910112046 done=5910129332 checksum=1500046571
+W15_JOB id=11 status=complete due=5928333812 begun=5930108385 done=5930125521 checksum=2759460972
+W15_JOB id=12 status=complete due=5948333812 begun=5949109862 done=5949127509 checksum=4018875373
+W15_JOB id=13 status=complete due=5968333812 begun=5973084145 done=5973101461 checksum=983322478
+W15_JOB id=14 status=complete due=5988333812 begun=5992143138 done=5992160294 checksum=2242736879
+W15_JOB id=15 status=complete due=6008333812 begun=6009111728 done=6009128924 checksum=3502151280
+W15_JOB id=16 status=complete due=6028333812 begun=6029112343 done=6029129689 checksum=466598385
+W15_JOB id=17 status=complete due=6048333812 begun=6053302189 done=6053319585 checksum=1726012786
+W15_JOB id=18 status=complete due=6068333812 begun=6073081322 done=6073098738 checksum=2985427187
+W15_JOB id=19 status=complete due=6088333812 begun=6091157522 done=6091174938 checksum=4244841588
+W15_JOB id=20 status=complete due=6108333812 begun=6111105799 done=6111123255 checksum=1209288693
+W15_JOB id=21 status=complete due=6128333812 begun=6129172515 done=6129189931 checksum=2468703094
+W15_JOB id=22 status=complete due=6148333812 begun=6149109555 done=6149126851 checksum=3728117495
+W15_JOB id=23 status=complete due=6168333812 begun=6173188464 done=6173215324 checksum=692564600
+W15_JOB id=24 status=complete due=6188333812 begun=6193188218 done=6193216340 checksum=1951979001
+W15_JOB id=25 status=complete due=6208333812 begun=6212156595 done=6212184517 checksum=3211393402
+W15_JOB id=26 status=complete due=6228333812 begun=6232144862 done=6232172233 checksum=175840507
+W15_JOB id=27 status=complete due=6248333812 begun=6252121171 done=6252148832 checksum=1435254908
+W15_JOB id=28 status=complete due=6268333812 begun=6272134375 done=6272162056 checksum=2694669309
+W15_JOB id=29 status=complete due=6288333812 begun=6291171185 done=6291199267 checksum=3954083710
+W15_WORK id=0 units=8956 checksum=2099836417 nice=5 policy_before=7 policy_after=7 ext_before=1 ext_after=1
+W15_WORK id=1 units=8617 checksum=3802902658 nice=5 policy_before=7 policy_after=7 ext_before=1 ext_after=1
+W15_RUN_OK
+W15_END_ARM pair=1 label=B state=enabled seq=1
+[    6.424394] sched_ext: BPF scheduler "kernel_cpu_p0" disabled (unregistered from user space)
+EXIT: unregistered from user space
+W9_STATS enq_i=32 enq_b=126 run_i=38 run_b=165 age_i=0 age_b=0 pref_i=31 budget_b=0 only_i=1 only_b=126 charged_ns=17463278
+W15_DETACHED pair=1 state=disabled seq=1
+W15_PAIR id=2 order=BA
+[    7.431323] sched_ext: BPF scheduler "kernel_cpu_p0" enabled (partial)
+W15_ARM pair=2 label=B state=enabled seq=2
+W15_RUN arm=B t0=7548107058 end=8148107058 policy=7 ext_before=1 ext_after=1
+W15_JOB id=0 status=complete due=7558107058 begun=7562240931 done=7562258657 checksum=1790804449
+W15_JOB id=1 status=complete due=7578107058 begun=7582143129 done=7582160224 checksum=3050218850
+W15_JOB id=2 status=complete due=7598107058 begun=7601115342 done=7601132678 checksum=14665955
+W15_JOB id=3 status=complete due=7618107058 begun=7621109487 done=7621126954 checksum=1274080356
+W15_JOB id=4 status=complete due=7638107058 begun=7641113968 done=7641131415 checksum=2533494757
+W15_JOB id=5 status=complete due=7658107058 begun=7660121505 done=7660138751 checksum=3792909158
+W15_JOB id=6 status=complete due=7678107058 begun=7680116351 done=7680133988 checksum=757356263
+W15_JOB id=7 status=complete due=7698107058 begun=7700101403 done=7700118659 checksum=2016770664
+W15_JOB id=8 status=complete due=7718107058 begun=7719732705 done=7719750481 checksum=3276185065
+W15_JOB id=9 status=complete due=7738107058 begun=7739118048 done=7739135313 checksum=240632170
+W15_JOB id=10 status=complete due=7758107058 begun=7763127007 done=7763144634 checksum=1500046571
+W15_JOB id=11 status=complete due=7778107058 begun=7782125119 done=7782142455 checksum=2759460972
+W15_JOB id=12 status=complete due=7798107058 begun=7801128499 done=7801145936 checksum=4018875373
+W15_JOB id=13 status=complete due=7818107058 begun=7820096707 done=7820114393 checksum=983322478
+W15_JOB id=14 status=complete due=7838107058 begun=7841289439 done=7841307086 checksum=2242736879
+W15_JOB id=15 status=complete due=7858107058 begun=7860102684 done=7860120221 checksum=3502151280
+W15_JOB id=16 status=complete due=7878107058 begun=7880140846 done=7880164131 checksum=466598385
+W15_JOB id=17 status=complete due=7898107058 begun=7900128652 done=7900146168 checksum=1726012786
+W15_JOB id=18 status=complete due=7918107058 begun=7919111111 done=7919128637 checksum=2985427187
+W15_JOB id=19 status=complete due=7938107058 begun=7943128508 done=7943146064 checksum=4244841588
+W15_JOB id=20 status=complete due=7958107058 begun=7963116434 done=7963133730 checksum=1209288693
+W15_JOB id=21 status=complete due=7978107058 begun=7982105693 done=7982123249 checksum=2468703094
+W15_JOB id=22 status=complete due=7998107058 begun=8001112949 done=8001130245 checksum=3728117495
+W15_JOB id=23 status=complete due=8018107058 begun=8021113013 done=8021130369 checksum=692564600
+W15_JOB id=24 status=complete due=8038107058 begun=8039140510 done=8039158007 checksum=1951979001
+W15_JOB id=25 status=complete due=8058107058 begun=8063120652 done=8063138308 checksum=3211393402
+W15_JOB id=26 status=complete due=8078107058 begun=8083132544 done=8083149649 checksum=175840507
+W15_JOB id=27 status=complete due=8098107058 begun=8102150296 done=8102167451 checksum=1435254908
+W15_JOB id=28 status=complete due=8118107058 begun=8120152995 done=8120170562 checksum=2694669309
+W15_JOB id=29 status=complete due=8138107058 begun=8140138718 done=8140156215 checksum=3954083710
+W15_WORK id=0 units=8868 checksum=230234625 nice=5 policy_before=7 policy_after=7 ext_before=1 ext_after=1
+W15_WORK id=1 units=8843 checksum=3322583426 nice=5 policy_before=7 policy_after=7 ext_before=1 ext_after=1
+W15_RUN_OK
+W15_END_ARM pair=2 label=B state=enabled seq=2
+[    8.237938] sched_ext: BPF scheduler "kernel_cpu_p0" disabled (unregistered from user space)
+EXIT: unregistered from user space
+W9_STATS enq_i=33 enq_b=128 run_i=41 run_b=158 age_i=0 age_b=0 pref_i=32 budget_b=0 only_i=1 only_b=128 charged_ns=11328332
+W15_DETACHED pair=2 state=disabled seq=2
+W15_ARM pair=2 label=A state=disabled seq=2
+W15_RUN arm=A t0=8343230844 end=8943230844 policy=0 ext_before=0 ext_after=0
+W15_JOB id=0 status=complete due=8353230844 begun=8354090678 done=8354108214 checksum=1790804449
+W15_JOB id=1 status=complete due=8373230844 begun=8374741708 done=8374762199 checksum=3050218850
+W15_JOB id=2 status=complete due=8393230844 begun=8395108082 done=8395125438 checksum=14665955
+W15_JOB id=3 status=complete due=8413230844 begun=8413415348 done=8413432534 checksum=1274080356
+W15_JOB id=4 status=complete due=8433230844 begun=8433401872 done=8435196443 checksum=2533494757
+W15_JOB id=5 status=complete due=8453230844 begun=8453396258 done=8453413694 checksum=3792909158
+W15_JOB id=6 status=complete due=8473230844 begun=8474099998 done=8474117294 checksum=757356263
+W15_JOB id=7 status=complete due=8493230844 begun=8493377904 done=8493395520 checksum=2016770664
+W15_JOB id=8 status=complete due=8513230844 begun=8513393512 done=8513411118 checksum=3276185065
+W15_JOB id=9 status=complete due=8533230844 begun=8533422980 done=8533440807 checksum=240632170
+W15_JOB id=10 status=complete due=8553230844 begun=8553384797 done=8553402273 checksum=1500046571
+W15_JOB id=11 status=complete due=8573230844 begun=8573388817 done=8573406394 checksum=2759460972
+W15_JOB id=12 status=complete due=8593230844 begun=8593380439 done=8593397725 checksum=4018875373
+W15_JOB id=13 status=complete due=8613230844 begun=8613378240 done=8613395606 checksum=983322478
+W15_JOB id=14 status=complete due=8633230844 begun=8633374499 done=8633391895 checksum=2242736879
+W15_JOB id=15 status=complete due=8653230844 begun=8653394213 done=8653411869 checksum=3502151280
+W15_JOB id=16 status=complete due=8673230844 begun=8673377572 done=8673394698 checksum=466598385
+W15_JOB id=17 status=complete due=8693230844 begun=8693387481 done=8693405258 checksum=1726012786
+W15_JOB id=18 status=complete due=8713230844 begun=8713465633 done=8713483539 checksum=2985427187
+W15_JOB id=19 status=complete due=8733230844 begun=8733479417 done=8733497324 checksum=4244841588
+W15_JOB id=20 status=complete due=8753230844 begun=8753385902 done=8753403748 checksum=1209288693
+W15_JOB id=21 status=complete due=8773230844 begun=8774121559 done=8774149300 checksum=2468703094
+W15_JOB id=22 status=complete due=8793230844 begun=8793424748 done=8793452610 checksum=3728117495
+W15_JOB id=23 status=complete due=8813230844 begun=8813455429 done=8813473245 checksum=692564600
+W15_JOB id=24 status=complete due=8833230844 begun=8833381632 done=8833398948 checksum=1951979001
+W15_JOB id=25 status=complete due=8853230844 begun=8853409608 done=8853426904 checksum=3211393402
+W15_JOB id=26 status=complete due=8873230844 begun=8873739898 done=8873757324 checksum=175840507
+W15_JOB id=27 status=complete due=8893230844 begun=8893434524 done=8893451930 checksum=1435254908
+W15_JOB id=28 status=complete due=8913230844 begun=8913408169 done=8913425525 checksum=2694669309
+W15_JOB id=29 status=complete due=8933230844 begun=8933404669 done=8933422075 checksum=3954083710
+W15_WORK id=0 units=8468 checksum=19608065 nice=5 policy_before=0 policy_after=0 ext_before=0 ext_after=0
+W15_WORK id=1 units=8454 checksum=1189112578 nice=5 policy_before=0 policy_after=0 ext_before=0 ext_after=0
+W15_RUN_OK
+W15_END_ARM pair=2 label=A state=disabled seq=2
+W15_PAIR id=3 order=BA
+[   10.047415] sched_ext: BPF scheduler "kernel_cpu_p0" enabled (partial)
+W15_ARM pair=3 label=B state=enabled seq=3
+W15_RUN arm=B t0=10186487565 end=10786487565 policy=7 ext_before=1 ext_after=1
+W15_JOB id=0 status=complete due=10196487565 begun=10201258903 done=10201276419 checksum=1790804449
+W15_JOB id=1 status=complete due=10216487565 begun=10221139708 done=10221157465 checksum=3050218850
+W15_JOB id=2 status=complete due=10236487565 begun=10241155847 done=10241173343 checksum=14665955
+W15_JOB id=3 status=complete due=10256487565 begun=10261129932 done=10261147689 checksum=1274080356
+W15_JOB id=4 status=complete due=10276487565 begun=10281123146 done=10281140853 checksum=2533494757
+W15_JOB id=5 status=complete due=10296487565 begun=10300118374 done=10300136091 checksum=3792909158
+W15_JOB id=6 status=complete due=10316487565 begun=10320105349 done=10320122915 checksum=757356263
+W15_JOB id=7 status=complete due=10336487565 begun=10340130261 done=10340147977 checksum=2016770664
+W15_JOB id=8 status=complete due=10356487565 begun=10360099489 done=10360117105 checksum=3276185065
+W15_JOB id=9 status=complete due=10376487565 begun=10380113734 done=10380131371 checksum=240632170
+W15_JOB id=10 status=complete due=10396487565 begun=10400088962 done=10400106318 checksum=1500046571
+W15_JOB id=11 status=complete due=10416487565 begun=10425037745 done=10425056093 checksum=2759460972
+W15_JOB id=12 status=complete due=10436487565 begun=10439216973 done=10439234319 checksum=4018875373
+W15_JOB id=13 status=complete due=10456487565 begun=10457540474 done=10457564209 checksum=983322478
+W15_JOB id=14 status=complete due=10476487565 begun=10477146287 done=10477164384 checksum=2242736879
+W15_JOB id=15 status=complete due=10496487565 begun=10501131827 done=10501149654 checksum=3502151280
+W15_JOB id=16 status=complete due=10516487565 begun=10518614387 done=10518632023 checksum=466598385
+W15_JOB id=17 status=complete due=10536487565 begun=10537209755 done=10537227462 checksum=1726012786
+W15_JOB id=18 status=complete due=10556487565 begun=10559897860 done=10559915847 checksum=2985427187
+W15_JOB id=19 status=complete due=10576487565 begun=10578134070 done=10578152207 checksum=4244841588
+W15_JOB id=20 status=complete due=10596487565 begun=10600816896 done=10600834703 checksum=1209288693
+W15_JOB id=21 status=complete due=10616487565 begun=10618116973 done=10618134469 checksum=2468703094
+W15_JOB id=22 status=complete due=10636487565 begun=10637154584 done=10637171860 checksum=3728117495
+W15_JOB id=23 status=complete due=10656487565 begun=10657141479 done=10657257473 checksum=692564600
+W15_JOB id=24 status=complete due=10676487565 begun=10677124087 done=10677141873 checksum=1951979001
+W15_JOB id=25 status=complete due=10696487565 begun=10701135024 done=10701152521 checksum=3211393402
+W15_JOB id=26 status=complete due=10716487565 begun=10720121279 done=10720139386 checksum=175840507
+W15_JOB id=27 status=complete due=10736487565 begun=10738145691 done=10738163488 checksum=1435254908
+W15_JOB id=28 status=complete due=10756487565 begun=10757113558 done=10757131375 checksum=2694669309
+W15_JOB id=29 status=complete due=10776487565 begun=10781119308 done=10781136994 checksum=3954083710
+W15_WORK id=0 units=9423 checksum=1957225857 nice=5 policy_before=7 policy_after=7 ext_before=1 ext_after=1
+W15_WORK id=1 units=9171 checksum=30809474 nice=5 policy_before=7 policy_after=7 ext_before=1 ext_after=1
+W15_RUN_OK
+W15_END_ARM pair=3 label=B state=enabled seq=3
+[   10.870721] sched_ext: BPF scheduler "kernel_cpu_p0" disabled (unregistered from user space)
+EXIT: unregistered from user space
+W9_STATS enq_i=32 enq_b=129 run_i=40 run_b=159 age_i=0 age_b=0 pref_i=31 budget_b=0 only_i=1 only_b=129 charged_ns=14419735
+W15_DETACHED pair=3 state=disabled seq=3
+W15_ARM pair=3 label=A state=disabled seq=3
+W15_RUN arm=A t0=10984286807 end=11584286807 policy=0 ext_before=0 ext_after=0
+W15_JOB id=0 status=complete due=10994286807 begun=10995108243 done=10995125729 checksum=1790804449
+W15_JOB id=1 status=complete due=11014286807 begun=11014445443 done=11014462589 checksum=3050218850
+W15_JOB id=2 status=complete due=11034286807 begun=11034606900 done=11034624035 checksum=14665955
+W15_JOB id=3 status=complete due=11054286807 begun=11055126883 done=11055144009 checksum=1274080356
+W15_JOB id=4 status=complete due=11074286807 begun=11074480879 done=11074498145 checksum=2533494757
+W15_JOB id=5 status=complete due=11094286807 begun=11094435596 done=11094453132 checksum=3792909158
+W15_JOB id=6 status=complete due=11114286807 begun=11114443592 done=11114460878 checksum=757356263
+W15_JOB id=7 status=complete due=11134286807 begun=11134437006 done=11134454172 checksum=2016770664
+W15_JOB id=8 status=complete due=11154286807 begun=11154439584 done=11154456920 checksum=3276185065
+W15_JOB id=9 status=complete due=11174286807 begun=11174449724 done=11174467170 checksum=240632170
+W15_JOB id=10 status=complete due=11194286807 begun=11194592763 done=11194609998 checksum=1500046571
+W15_JOB id=11 status=complete due=11214286807 begun=11214436222 done=11214453398 checksum=2759460972
+W15_JOB id=12 status=complete due=11234286807 begun=11234427904 done=11234445060 checksum=4018875373
+W15_JOB id=13 status=complete due=11254286807 begun=11254427448 done=11254444734 checksum=983322478
+W15_JOB id=14 status=complete due=11274286807 begun=11274437767 done=11274455113 checksum=2242736879
+W15_JOB id=15 status=complete due=11294286807 begun=11294428908 done=11294446094 checksum=3502151280
+W15_JOB id=16 status=complete due=11314286807 begun=11314481962 done=11314526729 checksum=466598385
+W15_JOB id=17 status=complete due=11334286807 begun=11334432863 done=11334450139 checksum=1726012786
+W15_JOB id=18 status=complete due=11354286807 begun=11354438305 done=11354455641 checksum=2985427187
+W15_JOB id=19 status=complete due=11374286807 begun=11374445490 done=11374463047 checksum=4244841588
+W15_JOB id=20 status=complete due=11394286807 begun=11394441839 done=11394459425 checksum=1209288693
+W15_JOB id=21 status=complete due=11414286807 begun=11414447512 done=11414465008 checksum=2468703094
+W15_JOB id=22 status=complete due=11434286807 begun=11434452694 done=11434470060 checksum=3728117495
+W15_JOB id=23 status=complete due=11454286807 begun=11454430916 done=11454448121 checksum=692564600
+W15_JOB id=24 status=complete due=11474286807 begun=11474434766 done=11474451681 checksum=1951979001
+W15_JOB id=25 status=complete due=11494286807 begun=11494433899 done=11494451074 checksum=3211393402
+W15_JOB id=26 status=complete due=11514286807 begun=11514436246 done=11514453582 checksum=175840507
+W15_JOB id=27 status=complete due=11534286807 begun=11535074838 done=11535091974 checksum=1435254908
+W15_JOB id=28 status=complete due=11554286807 begun=11554445088 done=11554462344 checksum=2694669309
+W15_JOB id=29 status=complete due=11574286807 begun=11574527887 done=11574548447 checksum=3954083710
+W15_WORK id=0 units=9488 checksum=3579226113 nice=5 policy_before=0 policy_after=0 ext_before=0 ext_after=0
+W15_WORK id=1 units=9331 checksum=1855188354 nice=5 policy_before=0 policy_after=0 ext_before=0 ext_after=0
+W15_RUN_OK
+W15_END_ARM pair=3 label=A state=disabled seq=3
+W15_PAIR id=4 order=AB
+W15_ARM pair=4 label=A state=disabled seq=3
+W15_RUN arm=A t0=11715460512 end=12315460512 policy=0 ext_before=0 ext_after=0
+W15_JOB id=0 status=complete due=11725460512 begun=11725645454 done=11725662740 checksum=1790804449
+W15_JOB id=1 status=complete due=11745460512 begun=11745654612 done=11745681563 checksum=3050218850
+W15_JOB id=2 status=complete due=11765460512 begun=11766138101 done=11766155828 checksum=14665955
+W15_JOB id=3 status=complete due=11785460512 begun=11785679919 done=11785705607 checksum=1274080356
+W15_JOB id=4 status=complete due=11805460512 begun=11805624776 done=11805641701 checksum=2533494757
+W15_JOB id=5 status=complete due=11825460512 begun=11825849206 done=11825868265 checksum=3792909158
+W15_JOB id=6 status=complete due=11845460512 begun=11845612987 done=11845630523 checksum=757356263
+W15_JOB id=7 status=complete due=11865460512 begun=11865768394 done=11865873882 checksum=2016770664
+W15_JOB id=8 status=complete due=11885460512 begun=11885635659 done=11885652865 checksum=3276185065
+W15_JOB id=9 status=complete due=11905460512 begun=11905656555 done=11905674171 checksum=240632170
+W15_JOB id=10 status=complete due=11925460512 begun=11925644125 done=11925661321 checksum=1500046571
+W15_JOB id=11 status=complete due=11945460512 begun=11945616858 done=11945633754 checksum=2759460972
+W15_JOB id=12 status=complete due=11965460512 begun=11965670062 done=11965687108 checksum=4018875373
+W15_JOB id=13 status=complete due=11985460512 begun=11985661995 done=11985688645 checksum=983322478
+W15_JOB id=14 status=complete due=12005460512 begun=12006101888 done=12006119294 checksum=2242736879
+W15_JOB id=15 status=complete due=12025460512 begun=12025637226 done=12025654472 checksum=3502151280
+W15_JOB id=16 status=complete due=12045460512 begun=12045683590 done=12045708567 checksum=466598385
+W15_JOB id=17 status=complete due=12065460512 begun=12065638667 done=12065659878 checksum=1726012786
+W15_JOB id=18 status=complete due=12085460512 begun=12085626413 done=12085643488 checksum=2985427187
+W15_JOB id=19 status=complete due=12105460512 begun=12106124153 done=12106141669 checksum=4244841588
+W15_JOB id=20 status=complete due=12125460512 begun=12125676386 done=12125703397 checksum=1209288693
+W15_JOB id=21 status=complete due=12145460512 begun=12145668809 done=12145694738 checksum=2468703094
+W15_JOB id=22 status=complete due=12165460512 begun=12165668774 done=12165686470 checksum=3728117495
+W15_JOB id=23 status=complete due=12185460512 begun=12185652153 done=12185679604 checksum=692564600
+W15_JOB id=24 status=complete due=12205460512 begun=12205685166 done=12205711185 checksum=1951979001
+W15_JOB id=25 status=complete due=12225460512 begun=12225678541 done=12225704940 checksum=3211393402
+W15_JOB id=26 status=complete due=12245460512 begun=12245728019 done=12245748310 checksum=175840507
+W15_JOB id=27 status=complete due=12265460512 begun=12265631599 done=12265649476 checksum=1435254908
+W15_JOB id=28 status=complete due=12285460512 begun=12285665334 done=12285691763 checksum=2694669309
+W15_JOB id=29 status=complete due=12305460512 begun=12305700951 done=12305727892 checksum=3954083710
+W15_WORK id=0 units=9215 checksum=4200914305 nice=5 policy_before=0 policy_after=0 ext_before=0 ext_after=0
+W15_WORK id=1 units=9182 checksum=586053378 nice=5 policy_before=0 policy_after=0 ext_before=0 ext_after=0
+W15_RUN_OK
+W15_END_ARM pair=4 label=A state=disabled seq=3
+[   13.338768] sched_ext: BPF scheduler "kernel_cpu_p0" enabled (partial)
+W15_ARM pair=4 label=B state=enabled seq=4
+W15_RUN arm=B t0=13411770714 end=14011770714 policy=7 ext_before=1 ext_after=1
+W15_JOB id=0 status=complete due=13421770714 begun=13425452133 done=13425469840 checksum=1790804449
+W15_JOB id=1 status=complete due=13441770714 begun=13445382233 done=13445401311 checksum=3050218850
+W15_JOB id=2 status=complete due=13461770714 begun=13465296078 done=13465313093 checksum=14665955
+W15_JOB id=3 status=complete due=13481770714 begun=13485097965 done=13485115121 checksum=1274080356
+W15_JOB id=4 status=complete due=13501770714 begun=13505096547 done=13505114114 checksum=2533494757
+W15_JOB id=5 status=complete due=13521770714 begun=13525097032 done=13525114098 checksum=3792909158
+W15_JOB id=6 status=complete due=13541770714 begun=13544112300 done=13544129155 checksum=757356263
+W15_JOB id=7 status=complete due=13561770714 begun=13563116972 done=13563134008 checksum=2016770664
+W15_JOB id=8 status=complete due=13581770714 begun=13582089386 done=13582106191 checksum=3276185065
+W15_JOB id=9 status=complete due=13601770714 begun=13606350959 done=13606368506 checksum=240632170
+W15_JOB id=10 status=complete due=13621770714 begun=13624186183 done=13624203028 checksum=1500046571
+W15_JOB id=11 status=complete due=13641770714 begun=13643108572 done=13643125647 checksum=2759460972
+W15_JOB id=12 status=complete due=13661770714 begun=13662146374 done=13662163780 checksum=4018875373
+W15_JOB id=13 status=complete due=13681770714 begun=13682115812 done=13682133458 checksum=983322478
+W15_JOB id=14 status=complete due=13701770714 begun=13706423745 done=13706441061 checksum=2242736879
+W15_JOB id=15 status=complete due=13721770714 begun=13724119905 done=13724137411 checksum=3502151280
+W15_JOB id=16 status=complete due=13741770714 begun=13742203847 done=13742221403 checksum=466598385
+W15_JOB id=17 status=complete due=13761770714 begun=13765229818 done=13765251520 checksum=1726012786
+W15_JOB id=18 status=complete due=13781770714 begun=13785153457 done=13785170733 checksum=2985427187
+W15_JOB id=19 status=complete due=13801770714 begun=13804152852 done=13804170087 checksum=4244841588
+W15_JOB id=20 status=complete due=13821770714 begun=13824102380 done=13824119576 checksum=1209288693
+W15_JOB id=21 status=complete due=13841770714 begun=13844103366 done=13844120452 checksum=2468703094
+W15_JOB id=22 status=complete due=13861770714 begun=13863136330 done=13863153546 checksum=3728117495
+W15_JOB id=23 status=complete due=13881770714 begun=13883095654 done=13883112649 checksum=692564600
+W15_JOB id=24 status=complete due=13901770714 begun=13906155881 done=13906172736 checksum=1951979001
+W15_JOB id=25 status=complete due=13921770714 begun=13926139791 done=13926157167 checksum=3211393402
+W15_JOB id=26 status=complete due=13941770714 begun=13946172514 done=13946189941 checksum=175840507
+W15_JOB id=27 status=complete due=13961770714 begun=13966112899 done=13966130025 checksum=1435254908
+W15_JOB id=28 status=complete due=13981770714 begun=13986117931 done=13986135047 checksum=2694669309
+W15_JOB id=29 status=complete due=14001770714 begun=14005121892 done=14005139198 checksum=3954083710
+W15_WORK id=0 units=9114 checksum=212680961 nice=5 policy_before=7 policy_after=7 ext_before=1 ext_after=1
+W15_WORK id=1 units=9298 checksum=2849562882 nice=5 policy_before=7 policy_after=7 ext_before=1 ext_after=1
+W15_RUN_OK
+W15_END_ARM pair=4 label=B state=enabled seq=4
+[   14.096596] sched_ext: BPF scheduler "kernel_cpu_p0" disabled (unregistered from user space)
+EXIT: unregistered from user space
+W9_STATS enq_i=32 enq_b=129 run_i=38 run_b=161 age_i=0 age_b=0 pref_i=31 budget_b=0 only_i=1 only_b=129 charged_ns=11573318
+W15_DETACHED pair=4 state=disabled seq=4
+W15_COMPLETE pairs=4
+[   14.149360] ACPI: PM: Preparing to enter system sleep state S5
+[   14.150550] reboot: Power down
+W9_HOST_END 2026-12-13T18:09:59Z

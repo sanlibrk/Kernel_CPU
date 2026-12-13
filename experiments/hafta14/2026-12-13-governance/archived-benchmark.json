@@ -1,0 +1,61 @@
+{
+  "acceptance_ready": false,
+  "archives": [
+    {
+      "observations": {
+        "cold_boots": 2,
+        "custom_worker_completions": 18,
+        "cycles": 6,
+        "same_pid_restores": 6
+      },
+      "path": "experiments/hafta9/2026-12-06-guest",
+      "scope": "single-vCPU isolated QEMU sched_ext functional pilot",
+      "sha256": {
+        "authenticated": false,
+        "manifest": "b425c3cbca5ff296ed7e378068884af6dc1d81daa6230e30e4a2761b0bd67443",
+        "status": "pinned-and-verified"
+      },
+      "source": {
+        "record_present_at": "6c172e56600ce07609f6edfcb71829352ea96a9c",
+        "status": "workspace-files-match-recorded-digests"
+      },
+      "week": 9
+    },
+    {
+      "observations": {
+        "cold_boots": 2,
+        "custom_worker_completions": 24,
+        "forced_shutdowns": 4,
+        "normal_shutdowns": 4,
+        "reattach_after_kill": 4,
+        "same_pid_restores": 8
+      },
+      "path": "experiments/hafta10/2026-12-06-recovery",
+      "scope": "isolated single-vCPU sched_ext functional recovery only",
+      "sha256": {
+        "authenticated": false,
+        "manifest": "0d9c5fc63c54fd168e6ae535682923ed21cc2124f2f9d946e1e8b529022b6a48",
+        "status": "pinned-and-verified"
+      },
+      "source": {
+        "record_present_at": "6c172e56600ce07609f6edfcb71829352ea96a9c",
+        "status": "workspace-files-match-recorded-digests"
+      },
+      "week": 10
+    }
+  ],
+  "benchmark_ready": false,
+  "claim": "benchmark",
+  "decision": "refused",
+  "evidence": "archived",
+  "new_execution": false,
+  "reason": "archived-functional-does-not-prove-benchmark",
+  "recorded_environment": {
+    "acceleration": "TCG",
+    "kernel": "7.0.0-14-generic",
+    "vcpu": 1,
+    "vm": "QEMU/Q35"
+  },
+  "schema": 1,
+  "subject": "kernel_cpu_p0"
+}

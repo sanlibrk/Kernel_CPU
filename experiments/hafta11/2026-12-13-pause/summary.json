@@ -1,0 +1,67 @@
+{
+  "boots": [
+    {
+      "artifacts": {
+        "guest_probe": "508ced0a275a7b859b15dcb87d38066e2edef4ac7baace9e2ede24543d7f42be",
+        "initramfs.cpio.gz": "66ae3bb00ec1a9a21c425abc7b5b22ffdd092de111d98a28fa5b291491ff40ab",
+        "kcpu_p0": "2a19848e33627e509d07e4d30141a616e429a31ea0f44cdbab7fe1dadc79bc2e",
+        "vmlinux": "57bd346a705b53a0c6eb6bfd0da2779888513a533e3456929b09e7a322328fa9",
+        "vmlinuz-7.0.0-14-generic": "6f11cd68fc0d181bb4f9a72e2d0ec6a1c2a69a59f7b9bd6bf9538630d1102456"
+      },
+      "end_utc": "2026-12-13T18:09:23Z",
+      "start_utc": "2026-12-13T18:09:14Z",
+      "trials": [
+        {
+          "custom_worker_completions": 3,
+          "loader_pid": 86,
+          "mode": "CONTROL",
+          "observer_pid": 166,
+          "paused_without_detach": false,
+          "trial": 1
+        },
+        {
+          "custom_worker_completions": 3,
+          "loader_pid": 226,
+          "mode": "PAUSE",
+          "observer_pid": 293,
+          "paused_without_detach": true,
+          "trial": 2
+        }
+      ]
+    },
+    {
+      "artifacts": {
+        "guest_probe": "508ced0a275a7b859b15dcb87d38066e2edef4ac7baace9e2ede24543d7f42be",
+        "initramfs.cpio.gz": "66ae3bb00ec1a9a21c425abc7b5b22ffdd092de111d98a28fa5b291491ff40ab",
+        "kcpu_p0": "2a19848e33627e509d07e4d30141a616e429a31ea0f44cdbab7fe1dadc79bc2e",
+        "vmlinux": "57bd346a705b53a0c6eb6bfd0da2779888513a533e3456929b09e7a322328fa9",
+        "vmlinuz-7.0.0-14-generic": "6f11cd68fc0d181bb4f9a72e2d0ec6a1c2a69a59f7b9bd6bf9538630d1102456"
+      },
+      "end_utc": "2026-12-13T18:09:31Z",
+      "start_utc": "2026-12-13T18:09:23Z",
+      "trials": [
+        {
+          "custom_worker_completions": 3,
+          "loader_pid": 86,
+          "mode": "CONTROL",
+          "observer_pid": 166,
+          "paused_without_detach": false,
+          "trial": 1
+        },
+        {
+          "custom_worker_completions": 3,
+          "loader_pid": 226,
+          "mode": "PAUSE",
+          "observer_pid": 293,
+          "paused_without_detach": true,
+          "trial": 2
+        }
+      ]
+    }
+  ],
+  "controls": 2,
+  "custom_worker_completions": 12,
+  "paused_without_detach": 2,
+  "same_pid_restores": 4,
+  "scope": "bounded loader pause/resume, isolated single-vCPU sched_ext functional exercise"
+}

@@ -8,7 +8,7 @@
 
 **Danışman:** Prof. Dr. Dursun Akaslan
 
-[Haftalık belgeler](docs/README.md) · [Kod ve deney rehberi](docs/kod_rehberi.md) · [Deney arşivi](experiments/README.md) · [TÜBİTAK 2209-A](docs/basvuru/2209a/README.md)
+[Haftalık belgeler](docs/README.md) · [Kod ve deney rehberi](docs/kod_rehberi.md) · [Deney arşivi](experiments/README.md) · [Danışman için çalıştırma](docs/hafta11-15-calistirma.md) · [TÜBİTAK 2209-A](docs/basvuru/2209a/README.md)
 
 ## Proje özeti
 
@@ -25,11 +25,7 @@ Bütçe katı CPU kotası, yaşlandırma da gecikme üst sınırı değildir.
 P0, deneylerde seçilmiş bir kazanan değil, karşılaştırma ve uygulama
 için kullanılan referanstır.
 
-**Güncel aşama: Hafta 10 · İP3 işlevsel doğrulama.** C referans modeli
-doğrulandı; projenin ilk özel Linux zamanlayıcısı,
-`kernel_cpu_p0`, izole, tek vCPU'lu QEMU konuğunda çalışıyor.
-Zorunlu yükleyici kapanması ve yeniden bağlanma sınandı. **Kontrollü
-Linux performans karşılaştırması henüz yapılmadı.**
+**Güncel aşama: Hafta 15 · İP4 başlangıcı.** C modeli ve `kernel_cpu_p0` çekirdek prototipi tek vCPU kapsamındadır. Hafta 14’te 25 farklı işlevsel hücre, iki temiz QEMU açılışında toplam 50 gözlemle doğrulandı. Hafta 15’in aynı konukta gerçekleştirilen 8 eşlenmiş A/B pilot çiftinde P0’ın uyanma P95’i daha yüksekti (çift farkı medyanı +3,714 ms). Bu pilot ana performans deneyi değildir.
 
 ### Şimdiye kadar hangi sonuçlara ulaşıldı?
 
@@ -38,7 +34,7 @@ Linux performans karşılaştırması henüz yapılmadı.**
 | Model sözleşmesi | 6. haftada 2.592 temel olgu ve 9.216 C çalıştırması. Dört güçlü varsayım için karşı örnek üretildi; örneğin yaşlandırma eşiği sert ilk yanıt garantisi değil. | [Sınır denetimi](docs/hafta6/README.md) |
 | Parametre sınaması | 7. haftada 84 model koşusunda hiçbir aday üç kalibrasyon sınırını birden geçmedi. 8. haftada 180 koşu ve kontrol içinde, en çok stres hücresini geçen P4 bile yalnız 20/30 hücrede bütün sınırları karşıladı. | [Yeni yükler](docs/hafta7/README.md) · [İP2 kapanışı](docs/hafta8/README.md) |
 | Çekirdek işlevselliği | 9. haftada özel prototip iki temiz açılışta altı kez yüklenip kaldırıldı. 10. haftada dört normal ve dört zorunlu kapanışta aynı PID varsayılan zamanlamada ilerledi; dört zorunlu çıkışın ardından yeniden bağlanma başarılı oldu. | [İlk prototip](docs/hafta9/README.md) · [Geri dönüş kanıtı](experiments/hafta10/2026-12-06-recovery/README.md) |
-| Tekrar üretilebilirlik | Güncel birleşik takımda 82 test geçti. Haftalık kaynaklar, protokoller, ham kayıtlar ve SHA-256 değerleri ayrı arşivlenir. | [Test günlüğü](experiments/hafta10/2026-12-06-recovery/tests.txt) · [Deney dizini](experiments/README.md) |
+| Tekrar üretilebilirlik | Güncel birleşik takımda 124 test geçti. Haftalık kaynaklar, protokoller, ham kayıtlar ve SHA-256 değerleri ayrı arşivlenir. | [Test günlüğü](experiments/hafta15/2026-12-13-release-check/tests.txt) · [Deney dizini](experiments/README.md) |
 
 ## Haftalık gelişim ve sunumlar
 
@@ -57,6 +53,11 @@ sunumuna, veri bağlantıları sonuçların dayandığı kayıtlara götürür.
 | [Hafta 8 — Faz duyarlılığı, yük baskısı ve İP2 kapanışı](docs/hafta8/README.md) | 150 stres koşusu ve 30 değişmezlik kontrolü; P0 yalnız çekirdek başlangıç referansı olarak devredildi. | [Akademik rapor PDF](docs/hafta8/Burak_Sanli_Hafta8_Teknik_Rapor.pdf) · [Sunum PDF](docs/hafta8/Kernel_CPU_Hafta_08_Guncel_Sunum.pdf) · [Veriler](experiments/hafta8/2026-12-06-model/README.md) |
 | [Hafta 9 — İlk işlevsel sched_ext prototipi](docs/hafta9/README.md) | İP3 başlangıcı: ayrı QEMU konuğunda iki soğuk açılışta altı yükleme ve normal geri dönüş, 18 test işi tamamlandı. | [Akademik rapor PDF](docs/hafta9/Burak_Sanli_Hafta9_Teknik_Rapor.pdf) · [Sunum PDF](docs/hafta9/Kernel_CPU_Hafta_09_Guncel_Sunum.pdf) · [Veriler](experiments/hafta9/2026-12-06-guest/README.md) |
 | [Hafta 10 — Yükleyici kaybı ve geri dönüş](docs/hafta10/README.md) | İP3: dört normal, dört zorunlu kapanış; aynı PID ile ilerleme ve zorunlu kapanışlardan sonra tekrar bağlanma. | [Akademik rapor PDF](docs/hafta10/Burak_Sanli_Hafta10_Teknik_Rapor.pdf) · [Sunum PDF](docs/hafta10/Kernel_CPU_Hafta_10_Guncel_Sunum.pdf) · [Veriler](experiments/hafta10/2026-12-06-recovery/README.md) |
+| [Hafta 11: Yükleyicinin duraklatılması](docs/hafta11/README.md) | İki soğuk açılışta iki kontrol ve iki duraklatma; yükleyici askıdayken iş ilerlemesi ve aynı PID ile devam. | [Teknik rapor PDF](docs/hafta11/Burak_Sanli_Hafta11_Teknik_Rapor.pdf) · [Sunum PDF](docs/hafta11/Kernel_CPU_Hafta_11_Guncel_Sunum.pdf) · [Veriler](experiments/hafta11/2026-12-13-pause/README.md) |
+| [Hafta 12: P0 sınır sözleşmesi](docs/hafta12/README.md) | 1.632 taşınabilir C karşılaştırması ve 8 kasıtlı bozulma; canlı çekirdek testi değil. | [Teknik rapor PDF](docs/hafta12/Burak_Sanli_Hafta12_Teknik_Rapor.pdf) · [Sunum PDF](docs/hafta12/Kernel_CPU_Hafta_12_Guncel_Sunum.pdf) · [Veriler](experiments/hafta12/2026-12-13-local/README.md) |
+| [Hafta 13: Model–prototip karşı örnekleri](docs/hafta13/README.md) | 9 tanık: 5 uyum, 4 ayrışma. G1–G8 kanıt envanteri ve açık canlı kontroller. | [Teknik rapor PDF](docs/hafta13/Burak_Sanli_Hafta13_Teknik_Rapor.pdf) · [Sunum PDF](docs/hafta13/Kernel_CPU_Hafta_13_Guncel_Sunum.pdf) · [Veriler](experiments/hafta13/2026-12-13-local/README.md) |
+| [Hafta 14: İşlevsel kabul matrisi](docs/hafta14/README.md) | Tek vCPU’lu Linux konuğunda 25 farklı hücre iki açılışta geçti; arşiv denetimi ayrı. | [Teknik rapor PDF](docs/hafta14/Burak_Sanli_Hafta14_Teknik_Rapor.pdf) · [Sunum PDF](docs/hafta14/Kernel_CPU_Hafta_14_Guncel_Sunum.pdf) · [Veriler](experiments/hafta14/2026-12-13-guest-matrix/README.md) |
+| [Hafta 15: İlk eşlenmiş A/B pilotu](docs/hafta15/README.md) | 32 stok A/A çifti ayrı; aynı konukta 8 A/B çiftinde P0 uyanma P95’i daha yüksek. Ana deney açık. | [Teknik rapor PDF](docs/hafta15/Burak_Sanli_Hafta15_Teknik_Rapor.pdf) · [Sunum PDF](docs/hafta15/Kernel_CPU_Hafta_15_Guncel_Sunum.pdf) · [Veriler](experiments/hafta15/2026-12-13-guest/README.md) |
 | [TÜBİTAK 2209-A araştırma önerisi](docs/basvuru/2209a/README.md) | Bireysel CPU zamanlama araştırmasının bilimsel önerisi ve çalışma planı. | [Word](https://raw.githubusercontent.com/sanlibrk/Kernel_CPU/main/docs/basvuru/2209a/2209A_Burak_Sanli_Arastirma_Onerisi.docx) · [PDF](docs/basvuru/2209a/2209A_Burak_Sanli_Arastirma_Onerisi.pdf) |
 
 ## Bilimsel yöntem ve kapsam
@@ -76,7 +77,7 @@ sunumuna, veri bağlantıları sonuçların dayandığı kayıtlara götürür.
    değildir. Hafta 4'teki upstream örnek politikayla ortam ve normal
    geri dönüş denendi. Hafta 9–10'da doğrulanan özel prototip ise yalnız
    açıkça katılan işlerde ve izole misafirde çalıştırıldı.
-4. **Daha sonra yapılacak karşılaştırma.** Plan, aynı deney ortamında
+4. **Ana karşılaştırma.** İlk kısa Hafta 15 pilotu tamamlandı. Ana plan aynı deney ortamında
    varsayılan ve özel politikayı eşleştirilmiş koşularda karşılaştırır.
    Birincil karma yük için ilk yanıt değil, gerçek uyanma gecikmesinin
    P95'i ve arka plan işçilerinin ilerlemesi birlikte değerlendirilecek.
@@ -95,18 +96,18 @@ sanal makinede geri dönüşü görmek, çok çekirdekte doğruluğu, performans
 |---|---:|---|
 | İP1 · Ortam ve örnek politika | 1–4 | İzole Linux konuğu ve upstream örneği doğrulandı. |
 | İP2 · Model ve sınır koşulları | 5–8 | Model genişletildi, bağımsız karar denetimi ve olumsuz sonuçlar arşivlendi. |
-| İP3 · Özel çekirdek politikası ve işlevsel doğrulama | 9–14 | Sürüyor: prototip ve normal/zorunlu geri dönüş doğrulandı; daha geniş senaryo matrisi açık. |
-| İP4 · Pilot ve kontrollü karşılaştırma | 15–20 | Özel politika için ana performans karşılaştırması henüz yürütülmedi. |
+| İP3 · Özel çekirdek politikası ve işlevsel doğrulama | 9–14 | 25 hücrelik tek vCPU matrisi doğrulandı. Watchdog, SMP ve canlı kanca zamanlaması bu kapsamın dışında. |
+| İP4 · Pilot ve kontrollü karşılaştırma | 15–20 | Stok A/A ve aynı konukta ilk varsayılan–P0 pilotu tamamlandı; ana deney açık. |
 | İP5 · Sağlamlık, maliyet ve yeniden üretim | 21–24 | Karşılaştırma sonrası doğrulama olarak planlandı. |
 
 ## Doğrulanmış geliştirme durumu
 
-Son kayıtlı geliştirme aşaması **6 Aralık 2026 UTC, Hafta 10**'dir. Hafta etiketleri proje sırasını, arşiv tarihleri deneyin fiilî zamanını gösterir.
+Son kayıtlı geliştirme aşaması **13 Aralık 2026 UTC, Hafta 15**’tir. Hafta etiketleri proje sırasını, arşiv tarihleri deneyin fiilî zamanını gösterir.
 
 | Bileşen | Doğrulanan durum | Kanıt |
 |---|---|---|
 | Tek CPU referans modeli | RR ile bütçe/yaşlandırma politikasının görev bazında karşılaştırılması; isteğe bağlı 1 ms karar izi. | [C kaynak kodu](src/scheduler_sim.c) |
-| Otomatik doğrulama | 82 test yöntemi başarılı; başarısız veya atlanan test yok. | [Birleşik test günlüğü](experiments/hafta10/2026-12-06-recovery/tests.txt) |
+| Otomatik doğrulama | 124 test yöntemi başarılı; başarısız veya atlanan test yok. | [Birleşik test günlüğü](experiments/hafta15/2026-12-13-release-check/tests.txt) |
 | Parametre pilotu | Üç iş yükünde 21 politika ve zaman dilimi eşleşen 9 RR koşusu; 30 iz için CPU/bütçe muhasebesi doğrulaması. | [Özet CSV](experiments/hafta3/2026-11-16/summary.csv) · [Manifest](experiments/hafta3/2026-11-16/manifest.json) |
 | Gerçek Linux başlangıç ölçümü | İlk bulut deneyinde altı SCHED_OTHER koşusu ve toplam 240 kısa iş gözlemi. | [İlk deney grubu](experiments/hafta2/2026-11-05/README.md) |
 | Yerel Ubuntu/WSL doğrulaması | 9 Kasım terminal kaydı; yerel gözlemler bulut ölçümlerinden ayrı tutulur. | [Yerel kayıt](experiments/hafta2/2026-11-09-wsl/README.md) |
@@ -140,6 +141,7 @@ git clone https://github.com/sanlibrk/Kernel_CPU.git
 cd Kernel_CPU
 make
 make test
+make verify-weeks-11-15
 make week3
 make week4
 make week5
@@ -160,7 +162,7 @@ yer alır. VS Code'da `Kernel_CPU` klasörü veya
 | Komut | İşlev | Çıktı |
 |---|---|---|
 | `make` | İki C programını derler. | `build/scheduler_sim`, `build/linux_baseline` |
-| `make test` | Model, iz, analiz ve gerçek süreç kontrollerini yürütür. | Terminalde test sonuçları; güncel takım 82 test yöntemi içerir. |
+| `make test` | Model, iz, analiz ve gerçek süreç kontrollerini yürütür. | Terminalde test sonuçları; güncel takım 124 test yöntemi içerir. |
 | `make week3` | Yedi ayarın sınırlı model pilotunu çalıştırır. | `results/hafta3/<yeni-zaman-damgası>/` altında görev/iz CSV'leri, özet ve manifest. |
 | `make week4` | Tek sabit pencereyi sıradan Linux politikasıyla ölçer. | `results/hafta4/` altında JSON. |
 | `make week5` | Dengeli AB/BA sırasıyla aynı politikanın A/A tekrarlarını çalıştırır. | `results/hafta5/` altında ham JSON, özet ve SHA-256. |

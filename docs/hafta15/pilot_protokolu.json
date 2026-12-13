@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "pairs": 16,
+  "seed": 1502209,
+  "warmup_runs": 2,
+  "profile": {
+    "window_ms": 1000,
+    "period_ms": 10,
+    "workers": 2,
+    "foreground_iterations": 2000,
+    "worker_iterations": 4000
+  }
+}

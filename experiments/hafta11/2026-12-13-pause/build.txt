@@ -1,0 +1,14 @@
+Debian clang version 19.1.7 (3+b1)
+bpftool v7.5.0
+using libbpf v1.5
+features:
+gcc (Debian 14.2.0-19) 14.2.0
+2e3746922479e46934a032f38d84016881aca2f1653b269e75bf10c7566e7888  /redacted/lab/linux-7.0/tools/sched_ext/build/include/vmlinux.h
++ /redacted/lab/llvm/usr/lib/llvm-19/bin/clang -target bpf -mcpu=v3 -D__TARGET_ARCH_x86 -O2 -g -Wall -Werror -Wno-missing-declarations -I/redacted/lab/linux-7.0/tools/sched_ext/build/include -I/redacted/lab/linux-7.0/tools/sched_ext/include -I/redacted/repo/src/hafta9 -c /redacted/repo/src/hafta9/kcpu_p0.bpf.c -o /redacted/output/kcpu_p0.bpf.o
++ /redacted/lab/llvm/usr/sbin/bpftool gen skeleton /redacted/output/kcpu_p0.bpf.o name kcpu_p0
++ gcc -g -O2 -std=gnu11 -Wall -Wextra -Werror -Wno-unused-parameter -Wno-sign-compare -I/redacted/output -I/redacted/lab/linux-7.0/tools/sched_ext/build/include -I/redacted/lab/linux-7.0/tools/sched_ext/include -I/redacted/lab/linux-7.0/tools/include/uapi /redacted/repo/src/hafta9/kcpu_p0.c /redacted/lab/linux-7.0/tools/sched_ext/build/obj/libbpf/libbpf.a -l:libelf.so.1 -lz -lpthread -o /redacted/output/kcpu_p0
++ gcc -static -g -O2 -std=c11 -Wall -Wextra -Werror /redacted/repo/src/hafta9/guest_probe.c -o /redacted/output/guest_probe
++ sha256sum /redacted/output/kcpu_p0.bpf.o /redacted/output/kcpu_p0 /redacted/output/guest_probe
+f5229e765294d169939c28e6d08480a94cf275174e78d8e81aa153350513c306  /redacted/output/kcpu_p0.bpf.o
+2a19848e33627e509d07e4d30141a616e429a31ea0f44cdbab7fe1dadc79bc2e  /redacted/output/kcpu_p0
+508ced0a275a7b859b15dcb87d38066e2edef4ac7baace9e2ede24543d7f42be  /redacted/output/guest_probe

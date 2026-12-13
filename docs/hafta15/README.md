@@ -1,6 +1,6 @@
 # Hafta 15: Eşlenmiş ölçüm pilotu ve A/B kabul sözleşmesi
 
-[Teknik rapor PDF](Burak_Sanli_Hafta15_Teknik_Rapor.pdf) · [Sunum PDF](Kernel_CPU_Hafta_15_Guncel_Sunum.pdf) · [Sunum metni](sunum_metni.md) · [Çalıştırma rehberi](../hafta11-15-calistirma.md)
+[Akademik Rapor](Kernel_CPU_Hafta_15_Akademik_Rapor.pdf) · [Sunum](Kernel_CPU_Hafta_15_Guncel_Sunum.pdf) · [Sunum metni](sunum_metni.md) · [Çalıştırma rehberi](../hafta11-15-calistirma.md)
 
 **Bireysel bitirme çalışması · CPU zamanlama · Burak Şanlı · Harran Üniversitesi**
 **Aşama:** İP4, kontrollü karşılaştırma öncesi ölçüm pilotu.

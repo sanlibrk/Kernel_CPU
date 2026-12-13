@@ -1,61 +1,161 @@
-# Hafta 7 — Sunum metni
+# Hafta 07: Sunum metni
 
-**Gecikme Odaklı CPU Zamanlama · Burak Şanlı · 6 Aralık 2026 UTC**
+**Görülmemiş yüklerde parametre ödünleşimi**
 
-[14 slaytlık sunum](Kernel_CPU_Hafta_07_Guncel_Sunum.pdf#page=13) · [Teknik rapor](teknik_rapor.md)
+Ayrılmış sınama ile ilk yanıt, toplam bekleme ve arka plan ilerlemesinin modeldeki karşılıklarını birlikte değerlendirme
 
-## Slayt 1 — Gecikme Odaklı CPU Zamanlama
+[Sunum](Kernel_CPU_Hafta_07_Guncel_Sunum.pdf) · [Akademik Rapor](Kernel_CPU_Hafta_07_Akademik_Rapor.pdf)
 
-Hocam, bu hafta parametre seçiminde tek bir iyi sonuca bakmak yerine, farklı yüklerde bir ayarın neyi iyileştirip neyi bozduğunu ölçtüm. Üç yeni ailenin kalibrasyon ve sınama girdilerini ayırdım. Sonuç olumsuz: belirlediğim üç sınırı birlikte sağlayan yeni bir ayar çıkmadı. Denetim için ham model izleri ve karar hesaplaması depoda.
+## Slayt 02: Bir ölçütte kazanmak yeterli mi?
 
-## Slayt 2 — İyi görünen bir parametre yeni yükte de çalışır mı?
+İP2’nin bu adımı, özel politikanın üç yeni yük ailesinde aynı zaman dilimli RR’ye göre davranışını inceliyor.
 
-İkinci iş paketinin amacı model kurallarının geçerli olduğu koşulları ve sınırları belirlemekti. Buradaki araştırma sorusu, ilk yanıt düşerken arka plan beklemesinin ve kısa işlerin sonraki beklemelerinin korunup korunmadığı. Önceki haftaları yeniden saymıyorum. Bu çalışma, modeldeki çağrıların gerçek Linux gecikmesine dönüşeceğini ileri sürmüyor.
+- **Soru:** Kısa iş daha erken CPU alırken daha sonra daha fazla bekliyor mu?
+- **Koruma ölçütü:** Arka planın en uzun kesintisiz hazır beklemesi de ayrı izleniyor.
 
-## Slayt 3 — Altı girdi kullanım amaçlarına göre ayrıldı
+Üç ölçüt birlikte değerlendirildi; model ms Linux gecikmesi değildir.
 
-Bir ailede gelişler düzenli bir periyot çevresinde oynuyor. Bir ailede kısa işler dalgalar hâlinde. Son ailede uzun işlerin gelişleri ve boyutları değişiyor. Her ailenin kalibrasyon ve sınama dosyası farklı. Örneğin dalga ailesinde kalibrasyonda 24 kısa iş, ayrılmış sınamada 30 kısa iş var ve dalgaların zamanı değişiyor. Bunlar altı deterministik, sentetik girdi; geniş bir rastgele saha örneği değil.
+[Slaytın kaynağı](../../docs/hafta7/README.md)
 
-## Slayt 4 — 84 model koşusu aynı kuantumla eşleştirildi
+## Slayt 03: Altı girdi neden ikiye ayrıldı?
 
-Önerideki P0–P6 taramasını aynen korudum. Dört yeni ayarda iki parametrenin belirli birleşimlerini sınadım. Özel politika q=2 ise kıyas RR2, q=4 ise RR4, q=8 ise RR8. Altı girdi ve her girdide on dört ayar toplam seksen dört koşu. Yeni aday seçimini yalnız q=4 ayarlarıyla sınırladım; diğer dilimler ayrı hassasiyet verisi olarak duruyor.
+Üç aile, bir kalibrasyon ve bir ayrılmış sınama girdisiyle temsil edildi.
 
-## Slayt 5 — Hız, yeniden kuyruklanma ve arka plan ayrı eksenler
+- **Düzensiz periyot:** İki kümede de 24 kısa ve 4 uzun iş bulunuyor; gelişler ve talepler farklı.
+- **Dalga ve değişen arka plan:** Dalga sınaması 30 kısa / 4 uzun; değişen arka plan sınaması 28 kısa / 7 uzun iş içeriyor.
 
-İlk yanıt P95'i, kısa işin ilk CPU adımını ne zaman aldığına bakıyor. Toplam bekleme, ilk adımdan sonra tekrar kuyruğa dönmeyi de içeriyor. Arka planı, tek bir işin en uzun kesintisiz hazır beklemesiyle denetliyorum. Bu ölçüt gerçek bir Linux işçisinin çıktı üretemediği aralıkla aynı şey değil. Üç değer de aynı zaman dilimli RR'den çıkarılmış farklar; negatif, daha kısa süre demek.
+Ayrılmış sınama seçim kuralına girmedi; bu, istatistiksel bağımsızlık kanıtı değildir.
 
-## Slayt 6 — Kalibrasyon kuralı sonuçlara bakılmadan sabitlendi
+[Slaytın kaynağı](../../docs/hafta7/teknik_rapor.md)
 
-İlk yanıt ve toplam beklemeyi hiçbir kalibrasyon yükünde artırmama şartı koydum. Arka planın en uzun hazır beklemesinde en çok iki model milisaniyesi ek süreye izin verdim. En kötü hücre kuralı, iyi bir yük ortalamasının başka yükteki zararı saklamasını önlüyor. Pareto listesi ayarlar arası ödünleşimi gösteriyor, fakat tek başına kabul kararı değil. Aynı kuralın sınama verisi değiştiğinde başka aday üretmediğini test ettim.
+## Slayt 04: Her politika kendi RR karşılığıyla kıyaslandı
 
-## Slayt 7 — Arşiv her kararı yeniden hesaplayabiliyor
+On bir özel ayar ve üç RR dilimi her girdide birer kez çalıştırıldı.
 
-84 görev listesi ile 84 karar izi ayrı dosyalar. Önce CPU talebinin izde gerçekten çalışıldığı kadar olup olmadığını denetledim. Ayrı Python hesabı açık hazır kuyruktan seçim nedenini ve bekleme süresini yeniden üretiyor. Sonra aynı dilimdeki RR farklarını ve aday kararını arşivden tekrar hesaplatıyorum. Beş ek test ile depo toplamı 54.
+- **Eşleme:** q=2 ayarı RR2, q=4 ayarı RR4, q=8 ayarı RR8 ile karşılaştırıldı.
+- **Seçim kapsamı:** Aday kararı yalnız q=4 ayarlarıyla sınırlı. Dört ek birleşim bütün parametre uzayını taramıyor.
 
-## Slayt 8 — Kalibrasyonda hiçbir ayar üç koşulu da sağlamadı
+84 koşu toplamı önceki haftaları içermez.
 
-Her sütun, aynı ayar için üç yükteki en kötü değeri gösteriyor. Sütunların tepe değerleri farklı girdilerden gelebilir. P4 arka plan sınırında kalıyor ama toplam beklemeyi artırıyor. P9 en uzun arka plan beklemesini azaltıyor, kısa işlerin toplam beklemesini ise belirgin uzatıyor. P10 iki kısa iş sütununda da iyi, ancak üçüncü sütunda kırmızı. Bir eksene ağırlık verip sonucu zorlamadım.
+[Slaytın kaynağı](../../experiments/hafta7/2026-12-06-model/manifest.json)
 
-## Slayt 9 — P10 kısa işleri hızlandırdı, arka plan sınırını aştı
+## Slayt 05: İlk yanıt ve toplam bekleme farklıdır
 
-P10 için en kötü ilk yanıt farkı eksi yedi, toplam bekleme farkı eksi 2,458 model milisaniyesi. Ancak düzensiz periyot girdisinde arka planın en uzun beklemesi 24'ten 31'e çıkıyor. Yedi milisaniye ek süre, önceden koyduğum iki milisaniye sınırını aşıyor. Bu nedenle P10'un belirli bir eksende güçlü olduğunu yazdım, yeni aday olarak seçmedim.
+Kısa görev ilk CPU erişiminden sonra yeniden kuyruğa girebilir.
 
-## Slayt 10 — 31 ms bekleme tek bir model işinde izlenebiliyor
+- **İlk yanıt P95:** İlk CPU adımından geliş zamanı çıkarılır. Sıralı örneklerde tavan(0,95 × n) konumu alınır.
+- **Toplam bekleme ve arka plan:** Toplam bekleme bitiş eksi geliş eksi CPU talebidir. Arka plan ölçütü bir hazır kuyruk aralığının en uzun süresidir.
 
-Düzensiz periyottaki P10 izinde arka plan görevi 4, t=111'de yeniden hazır. t=136'da sayaç sıfır olduğu için görev 1 çalışıyor. t=140'taki yenilemeyle kısa görev 117 seçiliyor. t=142'de 4 numaralı görev seçim alıyor, gerekçe FIFO. 31 milisaniye, 40 milisaniye yaş eşiğinden küçük. RR4'te aynı görevin en uzun beklemesi farklı zaman aralığında 24 milisaniye. Bu, kontrolle aynı zaman damgasında karşılaştırma değil; aynı girdide görev beklemeleri karşılaştırması.
+Bu üçüncü ölçüt gerçek Linux işçisi işlem hacmi değildir.
 
-## Slayt 11 — Ayrılmış sınamada P0 yalnız referans olarak kaldı
+[Slaytın kaynağı](../../docs/hafta7/README.md)
 
-Aday çıkmadığından ayrılmış sınamada başlangıç ayarı P0'ı gösteriyorum. Bu grafik bir kazananın performans grafiği değil. Düzensiz yükte toplam bekleme düşüyor; dalga yükünde aynı metrik yaklaşık on beş milisaniye artıyor. İlk yanıt P95 ise her üç örnekte aşağıda. Sınama gözlemlerini kalibrasyon kararına geri uygulamadım.
+## Slayt 06: Üç eşik aynı anda uygulanır
 
-## Slayt 12 — İlk yanıt kazancı toplam beklemeyi garanti etmiyor
+Her fark, özel politika sonucu eksi aynı girdideki RR sonucudur.
 
-Dalga yükü ayrılmış sınamasında RR4 ilk yanıt P95'i 53; P0 44. Toplam bekleme ortalaması ise 43,800'den 58,567'ye çıkıyor. Aynı politikada ilk CPU erişimi erkene çekilebilir ve iş daha sonra yeniden kuyruğa girebilir. Dolayısıyla biri diğerinin yerine raporlanamaz.
+- **Kalibrasyon:** Üç kalibrasyon girdisi üzerinde her ölçütün en kötü farkı ayrı alınır.
+- **Kabul ve Pareto:** Eşikler sırayla 0, 0 ve +2 model ms. Pareto listesi bir ayarın eşikleri geçtiğini göstermez.
 
-## Slayt 13 — Bir sonraki adım girdileri genişletmek
+Aday çıkmazsa seçim kuralı kazanan ilan etmez.
 
-Buradaki altı girdi doygun olduğundan bir sonraki adım daha seyrek ve saf arka plan yüklerini ayrı çalıştırmak. Geliş fazlarını artırarak bir ayarın tek bir zaman çizelgesine bağımlı olup olmadığını incelemek gerekiyor. Linux karşılaştırması ise ayrı: uygun çekirdek, güvenli kapsam ve gerçek A/B tasarımı olmadan modeldeki değerleri Linux'a atfetmiyorum.
+[Slaytın kaynağı](../../experiments/hafta7/2026-12-06-model/karar.json)
 
-## Slayt 14 — Sonuç: yeni aday yok, nedenleri arşivde
+## Slayt 07: Kalibrasyonda uygun aday çıkmadı
 
-84 koşuda kodun öngörülen kurallarla nasıl çalıştığını ve nerede iyi, nerede yetersiz kaldığını belgeledim. Yeni aday çıkmadı ve bu seçim kuralı için geçerli bir sonuç. Canlı gösterimde arşiv doğrulamasını çalıştırıp önce karar tablosunu, sonra P10'un 31 milisaniyelik beklemesine giden izi açabilirim.
+P4 toplam bekleme sınırını, P10 arka plan sınırını aştı.
+
+- **P4:** En kötü ilk yanıt −1, toplam bekleme +3, arka plan hazır bekleme +2 model ms.
+- **P10:** İki kısa iş ölçütü iyileşti: −7 ve −2,458 model ms. Arka plan +7 model ms ile +2 sınırını aştı.
+
+Kısa iş kazanımı arka plan ihlalini telafi etmek için kullanılmadı.
+
+[Slaytın kaynağı](../../experiments/hafta7/2026-12-06-model/karar.json)
+
+## Slayt 08: Dalga yükünde erken yanıtın bedeli var
+
+Ayrılmış dalga girdisinde P0, RR4’e göre kısa işlerin ilk CPU erişimini hızlandırdı.
+
+- **İlk yanıt:** P95, 53’ten 44 model ms’ye düştü.
+- **Toplam bekleme:** Ortalama 43,800’den 58,567 model ms’ye çıktı. İlk erişimden sonraki hazır bekleme bu ölçüte dahil.
+
+P0 bir referans ayarı; sınama sonucu geriye dönük aday seçmez.
+
+[Slaytın kaynağı](../../experiments/hafta7/2026-12-06-model/ozet.csv)
+
+## Slayt 09: İz, arka plan ihlalinin nerede oluştuğunu gösteriyor
+
+Kalibrasyonun düzensiz periyot girdisinde P10 altında görev 4’ü takip ettik.
+
+- **Gözlem:** Görev 4, t=111 ile t=142 arasında 31 model ms hazır bekledi. RR4’te gözlenen en uzun aralık 24 model ms idi.
+- **Karar nedeni:** Görev 4 seçildiğinde yaş 31 ve eşik 40’tı. Seçim yaşlandırma değil FIFO gerekçesiyle kaydedildi.
+
+Karşılaştırma görev başına en uzun aralığı kullanır; eş zamanlı iki kesit değildir.
+
+[Slaytın kaynağı](../../docs/hafta7/teknik_rapor.md)
+
+## Slayt 10: 24, 28 ve 30 gözlemde P95'in sırası
+
+Yakın sıra hesabı, kısa işlerin sıralanmış ilk yanıtlarına uygulanır.
+
+- **Hesap:** Tavan(0,95×n), n=24, 28 ve 30 için sırasıyla 23, 27 ve 29 olur. Üç durumda da sondan ikinci gözlem seçilir.
+- **Yorum:** Bu denetim deterministik girdi içindeki uçlara yakındır; genel kullanıcı yüzdeliği veya dağılım kestirimi değildir.
+
+Ortalama toplam bekleme ve ilk yanıt P95'i aynı bilgiye indirgenmez.
+
+[Slaytın kaynağı](../../docs/hafta7/teknik_rapor.md)
+
+## Slayt 11: Kısmi birleşimler tam faktöriyel değildir
+
+Temel P0–P6 etrafına yalnız seçilmiş dört etkileşim ayarı eklendi.
+
+- **Eşleştirme:** P7, 2 ms dilim + 4 ms bütçe ile RR2'ye; P8, 8 ms dilim + 12 ms bütçe ile RR8'e bağlanır.
+- **Kural çifti:** P9, 4 ms bütçe + 10 ms yaş; P10, 12 ms bütçe + 40 ms yaş kombinasyonudur. İkisi de RR4'e göre değerlendirilir.
+
+Bu dört kombinasyon bütün yüzeyi kapsamaz; genel parametre optimumu bulunmuş değildir.
+
+[Slaytın kaynağı](../../docs/hafta7/teknik_rapor.md)
+
+## Slayt 12: Dolu CPU, daha iyi hizmet anlamına gelmez
+
+Altı girdi doygundu; bütün CPU talebi boş model adımı olmadan işlendi.
+
+- **Talep:** Kalibrasyonda 271, 252 ve 335; ayrılmış sınamada 285, 292 ve 373 model ms CPU işi vardır.
+- **Ayrım:** Son bitiş talebe eşit olsa bile, sıralama yüzünden ilk hizmet ve sonraki hazır beklemeler görev bazında değişebilir.
+
+Doygun tek CPU deneyi seyrek erken uyanma davranışını temsil etmez.
+
+[Slaytın kaynağı](../../docs/hafta7/teknik_rapor.md)
+
+## Slayt 13: Bağımsız oynatım kararları denetliyor
+
+84 özet satırı ile 168 ham görev ve iz CSV’si doğrulandı.
+
+- **Süre muhasebesi:** C izindeki CPU adımları ve bütçe, girdi ve görev sonuçlarıyla eşlendi.
+- **Bağımsız yürütme:** Python hazır liste modeli karar nedenlerini tekrar çıkardı. Arşivde 54 otomatik test geçti.
+
+Arşiv doğrulaması çekirdek üzerinde test değildir.
+
+[Slaytın kaynağı](../../experiments/hafta7/2026-12-06-model/tests.txt)
+
+## Slayt 14: P0 referans, P10 karşı örnek olarak kalır
+
+Doygun altı sentetik girdi, seyrek veya gerçek Linux yüklerini temsil etmiyor.
+
+- **Bilimsel karar:** Aday yok. Aile başına tek kalibrasyon ve sınama girdisinden genelleme oranı hesaplanamaz.
+- **Sonraki soru:** Faz veya arka plan talebi değiştiğinde aynı avantajlar kalıyor mu?
+
+Sonraki hafta parametre terfisi yerine duyarlılık sınaması yapılır.
+
+[Slaytın kaynağı](../../docs/hafta7/README.md)
+
+## Slayt 15: Kanıt, kapsam ve yeniden üretim
+
+Model kalibrasyonu ve ayrı sınama
+
+- **Doğrulanan:** 84 koşuda RR eşlemesi; önceden ayrılan sınama girdisi aday seçimine katılmadı.
+- **Sınır:** Üç kalibrasyon eşiğini birlikte sağlayan aday ve gerçek Linux performans sonucu yok.
+
+Sonuçlar yalnız bu haftanın belirtilen koşulları ve kaynakları için geçerlidir.
+
+[Slaytın kaynağı](../../docs/hafta7/README.md)

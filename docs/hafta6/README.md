@@ -13,7 +13,7 @@ Hafta 5, üç yük ailesindeki seçimleri bağımsız bir kuyruk yürütümüyle
 
 ## Rapor, sunum ve deney dosyaları
 
-[Teknik rapor PDF](Burak_Sanli_Hafta6_Teknik_Rapor.pdf) · [Rapor metni](teknik_rapor.md) · [Sunum PDF](Kernel_CPU_Hafta_06_Guncel_Sunum.pdf) · [Konuşma metni](sunum_metni.md)
+[Akademik Rapor](Kernel_CPU_Hafta_06_Akademik_Rapor.pdf) · [Rapor metni](teknik_rapor.md) · [Sunum](Kernel_CPU_Hafta_06_Guncel_Sunum.pdf) · [Konuşma metni](sunum_metni.md)
 
 [Ham arşiv](../../experiments/hafta6/2026-12-06-model/README.md) · [C model kaynağı](../../src/scheduler_sim.c) · [Deney koşucusu](../../scripts/run_week6_model.py) · [Doğrulayıcı testleri](../../tests/test_week6_model.py)
 

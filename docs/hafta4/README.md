@@ -18,7 +18,7 @@
 
 ## Rapor, sunum ve deney dosyaları
 
-[Rapor PDF (9 sayfa)](Burak_Sanli_Hafta4_Rapor.pdf) · [Rapor metni](rapor.md) · [Sunum PDF](Kernel_CPU_Hafta_04_Guncel_Sunum.pdf) · [Konuşma metni](sunum_metni.md)
+[Akademik Rapor](Kernel_CPU_Hafta_04_Akademik_Rapor.pdf) · [Rapor metni](rapor.md) · [Sunum](Kernel_CPU_Hafta_04_Guncel_Sunum.pdf) · [Konuşma metni](sunum_metni.md)
 
 [Paylaşımlı Linux arşivi](../../experiments/hafta4/2026-12-06-cloud/README.md) · [Yalıtılmış QEMU kanıtı](../../experiments/hafta4/2026-12-06-vm/README.md)
 

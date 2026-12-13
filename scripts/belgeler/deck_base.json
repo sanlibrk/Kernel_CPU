@@ -1,0 +1,3721 @@
+[
+  {
+    "week": 1,
+    "title": "Konu seçimi ve araştırma tasarımı",
+    "lead": "Kısa görevlerin CPU’ya erişimini hızlandırırken arka plan işlerinin ilerlemesini korumak",
+    "slides": [
+      {
+        "section": "Problem",
+        "title": "Kısa işler neden gecikir?",
+        "intro": "Derleme sürerken gelen kısa bir kullanıcı isteği, çalışmaya hazır olsa bile CPU bekleyebilir.",
+        "items": [
+          [
+            "Kısa iş",
+            "Az işlem süresi ister; geç başlaması kullanıcı tarafından gecikme olarak hissedilebilir."
+          ],
+          [
+            "Arka plan işi",
+            "Uzun CPU talebi vardır; düzenli çalışmadığında toplam tamamlanma süresi uzayabilir."
+          ]
+        ],
+        "takeaway": "CPU zamanlama politikası, aynı kaynak için yarışan hazır görevlerden sıradakini seçer.",
+        "source": "docs/hafta1/README.md",
+        "visual": {
+          "type": "flow",
+          "title": "Karma yük örneği",
+          "labels": [
+            "Uzun CPU işi",
+            "Kısa istek gelir",
+            "Hazır kuyruk",
+            "İlk CPU erişimi"
+          ]
+        }
+      },
+      {
+        "section": "Araştırma sorusu",
+        "title": "Gecikme ve ilerleme birlikte ölçülmeli",
+        "intro": "Araştırma sorusu: Arka plan işleri ilerlemeyi sürdürürken kısa işlerin CPU beklemesi azaltılabilir mi?",
+        "items": [
+          [
+            "Varsayım",
+            "Kısa işlere sınırlı seçim tercihi vermek, ilk CPU erişimini öne çekebilir."
+          ],
+          [
+            "Karşı risk",
+            "Sınırsız öncelik uzun işleri sürekli geriye atabilir. Arka plan ilerlemesi ayrı izlenmelidir."
+          ]
+        ],
+        "takeaway": "Başarı, kısa görevin hızlanması kadar uzun görev üzerindeki maliyeti açıklamayı gerektirir.",
+        "source": "docs/hafta1/README.md",
+        "visual": {
+          "type": "matrix",
+          "title": "Birlikte izlenecek sonuçlar",
+          "labels": [
+            "Kısa işin beklemesi",
+            "Arka planın ilerlemesi",
+            "Ek zamanlama maliyeti"
+          ]
+        }
+      },
+      {
+        "section": "Mimari",
+        "title": "Politika Linux altyapısı üzerinde geliştirilecek",
+        "intro": "Projenin bireysel katkısı, CPU’ya hazır görevler arasındaki seçim kuralıdır.",
+        "items": [
+          [
+            "Ubuntu ve Linux",
+            "Ubuntu geliştirme ortamı; Linux ise görev, bellek, aygıt ve işlemci altyapısını sağlayan çekirdektir."
+          ],
+          [
+            "Özgün katkı",
+            "Mevcut altyapıya, hedef yükte neyin ve neden seçildiğini açıklayan kural eklenmesi planlanır."
+          ]
+        ],
+        "takeaway": "Projenin kapsamı Linux çekirdeğinin tamamını yeniden yazmak değildir.",
+        "source": "docs/hafta1/README.md",
+        "visual": {
+          "type": "flow",
+          "title": "Sorumluluk katmanları",
+          "labels": [
+            "Ubuntu araçları",
+            "Linux çekirdeği",
+            "Zamanlama arayüzü",
+            "Yeni seçim kuralı"
+          ]
+        }
+      },
+      {
+        "section": "Mimari",
+        "title": "Görev durumu politika kapsamını belirler",
+        "intro": "Zamanlayıcı CPU’ya hazır olan görevleri değerlendirir.",
+        "items": [
+          [
+            "Hazır ve çalışan",
+            "Hazır görev işlemciye erişebilir durumdadır; çalışan görev şu anda işlemciyi kullanır."
+          ],
+          [
+            "Bekleyen",
+            "I/O gibi bir olayı bekleyen görev CPU’ya hazır değildir. Her yavaşlama zamanlayıcıdan kaynaklanmaz."
+          ]
+        ],
+        "takeaway": "Gözlenen gecikmeyi yorumlamak için CPU beklemesi ile diğer bekleme nedenlerini ayırmak gerekir.",
+        "source": "docs/hafta1/README.md",
+        "visual": {
+          "type": "flow",
+          "title": "Kavramsal görev akışı",
+          "labels": [
+            "Hazır",
+            "Çalışan",
+            "Olay bekliyor",
+            "Yeniden hazır"
+          ]
+        }
+      },
+      {
+        "section": "Tasarım",
+        "title": "Sınırlı tercih ve yaşlandırma öneriliyor",
+        "intro": "İlk tasarımda iş sınıfları açıkça verilir; otomatik sınıflandırma şart değildir.",
+        "items": [
+          [
+            "Tercih bütçesi",
+            "Kısa işlere belirli koşullarda seçim avantajı vermek ve bu avantajı sınırlamak amaçlanır."
+          ],
+          [
+            "Yaşlandırma",
+            "Uzun süre hazır bekleyen göreve ilerleme fırsatı verilmesi amaçlanır."
+          ]
+        ],
+        "takeaway": "Bu hafta kural yönü belirlendi; sayısal pencere, bütçe ve eşik henüz sabitlenmedi.",
+        "source": "docs/hafta1/README.md",
+        "visual": {
+          "type": "flow",
+          "title": "Önerilen kural bileşenleri",
+          "labels": [
+            "Görev sınıfı",
+            "Sınırlı tercih",
+            "Bekleme yaşlandırması",
+            "Seçim"
+          ]
+        }
+      },
+      {
+        "section": "Teknik seçenekler",
+        "title": "Hazır mekanizmalar farklı roller üstleniyor",
+        "intro": "CFS tarihsel adil zamanlama yaklaşımı, EEVDF uygunluk ve sanal son tarih yaklaşımı olarak incelenecek.",
+        "items": [
+          [
+            "Mevcut ayarlar",
+            "nice, CPU affinity ve cgroup süreç ağırlığı, CPU yerleşimi veya kaynak paylaşımını etkileyebilir; yeni bir politika yazıldığını göstermez."
+          ],
+          [
+            "Uygulama yolu",
+            "sched_ext desteklenirse BPF ile politika geliştirme aday yoldur. Çekirdek kaynak kodunu doğrudan değiştirmek daha ağır alternatiftir."
+          ]
+        ],
+        "takeaway": "İlk teknik karar, hedef çekirdek ve araç desteğini doğrulamadan yöntem seçmemektir.",
+        "source": "docs/hafta1/README.md"
+      },
+      {
+        "section": "Deney planı",
+        "title": "Karşılaştırmada koşullar eşit tutulmalı",
+        "intro": "Aynı iş yükü, karşılaştırılan iki zamanlama yaklaşımı altında aynı koşullarla yürütülecek.",
+        "items": [
+          [
+            "Düzenek",
+            "İş yükü, kullanılan CPU ve ölçüm penceresi eşleştirilir. Tek koşuyla genelleme yapılmaz."
+          ],
+          [
+            "Performans ödünleşimi",
+            "İlk yanıt, uzun iş tamamlanması, ilerleme ve ek işlem maliyeti birlikte yorumlanır."
+          ]
+        ],
+        "takeaway": "Bu slayt deney planını gösterir; ilk haftada herhangi bir koşu veya ölçüm yapılmadı.",
+        "source": "docs/hafta1/README.md",
+        "visual": {
+          "type": "flow",
+          "title": "Planlanan araştırma akışı",
+          "labels": [
+            "Aynı yük",
+            "Karşılaştırma koşulları",
+            "Tekrarlı ölçüm",
+            "Ortak yorum"
+          ]
+        }
+      },
+      {
+        "section": "Geçerlilik",
+        "title": "CPU etkisini diğer nedenlerden ayırmak gerekiyor",
+        "intro": "Bellek baskısı, swap, I/O ve sıcaklık işin gözlenen hızını etkileyebilir.",
+        "items": [
+          [
+            "Kapsam dışı",
+            "Bellek yönetimi, fan kontrolü, enerji optimizasyonu ve ayrıntılı çok çekirdek yerleşimi ilk sürümün hedefi değildir."
+          ],
+          [
+            "Uygulama riski",
+            "Çekirdek ve araç uyumu, gerekli yetkiler, hata ayıklama ve güvenli geri dönüş ayrı doğrulamalar gerektirir."
+          ]
+        ],
+        "takeaway": "Hedef, küçük ve ölçülebilir bir problemle başlayarak nedensel yorum riskini azaltmaktır.",
+        "source": "docs/hafta1/README.md"
+      },
+      {
+        "section": "Teslim",
+        "title": "İlk hafta konu ve ölçme planı tamamlandı",
+        "intro": "Tamamlanan çıktı bir araştırma çerçevesi ve özgün konu seçimi sunumudur.",
+        "items": [
+          [
+            "Teslim edilen",
+            "Araştırma sorusu, açık görev sınıfları, kural fikri, uygulama seçenekleri ve risk sınırları belgelendi."
+          ],
+          [
+            "Sonraki aşama",
+            "C referans modeli, karşılaştırma yükleri ve ilk otomatik doğrulama geliştirilecek."
+          ]
+        ],
+        "takeaway": "Çalışan kod veya performans sonucu ilk haftanın çıktısı olarak gösterilmez.",
+        "source": "docs/hafta1/README.md"
+      }
+    ]
+  },
+  {
+    "week": 2,
+    "title": "C prototipi ve Linux başlangıç ölçümü",
+    "lead": "Kullanıcı alanındaki zamanlama kararları ile gerçek Linux ölçümünün kanıtları ayrı değerlendirildi",
+    "slides": [
+      {
+        "section": "Başlangıç",
+        "title": "İki deney katmanı farklı soruları yanıtlıyor",
+        "intro": "Hafta 2’de zamanlama fikri çalışan C modeline ve gerçek süreç ölçüm düzeneğine dönüştü.",
+        "items": [
+          [
+            "Model",
+            "Aynı görev kümesinde Round Robin ve sınırlı tercih yaklaşımı karşılaştırıldı."
+          ],
+          [
+            "Linux ölçümü",
+            "Yalnızca varsayılan SCHED_OTHER ile işçisiz ve iki işçili koşullar ölçüldü. Özel politika yüklenmedi."
+          ]
+        ],
+        "takeaway": "Modeldeki RR, Linux’un varsayılan adil zamanlayıcısının taklidi değildir.",
+        "source": "docs/hafta2/README.md",
+        "visual": {
+          "type": "matrix",
+          "title": "Kanıt katmanları",
+          "labels": [
+            "C modeli: politika farkı",
+            "Linux: mevcut davranış",
+            "Çekirdekte A/B: açık"
+          ]
+        }
+      },
+      {
+        "section": "Mimari",
+        "title": "C modeli seçim kararlarını yürütüyor",
+        "intro": "Tek CPU ve 1 ms model adımı, görevlerin CPU ihtiyacını ve beklemesini izlenebilir kılar.",
+        "items": [
+          [
+            "Veri girişi",
+            "CSV, görev kimliğini, geliş anını, CPU talebini ve verilen sınıfı belirtir."
+          ],
+          [
+            "Çıktılar",
+            "Görev başına ilk çalışma ve tamamlanma zamanı; sonuçta bekleme ve son bitiş hesaplanır."
+          ]
+        ],
+        "takeaway": "I/O, uyku/uyanma, CPU göçü ve bağlam değiştirme maliyeti model dışında tutuldu.",
+        "source": "docs/hafta2/uygulama.md",
+        "visual": {
+          "type": "flow",
+          "title": "Referans model",
+          "labels": [
+            "Görev CSV",
+            "Hazır kuyruk",
+            "Politika seçimi",
+            "Görev sonuçları"
+          ]
+        }
+      },
+      {
+        "section": "Politika",
+        "title": "Bütçe bir seçim kuralıdır",
+        "intro": "İlk ayar: 4 ms zaman dilimi, 20 ms pencere, 8 ms tercih bütçesi ve 20 ms yaşlandırma eşiği.",
+        "items": [
+          [
+            "Yaşlandırma",
+            "Seçim anında yeterince beklemiş bir görev, iki sınıftan da olsa öne alınabilir."
+          ],
+          [
+            "Bütçe ve sıra",
+            "Yaşlandırma devrede değilken bütçeye göre sınıf, ardından kuyruk sırası değerlendirilir. Yalnız kısa işler hazır olduğunda sıfır bütçeyle de ilerleyebilirler."
+          ]
+        ],
+        "takeaway": "Tercih bütçesi kesin bir CPU kotası değildir.",
+        "source": "docs/hafta2/uygulama.md",
+        "visual": {
+          "type": "flow",
+          "title": "Hazır işler arasındaki seçim",
+          "labels": [
+            "Yaşlandırma",
+            "Bütçe ve sınıf",
+            "Kuyruk sırası",
+            "CPU"
+          ]
+        }
+      },
+      {
+        "section": "Yöntem",
+        "title": "Üç iş yükü farklı davranışları yokluyor",
+        "intro": "Her yük iki politikayla çalıştırıldı: toplam altı deterministik model koşusu.",
+        "items": [
+          [
+            "Yalnız arka plan",
+            "Üç adet 120 ms iş; sınıf tercihi olmayan kontrol koşulu."
+          ],
+          [
+            "Karma ve yoğun",
+            "Karma yük kısa 2 ms işler içerir; yoğun yükte etkileşimli görevlerin CPU talebi 20 ms’ye çıkar ve varışlar sıklaşır."
+          ]
+        ],
+        "takeaway": "Görev sayısı, talep ve varış sıklığı değişince aynı politika farklı sonuç verebilir.",
+        "source": "docs/hafta2/README.md",
+        "visual": {
+          "type": "bars",
+          "title": "Toplam CPU talebi",
+          "labels": [
+            "Arka plan",
+            "Karma",
+            "Yoğun"
+          ],
+          "values": [
+            360,
+            376,
+            480
+          ],
+          "unit": "model ms"
+        }
+      },
+      {
+        "section": "Ölçütler",
+        "title": "İlk yanıt ve toplam bekleme ayrılmalı",
+        "intro": "İlk yanıt, görevin gelişinden ilk kez CPU almasına kadar geçen süredir.",
+        "items": [
+          [
+            "Toplam hazır bekleme",
+            "Tek patlamalı I/O’suz modelde dönüş süresinden CPU ihtiyacı çıkarılır. İlk seçimden sonraki beklemeler dahildir."
+          ],
+          [
+            "Son bitiş",
+            "Son görevin tamamlanmasına kadar geçen süredir. Aynı son bitiş, görevlerin aynı sırada ya da aynı gecikmeyle tamamlandığını göstermez."
+          ]
+        ],
+        "takeaway": "Ölçütleri birlikte göstermek, bir görev grubu için elde edilen iyileşmenin maliyetini görünür kılar.",
+        "source": "docs/hafta2/deney_sonuclari.md"
+      },
+      {
+        "section": "Bulgular",
+        "title": "Karma yükte kısa işler daha erken başladı",
+        "intro": "Karma model yükünde etkileşimli ilk yanıtın ortalaması 11’den 3 model ms’ye indi.",
+        "items": [
+          [
+            "Yükün niteliği",
+            "Kısa işlerin 2 ms CPU talebi tek çalışmada tamamlandığı için bu yükte ilk yanıt ve toplam hazır bekleme ortalaması aynı değerdedir."
+          ],
+          [
+            "Bitiş",
+            "Her iki politikada arka plan dönüş ortalaması 372 ve iş kümesinin son bitişi 376 model ms’dir."
+          ]
+        ],
+        "takeaway": "Bu kazanç, yalnız incelenen karma model örneği için geçerlidir.",
+        "source": "experiments/hafta2/2026-11-05/summary.json",
+        "visual": {
+          "type": "bars",
+          "title": "Ortalama ilk yanıt",
+          "labels": [
+            "RR",
+            "Önerilen politika"
+          ],
+          "values": [
+            11,
+            3
+          ],
+          "unit": "model ms"
+        }
+      },
+      {
+        "section": "Bulgular",
+        "title": "Yoğun yükte erken başlangıç beklemeyi çözmedi",
+        "intro": "Yoğun etkileşimli modelde ortalama ilk yanıt 31,33’ten 19,33 model ms’ye düştü.",
+        "items": [
+          [
+            "Karşı maliyet",
+            "Etkileşimli işler ilk kez CPU’ya daha erken erişse de parçalı yürütme sırasında yeniden bekledi. Ortalama toplam bekleme 252,67’den 303,83’e çıktı."
+          ],
+          [
+            "Arka plan",
+            "Bu kontrollü görev kümesinde arka plan ortalama dönüşü 476, son bitiş 480 model ms olarak kaldı."
+          ]
+        ],
+        "takeaway": "İlk yanıtı iyileştirip toplam beklemeyi kötüleştirmek mümkün.",
+        "source": "experiments/hafta2/2026-11-05/summary.json",
+        "visual": {
+          "type": "bars",
+          "title": "Ortalama toplam hazır bekleme",
+          "labels": [
+            "RR",
+            "Önerilen politika"
+          ],
+          "values": [
+            252.67,
+            303.83
+          ],
+          "unit": "model ms"
+        }
+      },
+      {
+        "section": "Gerçek Linux",
+        "title": "Varsayılan Linux’ta yük farkı ölçüldü",
+        "intro": "Aynı CPU’ya sabitlenen ana süreç ve işçilerle üç kez iki koşul denendi. Her koşuda 40 kısa iş ölçüldü.",
+        "items": [
+          [
+            "Ölçüm",
+            "Planlanan uyanma ile sürecin gerçekten çalışıp zamanı okuması arasındaki gecikme kaydedildi. Altı koşuda toplam 240 gözlem vardır."
+          ],
+          [
+            "Bulgular",
+            "İşçisiz koşulda P95 0,129–0,289 ms, iki işçiyle 2,772–2,969 ms aralığındaydı. Her değer kendi 40 örneğine aittir."
+          ]
+        ],
+        "takeaway": "Sabit koşul sırası ve ortak makine etkileri nedeniyle bu karşılaştırma, özel politikanın kazancı değildir.",
+        "source": "experiments/hafta2/2026-11-05/summary.json",
+        "visual": {
+          "type": "bars",
+          "title": "İlk koşuda uyanma P95",
+          "labels": [
+            "0 işçi",
+            "2 işçi"
+          ],
+          "values": [
+            0.289,
+            2.821
+          ],
+          "unit": "gerçek ms"
+        }
+      },
+      {
+        "section": "Doğrulama",
+        "title": "İkinci haftanın 13 testi geçti",
+        "intro": "Testler bilinen RR takvimini, tercih ve yaşlandırmayı, geçersiz girdileri ve Linux süreç ölçümünü kapsadı.",
+        "items": [
+          [
+            "Muhasebe",
+            "20 sabit tohumlu iş yükü iki politikayla yürütüldü; bütün işlerin tamamlandığı ve CPU sürelerinin girdiyle tutarlı olduğu kontrol edildi."
+          ],
+          [
+            "Kanıt zinciri",
+            "Altı model CSV’si, altı Linux JSON’u, test günlüğü, ortam ve SHA-256 listesi saklandı. Yerel WSL kaydı bulut arşivinden ayrıdır."
+          ]
+        ],
+        "takeaway": "Test geçişi kural ve ölçüm düzeneğini destekler; özel çekirdek politikası henüz denenmemişti.",
+        "source": "experiments/hafta2/2026-11-05/tests.txt"
+      },
+      {
+        "section": "Sonuç",
+        "title": "Sonraki adım karar izini açmak",
+        "intro": "Kural prototipi çalışıyor, ancak görev sonuçları tek başına her seçim anını açıklamıyor.",
+        "items": [
+          [
+            "İzlenebilirlik",
+            "Bir sonraki aşamada görev, karar gerekçesi ve bütçe hareketi ayrı zaman çizelgesinde tutulacak."
+          ],
+          [
+            "Açık iş",
+            "Destekli çekirdek, izole konuk, yükleme–geri dönüş ve kontrollü Linux karşılaştırması henüz yapılan işler değil."
+          ]
+        ],
+        "takeaway": "Hafta 2 çıktısı: ölçülebilen C prototipi ve gerçek Linux için başlangıç çizgisi.",
+        "source": "docs/hafta2/README.md"
+      }
+    ]
+  },
+  {
+    "week": 3,
+    "title": "Karar izi ve parametre pilotu",
+    "lead": "Zaman dilimi, tercih bütçesi ve yaşlandırma eşiği aynı iş yükleri üzerinde sınandı",
+    "slides": [
+      {
+        "section": "Başlangıç",
+        "title": "Her kararın gerekçesi artık izlenebiliyor",
+        "intro": "Üçüncü hafta, görev sonucu tablosunu her 1 ms adımın karar iziyle tamamladı.",
+        "items": [
+          [
+            "Görev CSV’si",
+            "İlk çalışma ve tamamlama sonucu kaydedilir."
+          ],
+          [
+            "İz CSV’si",
+            "Seçilen görev, neden, hazır bekleme ve bütçe/pencere hareketi kayıtlıdır. İz açıldığında görev sonuçlarının değişmemesi sınandı."
+          ]
+        ],
+        "takeaway": "Özet, ham sonuç ve karar izi birlikte okunarak açıklanabilir.",
+        "source": "docs/hafta3/README.md",
+        "visual": {
+          "type": "flow",
+          "title": "Deney veri zinciri",
+          "labels": [
+            "Görev girdisi",
+            "Model ve karar izi",
+            "Bağımsız veri kontrolü",
+            "Koşu özeti"
+          ]
+        }
+      },
+      {
+        "section": "İz sözleşmesi",
+        "title": "Bir iz satırı bir model milisaniyesidir",
+        "intro": "time_ms=t satırı [t, t+1) model aralığını temsil eder. Gerçek saat ölçümü değildir.",
+        "items": [
+          [
+            "Karar alanları",
+            "task_id, class, reason ve dispatched yeni seçim ile devamı ayırır. Aynı görev yeniden seçilebildiği için seçim sayısı bağlam değiştirme sayısı değildir."
+          ],
+          [
+            "Muhasebe alanları",
+            "budget_before_ms ve budget_after_ms tercih hareketini gösterir. remaining_ms ve window_reset CPU talebi ve yenilemeyi denetlemeyi sağlar."
+          ]
+        ],
+        "takeaway": "RR izinde bütçe kaydedilebilir; RR seçiminde bütçe kullanılmaz.",
+        "source": "docs/hafta3/README.md",
+        "visual": {
+          "type": "matrix",
+          "title": "Bir satırda izlenenler",
+          "labels": [
+            "Görev ve sınıf",
+            "Seçim nedeni",
+            "Kalan CPU talebi",
+            "Pencere ve bütçe"
+          ]
+        }
+      },
+      {
+        "section": "Politika",
+        "title": "Bütçe yenilenmesi tek başına kesme yapmaz",
+        "intro": "Yaşlandırma ve tercih kararı yalnız yeni seçim anında değerlendirilir.",
+        "items": [
+          [
+            "Yeniden seçim",
+            "İş tamamlanınca, zaman dilimi dolunca veya arka plan hazırken çalışan etkileşimli işin bütçesi tükenince seçim yapılır."
+          ],
+          [
+            "Bütçe hesabı",
+            "Yalnız etkileşimli görevin CPU çalışması bütçeyi düşürür. Arka plan çalışması ve bekleme bütçe tüketmez."
+          ]
+        ],
+        "takeaway": "Yeni görevin gelişi veya pencere dönüşü, tek başına yürüyen dilimi kesmez.",
+        "source": "docs/hafta3/README.md"
+      },
+      {
+        "section": "Yöntem",
+        "title": "Her politika kendi RR zaman dilimiyle eşleşti",
+        "intro": "20 model ms pencere sabit tutuldu. P0 çevresinde her ayar yalnız bir değişkeni değiştirir.",
+        "items": [
+          [
+            "Parametreler",
+            "P0: q=4, B=8, A=20. P1/P2 zaman dilimini 2/8; P3/P4 bütçeyi 4/12; P5/P6 yaşlandırmayı 10/40 yapar."
+          ],
+          [
+            "Eşleşme",
+            "Üç yükte 21 politika ve 9 RR koşusu, toplam 30. P1 RR2’ye, P2 RR8’e; kalanlar RR4’e karşılaştırılır."
+          ]
+        ],
+        "takeaway": "Deterministik pilot tam faktöriyel tarama veya 30 bağımsız istatistiksel tekrar değildir.",
+        "source": "experiments/hafta3/2026-11-16/manifest.json",
+        "visual": {
+          "type": "flow",
+          "title": "Aynı q ile karşılaştırma",
+          "labels": [
+            "P1 ve RR2",
+            "P0 / P3–P6 ve RR4",
+            "P2 ve RR8"
+          ]
+        }
+      },
+      {
+        "section": "Bulgular",
+        "title": "Karma yükte eşik küçülünce kısa iş gecikti",
+        "intro": "P0, karışık yükün ilk yanıtını 11’den 3 model ms’ye indirdi. P5’te eşik 10 model ms’ye alınınca ortalama 9,5 oldu.",
+        "items": [
+          [
+            "Mekanizma",
+            "Daha erken yaşlanan arka plan işi kısa işe ayrılan seçim fırsatını kullanabilir."
+          ],
+          [
+            "Yorum",
+            "Karışık örnekte bütün koşuların son bitişi 376 model ms’dir; kısa iş gecikmesi aynı kalmak zorunda değildir."
+          ]
+        ],
+        "takeaway": "Daha küçük yaşlandırma eşiği, kısa işlere her zaman avantaj sağlamaz.",
+        "source": "experiments/hafta3/2026-11-16/summary.csv",
+        "visual": {
+          "type": "bars",
+          "title": "Karma yükte ortalama ilk yanıt",
+          "labels": [
+            "RR4",
+            "P0",
+            "P5"
+          ],
+          "values": [
+            11,
+            3,
+            9.5
+          ],
+          "unit": "model ms"
+        }
+      },
+      {
+        "section": "Bulgular",
+        "title": "Yoğun yükte parametre takası belirginleşti",
+        "intro": "P0 ilk yanıtı 31,33’ten 19,33’e indirirken ortalama toplam beklemeyi 252,67’den 303,83’e çıkardı.",
+        "items": [
+          [
+            "P4",
+            "Daha geniş tercih bütçesi P0’a göre toplam beklemeyi düşürdü; ilk yanıtı P0’a göre uzadı."
+          ],
+          [
+            "P6",
+            "İlk yanıt ve toplam bekleme RR4’ten kötü. Yedi ayarın tamamında toplam bekleme kendi RR eşleşmesini aştı."
+          ]
+        ],
+        "takeaway": "Aynı yükte ayar sıralaması, seçilen başarı ölçütüne göre değişebilir.",
+        "source": "experiments/hafta3/2026-11-16/summary.csv",
+        "visual": {
+          "type": "bars",
+          "title": "Yoğun yükte ortalama bekleme",
+          "labels": [
+            "RR4",
+            "P0",
+            "P4",
+            "P6"
+          ],
+          "values": [
+            252.67,
+            303.83,
+            254.08,
+            349.67
+          ],
+          "unit": "model ms"
+        }
+      },
+      {
+        "section": "İz okuması",
+        "title": "Beşinci milisaniyede gelen iş sekizde seçildi",
+        "intro": "Karışık P0 izinde görev 4’ün gelişi ile ilk yürütümü arasında üç model ms vardır.",
+        "items": [
+          [
+            "5–7 ms",
+            "Arka plan görevi 2 sürer. Yeni kısa iş dilimi kesmez; bütçe 8 model ms düzeyinde kalır."
+          ],
+          [
+            "8–9 ve 20 ms",
+            "Görev 4 iki adım çalışır; bütçe 8 → 7 → 6 olur. 20. ms’de pencere yenilenir; arka plan görevi bütçeyi harcamaz."
+          ]
+        ],
+        "takeaway": "Zaman çizelgesi, beklemenin ve tercih muhasebesinin hangi olaydan doğduğunu gösterir.",
+        "source": "experiments/hafta3/2026-11-16/traces/mixed-P0.csv",
+        "visual": {
+          "type": "flow",
+          "title": "Arşivden seçilmiş olaylar",
+          "labels": [
+            "5 ms: varış",
+            "8 ms: ilk seçim",
+            "9 ms: iş bitiş adımı",
+            "20 ms: yenileme"
+          ]
+        }
+      },
+      {
+        "section": "Kontrol",
+        "title": "Arka plan kontrolü RR ile aynı kaldı",
+        "intro": "Yalnız arka plan yükünde tüm ayarların görev bazındaki sonuçları aynı zaman dilimli RR ile aynıdır.",
+        "items": [
+          [
+            "Gözlem",
+            "Son bitiş 360 model ms ve CPU boşluğu 0 model ms. Etkileşimli ölçüt, sınıf yokken boş bırakılır."
+          ],
+          [
+            "P95",
+            "Sonlu görevlerin ilk yanıt dağılımına aittir. Linux uyanma gecikmesi ya da bağımsız koşular arası belirsizlik ölçüsü değildir."
+          ]
+        ],
+        "takeaway": "Kontrol, sınıf tercihi uygulanmayan bu örnekte beklenmeyen bir fark bulunmadığını gösterir.",
+        "source": "experiments/hafta3/2026-11-16/summary.csv"
+      },
+      {
+        "section": "Doğrulama",
+        "title": "Ek 18 yöntem toplamı 31’e çıkardı",
+        "intro": "13 önceki test, 12 yeni iz testi ve 6 analiz testi geçti; başarısız ya da atlanan yöntem yok.",
+        "items": [
+          [
+            "İz ve sınır",
+            "Bütçe, pencere, rastgele yüklerde süre muhasebesi ve iz açma/kapama eşitliği kontrol edildi."
+          ],
+          [
+            "Bozuk veri",
+            "Eksik/sırasız satır ve tutarsız CPU/bütçe kayıtlarının başarılı özet üretmesi engellendi."
+          ]
+        ],
+        "takeaway": "Test yöntemi sayısı ile yöntemlerin içinde koşulan senaryo sayısı aynı değildir.",
+        "source": "experiments/hafta3/2026-11-16/tests.txt",
+        "visual": {
+          "type": "bars",
+          "title": "Test yöntemleri",
+          "labels": [
+            "Önceki",
+            "Yeni iz",
+            "Yeni analiz"
+          ],
+          "values": [
+            13,
+            12,
+            6
+          ],
+          "unit": "yöntem"
+        }
+      },
+      {
+        "section": "Çekirdek hazırlığı",
+        "title": "Ön kontrol yükleme kanıtı değildir",
+        "intro": "Salt okunur ön kontrol Linux 6.18.57 ve GCC 14.2.0 ortamını kaydetti.",
+        "items": [
+          [
+            "Gözlem",
+            "sched_ext durumu ve vmlinux BTF süreçten görünmüyordu. SCHED_CLASS_EXT kayıtlı değildi; destek bilinmiyor olarak bırakıldı."
+          ],
+          [
+            "Açık adım",
+            "Uygun BTF/araç zinciri, izole konukta örnek politikayı yükleme ve varsayılana dönme sonraki aşamadır."
+          ]
+        ],
+        "takeaway": "Arayüz görünürlüğü, çekirdekte özelliğin kesin olarak bulunup bulunmadığını tek başına göstermez.",
+        "source": "experiments/hafta3/2026-11-16/kernel_support.json"
+      },
+      {
+        "section": "Sonuç",
+        "title": "Pilotun bulgusu iş yüküne bağımlılık",
+        "intro": "Sınırlı pilot hangi ölçütte hangi yönün değiştiğini ve nedenini denetlenebilir hale getirdi.",
+        "items": [
+          [
+            "Tekrar üretim",
+            "make week3 görev ve iz CSV’lerini yeni sonuç dizininde üretir; tarihi arşivi değiştirmez."
+          ],
+          [
+            "Açık bilimsel soru",
+            "Sonlu modeldeki ödünleşimlerin gerçek çekirdek ve uyanma ölçümlerine etkisi ayrı deney gerektirir."
+          ]
+        ],
+        "takeaway": "Üçüncü hafta genel optimum veya Linux performans kazancı ilan etmez.",
+        "source": "docs/hafta3/README.md"
+      }
+    ]
+  },
+  {
+    "week": 4,
+    "title": "Sabit pencereli Linux ölçümü",
+    "lead": "Bir 500 ms ölçüm pilotu ve ayrı bir QEMU yükleme, kaldırma ve geri dönüş deneyi",
+    "slides": [
+      {
+        "section": "Amaç",
+        "title": "İki deney, iki ayrı kanıt",
+        "intro": "İP1 kapanışında ölçüm düzeneği ve örnek zamanlayıcı geçişi birbirinden ayrı sınandı.",
+        "source": "docs/hafta4/README.md",
+        "items": [
+          [
+            "Paylaşımlı Linux",
+            "SCHED_OTHER sınıfındaki sentetik karma yük, sabit bir duvar saati penceresinde ölçüldü."
+          ],
+          [
+            "Yalıtılmış konuk",
+            "Aynı Linux kaynak ağacındaki değişmemiş scx_simple örneği QEMU içinde yüklendi ve normal biçimde kaldırıldı."
+          ]
+        ],
+        "takeaway": "Özel proje politikasının Linux gecikmesine etkisi dördüncü haftada sınanmadı.",
+        "visual": {
+          "type": "flow",
+          "title": "Kanıt ayrımı",
+          "labels": [
+            "Linux ölçüm pilotu",
+            "QEMU işlev deneyi",
+            "İP1 kabulü"
+          ]
+        }
+      },
+      {
+        "section": "Düzenek",
+        "title": "Pencere 500 ms, geliş aralığı 20 ms",
+        "intro": "Ön plan istekleriyle iki arka plan işçisi aynı izinli mantıksal CPU'da çalıştı.",
+        "source": "experiments/hafta4/2026-12-06-cloud/mixed.json",
+        "items": [
+          [
+            "Hazırlık",
+            "Ana süreç işçilerin hazır işaretini bekler. Ortak başlangıç, monoton saatin 100 ms ilerisine konur; hazırlık ölçüme girmez."
+          ],
+          [
+            "Sentetik iş",
+            "Ön plan 2.000, her arka plan iş birimi 4.000 döngü adımıdır. İş birimi CPU-ms değildir ve CPU 0'a sabitleme fiziksel yalıtım sağlamaz."
+          ]
+        ],
+        "takeaway": "0, 20, …, 480 ms çizelgesi tam 25 planlı geliş içerir.",
+        "visual": {
+          "type": "flow",
+          "title": "Ölçüm akışı",
+          "labels": [
+            "İşçileri başlat",
+            "Hazır sinyallerini al",
+            "Ortak başlangıcı ilan et",
+            "Pencerede ölç"
+          ]
+        }
+      },
+      {
+        "section": "Yöntem",
+        "title": "Bir planlı geliş üç durumdan birini alır",
+        "intro": "Payda ilk sırada belirlenir; çalışmayan istekler ölçütlerden sessizce atılmaz.",
+        "source": "scripts/run_week4.py",
+        "items": [
+          [
+            "Tamamlanan ve bitmemiş",
+            "İş geçerli başlatma aralığında başlayıp pencereyi aşmadan biterse tamamlanır; pencereyi aşarsa bitmemiştir."
+          ],
+          [
+            "Kaçan",
+            "İlk gözlem, bir sonraki gelişe ya da pencere sonuna ulaşmışsa eski istek çalıştırılmaz. Kaçan işin uyanma ve yanıt süresi yoktur."
+          ]
+        ],
+        "takeaway": "Sunulan iş sayısı tamamlanan, kaçan ve bitmemiş iş sayılarının toplamıdır.",
+        "visual": {
+          "type": "matrix",
+          "title": "Durum muhasebesi",
+          "labels": [
+            "Tamamlanan: uyanma + yanıt",
+            "Bitmemiş: yalnız uyanma",
+            "Kaçan: iki süre de yok"
+          ]
+        }
+      },
+      {
+        "section": "Yöntem",
+        "title": "Uyanma ve yanıt farklı anlarda biter",
+        "intro": "Her iki gecikme de planlı geliş anından başlar ve kullanıcı alanındaki monoton saatle ölçülür.",
+        "source": "docs/hafta4/rapor.md",
+        "items": [
+          [
+            "Uyanma",
+            "Planlı gelişten işin başlangıcına kadar geçen süredir. Çekirdekte runnable → running aralığının doğrudan izi değildir."
+          ],
+          [
+            "Yanıt",
+            "Planlı gelişten tamamlanmaya kadardır. İki ölçünün farkı, işlemle birlikte araya giren duvar saati kesintilerini de içerir."
+          ]
+        ],
+        "takeaway": "Yakın sıra hesabında 25 gözlem için p95 ikinci en büyük değerdir.",
+        "visual": {
+          "type": "flow",
+          "title": "Zaman doğrusu",
+          "labels": [
+            "Planlı geliş",
+            "İş başlangıcı",
+            "İş tamamlandı"
+          ]
+        }
+      },
+      {
+        "section": "Bulgu",
+        "title": "Tipik süre kısa, üst yüzde dilimi daha yüksek",
+        "intro": "Arşiv koşusunda 25 isteğin tamamı bitti; kaçan veya bitmemiş istek yoktu.",
+        "source": "experiments/hafta4/2026-12-06-cloud/mixed.json",
+        "items": [
+          [
+            "Yanıt",
+            "Medyan 0,217 ms; p95 3,940 ms. Uyanmada sırasıyla 0,073 ve 3,770 ms gözlendi."
+          ],
+          [
+            "Uç örnek",
+            "60 ms'de planlanan istekte 7,754 ms uyanma ve 7,907 ms yanıt görüldü. Gecikmenin çoğu iş başlamadan önce yaşandı; nedeni kayıtta belirlenmedi."
+          ]
+        ],
+        "takeaway": "Tek penceredeki 25 iş, 25 bağımsız deney tekrarı değildir.",
+        "visual": {
+          "type": "bars",
+          "title": "Sıralı süre ölçütleri",
+          "labels": [
+            "Yanıt p50",
+            "Yanıt p95",
+            "Uyanma p50",
+            "Uyanma p95"
+          ],
+          "values": [
+            0.217,
+            3.94,
+            0.073,
+            3.77
+          ],
+          "unit": "ms"
+        }
+      },
+      {
+        "section": "Bulgu",
+        "title": "Arka plan toplamı, hizmet aralığını gizler",
+        "intro": "İşçi 0 830, işçi 1 806 döngü parçası tamamladı.",
+        "source": "docs/hafta4/rapor.md",
+        "items": [
+          [
+            "İlerleme ölçütü",
+            "Pencere başı ve sonu da hesaba katılarak tamamlanmalar arasındaki en uzun boşluk hesaplandı."
+          ],
+          [
+            "Fark",
+            "İşçi 0 için en uzun aralık 6,273 ms, işçi 1 için 8,331 ms oldu. Benzer toplamlar benzer en kötü aralık anlamına gelmiyor."
+          ]
+        ],
+        "takeaway": "İşçi özetinde bütün ham bitiş damgaları bulunmadığı için boşluklar arşivden yeniden türetilemez.",
+        "visual": {
+          "type": "bars",
+          "title": "İşçi bazında sentetik çıktı",
+          "labels": [
+            "İşçi 0",
+            "İşçi 1"
+          ],
+          "values": [
+            830.0,
+            806.0
+          ],
+          "unit": "iş birimi"
+        }
+      },
+      {
+        "section": "Geçerlilik",
+        "title": "Olumsuz ön kontrol ayrı konuk gerektirdi",
+        "intro": "Paylaşımlı ortamda yükleme için gerekli zincirin tamamı doğrulanamadı.",
+        "source": "experiments/hafta4/2026-12-06-cloud/preflight.json",
+        "items": [
+          [
+            "Gözlem",
+            "Süreçten sched_ext durum dosyası ve BTF görünmedi; BPF ile ilgili etkin yetkiler yoktu. Bu görünmezlik özelliğin kesin olarak kapalı olduğunu kanıtlamaz."
+          ],
+          [
+            "Karar",
+            "Bulut ortamı stok ölçümle sınırlı tutuldu. İşlevsel deney için çekirdeği ve BTF'si kayıtlı, ayrı bir yeniden başlatılabilir QEMU konuğu kullanıldı."
+          ]
+        ],
+        "takeaway": "Stok pilotun süresi QEMU konuğuna veya örnek zamanlayıcıya atfedilemez.",
+        "visual": {
+          "type": "flow",
+          "title": "Ortam kararı",
+          "labels": [
+            "Uygunluğu incele",
+            "Bulutta stok pilot",
+            "Ayrı konukta yükleme"
+          ]
+        }
+      },
+      {
+        "section": "Doğrulama",
+        "title": "Örnek politika üç kez ayrılıp döndü",
+        "intro": "Ubuntu 7.0.0-14 konuğunda ağ ve kalıcı disk olmadan değişmemiş scx_simple çalıştı.",
+        "source": "experiments/hafta4/2026-12-06-vm/guest-trials.log",
+        "items": [
+          [
+            "Geçiş kanıtı",
+            "disabled → enabled / ops=simple → disabled. Her yüklemede enable_seq bir arttı, ayrılmada aynı kaldı."
+          ],
+          [
+            "İş kanıtı",
+            "Örnek etkinken ve ayrıldıktan sonra deneme işi 100.000 birim ilerledi; kontrol toplamı iki durumda da 694140833 oldu."
+          ]
+        ],
+        "takeaway": "Temiz soğuk açılışta üç geçiş daha tekrarlandı; bu disk snapshot dönüşü değildi.",
+        "visual": {
+          "type": "flow",
+          "title": "Her konuk döngüsü",
+          "labels": [
+            "disabled",
+            "enabled / simple",
+            "SIGTERM",
+            "disabled"
+          ]
+        }
+      },
+      {
+        "section": "Tekrar",
+        "title": "Ölçüyü ve ham kaydı ayrı doğrulama",
+        "intro": "Ölçüm komutları ile mevcut seri logların denetimi farklı işlerdir.",
+        "source": "docs/hafta4/README.md",
+        "items": [
+          [
+            "Paylaşımlı koşu",
+            "make kernel-check ön kontrolü; make week4 yeni pilotu üretir. Gecikme sayılarının yeni ortamda birebir eşleşmesi beklenmez."
+          ],
+          [
+            "Arşiv",
+            "SHA-256 dosya bütünlüğünü; verify_traces.py QEMU geçiş sırasını denetler. Tarihsel make test çıktısı 36/36 geçti."
+          ]
+        ],
+        "takeaway": "Arşiv denetimi yeni bir konuk önyüklemesi veya yeni bir gecikme ölçümü değildir."
+      },
+      {
+        "section": "Karar",
+        "title": "İP1 çalıştı; karşılaştırma henüz açılmadı",
+        "intro": "Pilot, ölçüm düzeneğini; QEMU, örnek politikadan normal geri dönüşü destekledi.",
+        "source": "experiments/hafta4/2026-12-06-vm/README.md",
+        "items": [
+          [
+            "Ölçek farkı",
+            "Planlanan ana deneyde en az 1.000 kısa iş ve kalibre edilmiş yük gerekir. Tek profil ve 25 iş bu kabulü karşılamaz."
+          ],
+          [
+            "Sonraki aşama",
+            "Modelde karar mantığı ve sınır örnekleri genişletilmeli; özel çekirdek politikası ancak sonraki pakette canlı sınanmalı."
+          ]
+        ],
+        "takeaway": "Bu haftanın savunulabilir sonucu hazırlık ve çalışırlık; performans üstünlüğü değil."
+      }
+    ]
+  },
+  {
+    "week": 5,
+    "title": "Model genişletme ve Linux A/A kontrolü",
+    "lead": "Üç yeni iş yükünde karar doğrulaması, aynı Linux politikasıyla altı eşlenmiş ölçüm",
+    "slides": [
+      {
+        "section": "Amaç",
+        "title": "Model etkisi ve ölçüm oynaklığı ayrı ele alındı",
+        "intro": "İP2 başlangıcında aynı hafta iki farklı araştırma sorusu sınandı.",
+        "source": "docs/hafta5/README.md",
+        "items": [
+          [
+            "C referans modeli",
+            "Aynı iş yükü ve zaman dilimine sahip Round Robin (RR), politika için denetim noktasıdır."
+          ],
+          [
+            "Linux A/A pilotu",
+            "A ve B aynı SCHED_OTHER politikasının etiketleridir. Amaç politika farkı değil, düzeneğin değişkenliğini görmekti."
+          ]
+        ],
+        "takeaway": "30 model koşusu ile 6 Linux A/A çifti aynı örnekleme veya kanıt düzeyine ait değildir.",
+        "visual": {
+          "type": "matrix",
+          "title": "Deneylerin rolü",
+          "labels": [
+            "Model: kural ve karar",
+            "Linux A/A: oynaklık",
+            "Gelecekte A/B: politika etkisi"
+          ]
+        }
+      },
+      {
+        "section": "Tasarım",
+        "title": "Üç yeni sentetik yük ailesi",
+        "intro": "Geliş biçimi değiştirilerek farklı karar ve sıra koşulları oluşturuldu.",
+        "source": "experiments/hafta5/2026-12-06-model/README.md",
+        "items": [
+          [
+            "Eşzamanlı ve seyrek",
+            "İlk ailede 8 kısa ve 4 uzun iş birlikte gelir. İkincide 8 kısa ve 3 uzun iş aralıklı gelir; 25 model ms CPU boşluğu vardır."
+          ],
+          [
+            "Kümeli",
+            "12 kısa iş 0–1, 17–18 ve 39–40 ms çevresinde üç dalgaya ayrılır. Üç uzun işle pencere sınırı çevresinde yarışır."
+          ]
+        ],
+        "takeaway": "Yükler sentetiktir; gerçek uygulama profillerini doğrudan temsil etmez.",
+        "visual": {
+          "type": "matrix",
+          "title": "Geliş düzenleri",
+          "labels": [
+            "Eşzamanlı: tek başlangıç",
+            "Seyrek: düzenli aralık",
+            "Kümeli: üç dalga"
+          ]
+        }
+      },
+      {
+        "section": "Tasarım",
+        "title": "Ayarlar aynı dilimli RR ile eşleştirildi",
+        "intro": "Her aile için yedi politika ayarı ve üç RR referansı kullanıldı; pencere 20 model ms'de sabit kaldı.",
+        "source": "docs/hafta5/teknik_rapor.md",
+        "items": [
+          [
+            "P0 ve kontrollü değişimler",
+            "P0 için q=4, B=8, A=20 model ms. P1–P2 dilimi; P3–P4 bütçeyi; P5–P6 yaş eşiğini ayrı değiştirir."
+          ],
+          [
+            "Adil kıyas",
+            "P1 RR2 ile, P2 RR8 ile, diğerleri RR4 ile karşılaştırılır. Böylece dilim farkı politika farkı gibi okunmaz."
+          ]
+        ],
+        "takeaway": "Üç aile toplam 21 politika ve 9 referans koşusu üretir.",
+        "visual": {
+          "type": "bars",
+          "title": "Model koşu türleri",
+          "labels": [
+            "Politika",
+            "RR referansı"
+          ],
+          "values": [
+            21.0,
+            9.0
+          ],
+          "unit": "koşu"
+        }
+      },
+      {
+        "section": "Mekanizma",
+        "title": "Yeniden seçim her olayda yapılmaz",
+        "intro": "Bütçe yenilemesi, geliş, kuyruk yönetimi ve seçim ayrı adımlardır.",
+        "source": "docs/hafta5/model_sozlesmesi.md",
+        "items": [
+          [
+            "Kuyruk ve tetik",
+            "Gelen iş bilet alır. Bitiş veya dolan dilim yeniden seçim doğurur; hazır arka plan varken bütçenin tükenmesi de tetik olabilir."
+          ],
+          [
+            "Seçim sırası",
+            "Önce eşiğe ulaşan en eski hazır iş, sonra bütçeye göre sınıf tercihi, sonra hazır bilet. Tek sınıf varsa bütçe sıfırda da iş ilerleyebilir."
+          ]
+        ],
+        "takeaway": "Yaş eşiği, karar noktasında devreye giren bir öncelik kuralıdır.",
+        "visual": {
+          "type": "flow",
+          "title": "Karar sırası",
+          "labels": [
+            "Olayı kaydet",
+            "Yeniden seçimi sın",
+            "Yaşlandırmayı uygula",
+            "Bütçeye göre seç"
+          ]
+        }
+      },
+      {
+        "section": "Yöntem",
+        "title": "İlk hizmet, toplam bekleme ve uç gecikme",
+        "intro": "Aynı görev izi birden fazla ölçüye dönüştürülür; ölçüler birbirinin yerine geçmez.",
+        "source": "docs/hafta5/teknik_rapor.md",
+        "items": [
+          [
+            "Görev ölçüleri",
+            "İlk yanıt = ilk çalışma − geliş; toplam bekleme = bitiş − geliş − CPU talebi. İlki yalnız ilk hizmeti, diğeri yeniden beklemeyi de sayar."
+          ],
+          [
+            "Uçlar",
+            "8 ve 12 kısa işte yakın sıra p95 maksimuma eşittir. Modelin en uzun arka plan hazır beklemesi gerçek Linux işçi boşluğunu ölçmez."
+          ]
+        ],
+        "takeaway": "Bir ayarın ortalama ilk yanıtı düşürmesi uç gecikmeyi düşürdüğünü göstermez."
+      },
+      {
+        "section": "Bulgu",
+        "title": "Kümeli yükte ortalama ve p95 ayrıştı",
+        "intro": "P0 üç yükte de ortalama ilk yanıtı aynı dilimli RR'ye göre azalttı.",
+        "source": "experiments/hafta5/2026-12-06-model/summary.csv",
+        "items": [
+          [
+            "Kümeli P0",
+            "Ortalama ilk yanıt 15,833 → 13,750 model ms; toplam bekleme 15,833 → 15,917 model ms."
+          ],
+          [
+            "Uç değer",
+            "Aynı kıyasta ilk yanıt p95 23 → 27 model ms. P4 bu girdide daha iyi görünse de eşzamanlı yükte p95'i RR4 ile aynı, 35 model ms."
+          ]
+        ],
+        "takeaway": "Tek yük veya tek ölçütle genel bir kazanan seçilmedi.",
+        "visual": {
+          "type": "bars",
+          "title": "Kümeli yükte ilk yanıt p95",
+          "labels": [
+            "RR4",
+            "P0",
+            "P4"
+          ],
+          "values": [
+            23.0,
+            27.0,
+            11.0
+          ],
+          "unit": "model ms"
+        }
+      },
+      {
+        "section": "Bulgu",
+        "title": "Bütçe tükenmesi ve yaşlanma farklı seçimler doğurdu",
+        "intro": "Eşzamanlı P0 izinde erken etkileşimli çalışmalar ve sonraki yaşlanma ayrıştırılabiliyor.",
+        "source": "docs/hafta5/teknik_rapor.md",
+        "items": [
+          [
+            "t=8",
+            "Etkileşimli görev 7'nin işi henüz bitmemişken tercih bütçesi sıfıra iner ve hazır arka plan görevi 1 seçilir."
+          ],
+          [
+            "t=20 ve t=32",
+            "Yenilenen bütçeye rağmen t=20'de yaşlı görev 4 seçilir. Görev 12 ilk kez t=32'de çalışır; 20 ms eşiği ilk yanıt üst sınırı değildir."
+          ]
+        ],
+        "takeaway": "İz, özet ortalamaların açıklamadığı karar davranışını gösterir.",
+        "visual": {
+          "type": "flow",
+          "title": "Eşzamanlı P0, model zamanı",
+          "labels": [
+            "t=8: bütçe biter",
+            "t=20: eski iş öne geçer",
+            "t=32: görev 12 başlar"
+          ]
+        }
+      },
+      {
+        "section": "Kontrol",
+        "title": "A/A çiftlerinde iki kol da stok Linux",
+        "intro": "6 Aralık arşivinde aynı SCHED_OTHER profili 3 AB ve 3 BA sırasında çalıştırıldı.",
+        "source": "experiments/hafta5/2026-12-06-cloud/README.md",
+        "items": [
+          [
+            "Düzenek",
+            "Her koşu 500 ms, geliş aralığı 20 ms, iki işçi. 12 pencerede 300 kısa iş tamamlandı; analiz birimi altı çifttir."
+          ],
+          [
+            "Yorum",
+            "Fark B − A olarak hesaplandı. İşler aynı pencereyi paylaştığından 300 bağımsız tekrar olarak sayılamaz."
+          ]
+        ],
+        "takeaway": "A ve B etiketleri farklı çekirdek politikalarını göstermez.",
+        "visual": {
+          "type": "flow",
+          "title": "Çift mantığı",
+          "labels": [
+            "A: stok Linux",
+            "B: stok Linux",
+            "B − A",
+            "6 çiftlik özet"
+          ]
+        }
+      },
+      {
+        "section": "Bulgu",
+        "title": "Aynı politikayla fark iki yöne de gitti",
+        "intro": "Pencere bazlı eşleştirme, doğal oynaklığın büyüklüğünü ortaya çıkardı.",
+        "source": "experiments/hafta5/2026-12-06-cloud/summary.json",
+        "items": [
+          [
+            "Ön plan",
+            "Yanıt p95 farkı −3,043 ile +3,302 ms; medyan −0,465 ms. Uyanma p95 farkı −5,177 ile +3,291 ms."
+          ],
+          [
+            "Arka plan",
+            "İş birimi farkı −212 ile +443 arasında. Aynı politika altında işaret değişmesi tek koşuya dayanan kıyası zayıflatır."
+          ]
+        ],
+        "takeaway": "Gözlenen aralıklar güven aralığı değildir ve politika faydasını göstermez.",
+        "visual": {
+          "type": "matrix",
+          "title": "Yanıt p95 farkı (B − A)",
+          "labels": [
+            "En küçük: −3,043 ms",
+            "Medyan: −0,465 ms",
+            "En büyük: +3,302 ms"
+          ]
+        }
+      },
+      {
+        "section": "Doğrulama",
+        "title": "Her model kararı bağımsız yeniden oynatıldı",
+        "intro": "Python hazır liste denetimi yalnız özet değil, C izinin adım adım tutarlılığını sınadı.",
+        "source": "scripts/verify_week5_model.py",
+        "items": [
+          [
+            "İz",
+            "Seçilen görev, neden kodu, bütçe ve bekleme her adımda kontrol edilir. CPU talebi ve zaman sınırları görev CSV'siyle uzlaştırılır."
+          ],
+          [
+            "Testler",
+            "Yanlış neden ve bekleme alanı reddedilir; eşit yaşta FIFO ve yeni geliş sırası sınanır. Tarihsel birleşik takımda 49 test geçti."
+          ]
+        ],
+        "takeaway": "Bir iz denetimi gerçek Linux performans deneyi sayılmaz.",
+        "visual": {
+          "type": "flow",
+          "title": "Doğrulama zinciri",
+          "labels": [
+            "Girdi CSV",
+            "C kararı ve izi",
+            "Bağımsız Python yürütümü",
+            "Alan alan karşılaştır"
+          ]
+        }
+      },
+      {
+        "section": "Karar",
+        "title": "Model sınırları sonraki deneyin girdisi oldu",
+        "intro": "Bütçe ve yaşlandırma kararlarının işe göre değiştiği görüldü; çekirdek kazancı iddia edilmedi.",
+        "source": "docs/hafta5/README.md",
+        "items": [
+          [
+            "Yeniden üretim",
+            "make week5-model yeni model izleri üretir. run_week5.py --verify mevcut A/A ham verisinden özeti denetler; ölçümü tekrarlamaz."
+          ],
+          [
+            "Sonraki adım",
+            "Sonlu küçük olguları tarayarak kota, yaş sınırı ve anında kesme iddialarını karşı örneklerle sınamak."
+          ]
+        ],
+        "takeaway": "Özel politika ve stok Linux arasındaki A/B, ayrı ve daha sonraki bir deneydir."
+      }
+    ]
+  },
+  {
+    "week": 6,
+    "title": "Zamanlama modelinin sınır denetimi",
+    "lead": "2.592 temel olgu, 9.216 C çağrısı ve yanlış genellemeleri çürüten dört küçük yürütüm izi",
+    "slides": [
+      {
+        "section": "Amaç",
+        "title": "Örnek seçmek yerine sonlu uzayı taradık",
+        "intro": "Beşinci haftanın karar doğrulaması bu hafta sınır denetimiyle tamamlandı.",
+        "source": "docs/hafta6/README.md",
+        "items": [
+          [
+            "Soru",
+            "Kısa iki-görev olgularında iş muhasebesi ve bekleme ilişkileri tutarlı mı? Bütçe, yaş eşiği ve yeniden seçime dair hangi kesin ifadeler yanlış?"
+          ],
+          [
+            "Kapsam",
+            "Tek CPU, tam sayı model adımları, iki görev sınıfı ve dört profil. Ev sahibi Linux yalnız yürütme ortamıdır."
+          ]
+        ],
+        "takeaway": "Sonuçlar tanımlı model evrenine aittir; gerçek Linux gecikmesi değildir.",
+        "visual": {
+          "type": "flow",
+          "title": "Çalışma planı",
+          "labels": [
+            "Uzayı tanımla",
+            "Bütün olguları yürüt",
+            "İzleri denetle",
+            "Küçük tanıkları çıkar"
+          ]
+        }
+      },
+      {
+        "section": "Tasarım",
+        "title": "18 görev tanımı, 324 sıralı çift",
+        "intro": "Bir görev; geliş, CPU talebi ve sınıftan oluşur. Kimlikler 1 ve 2 olarak sabittir.",
+        "source": "experiments/hafta6/2026-12-06-model/manifest.json",
+        "items": [
+          [
+            "Girdi alanı",
+            "Geliş 0–2, CPU talebi 1–3 model ms, sınıf etkileşimli veya arka plan. İki kimliğe aynı kayıt atanabilir."
+          ],
+          [
+            "Çarpım",
+            "18² çift × 4 profil × 2 politika = 2.592 temel olgu. Dört profil tüm olası ayarların çarpımı değildir."
+          ]
+        ],
+        "takeaway": "Eşzamanlı geliş ve aynı sınıf koşulları taramaya dahildir.",
+        "visual": {
+          "type": "flow",
+          "title": "Temel olgu hesabı",
+          "labels": [
+            "18 görev tanımı",
+            "324 sıralı çift",
+            "4 profil × 2 politika",
+            "2.592 temel olgu"
+          ]
+        }
+      },
+      {
+        "section": "Yöntem",
+        "title": "Hazır iş varsa model CPU'su boş kalmaz",
+        "intro": "İz doğrulayıcısı her adımda kalan toplam işi ve görev kredilerini yeniden kurar.",
+        "source": "scripts/run_week6_model.py",
+        "items": [
+          [
+            "İş zarfı",
+            "Ara ana kadar gelen CPU talebinden işlenen slotlar çıkarılır. Sonuç pozitifse slot dolu; sıfırsa boş olmalıdır."
+          ],
+          [
+            "Görev kredisi",
+            "Seçilen görev gelmiş ve kalan CPU talebi pozitif olmalıdır. İlk slot ve son slotun sağ sınırı, görev ölçülerini yeniden üretir."
+          ]
+        ],
+        "takeaway": "Özet gecikme değerleri tek başına doğruluk kanıtı kabul edilmedi.",
+        "visual": {
+          "type": "flow",
+          "title": "İş muhasebesi",
+          "labels": [
+            "Gelen talebi ekle",
+            "Kalan iş var mı?",
+            "Geçerli görevi seç",
+            "Krediyi düşür"
+          ]
+        }
+      },
+      {
+        "section": "Yöntem",
+        "title": "Girdi dönüşümleri sonucu denetler",
+        "intro": "İki koşunun birebir tekil sonucu değil, aralarında beklenen ilişki sınanır.",
+        "source": "docs/hafta6/teknik_rapor.md",
+        "items": [
+          [
+            "Satırları ters çevir",
+            "İş tanımları ve kimlikleri aynı kalır; karar izi ve görev özetleri değişmemelidir. Eşit gelişte kimlik kuralı korunur."
+          ],
+          [
+            "Tam pencere kadar kaydır",
+            "Başa W boş slot eklenir. Eski iz W kadar ötelenir, ilk yanıt ve bekleme değişmez. Rastgele faz kayması bu kuralın dışında."
+          ]
+        ],
+        "takeaway": "İlişkisel test aynı kusurun iki koşuda birden görünmesini tek başına yakalayamaz.",
+        "visual": {
+          "type": "matrix",
+          "title": "Beklenen ilişkiler",
+          "labels": [
+            "Ters sıra: karar aynı",
+            "+W: süre farkları aynı",
+            "RR: sabit dilimde seçim aynı"
+          ]
+        }
+      },
+      {
+        "section": "Bulgu",
+        "title": "9.216 çağrı, 2.592 temel olgu",
+        "intro": "Temel koşularla dönüşüm ve analitik denetimlerin paydaları ayrıdır.",
+        "source": "experiments/hafta6/2026-12-06-model/manifest.json",
+        "items": [
+          [
+            "Dağılım",
+            "2.592 temel, 5.184 sıra ve öteleme dönüşümü, 1.296 RR bağımsızlığı ve 144 tek-görev çağrısı."
+          ],
+          [
+            "RR ve tek görev",
+            "Sabit dilimli RR, pencere/bütçe/yaş parametrelerinden bağımsız seçim üretir. Tek iş geldiğinde kesintisiz çalışır ve beklemesi sıfırdır."
+          ]
+        ],
+        "takeaway": "Bu sayılar ayrı C yürütümleri; birbirinden bağımsız gerçek ölçüm tekrarı değil.",
+        "visual": {
+          "type": "bars",
+          "title": "C çağrılarının dağılımı",
+          "labels": [
+            "Temel",
+            "Dönüşümler",
+            "RR bağımsızlığı",
+            "Tek görev"
+          ],
+          "values": [
+            2592.0,
+            5184.0,
+            1296.0,
+            144.0
+          ],
+          "unit": "çağrı"
+        }
+      },
+      {
+        "section": "Tanık",
+        "title": "Sıfır bütçe yürütmeyi yasaklamaz",
+        "intro": "İki kısa etkileşimli görev t=0'da gelir; P1 alışılmış pencere hesabını kullanır.",
+        "source": "experiments/hafta6/2026-12-06-model/witnesses.json",
+        "items": [
+          [
+            "İz",
+            "İlk görev t=0'da bir slot çalışıp bütçeyi tüketir. Görev 2, sayaç sıfırken t=1'de yaşlandırma nedeniyle yine seçilir."
+          ],
+          [
+            "Kapsam",
+            "Bu tanıkta hazır arka plan da yoktur. Bütçe kullanım alanı olan bir tercih muhasebesidir, mutlak CPU kotası değildir."
+          ]
+        ],
+        "takeaway": "Bir olgudaki davranış tüm işlere sınırsız hizmet verilmesi anlamına gelmez.",
+        "visual": {
+          "type": "flow",
+          "title": "P1 tanığı, model zamanı",
+          "labels": [
+            "t=0: iki kısa iş gelir",
+            "İlk iş bütçeyi tüketir",
+            "t=1: ikinci iş çalışır"
+          ]
+        }
+      },
+      {
+        "section": "Tanık",
+        "title": "Yaş eşiği ilk yanıtın üst sınırı değildir",
+        "intro": "P3'te yaşlandırma eşiği 2, zaman dilimi 3 model ms'dir.",
+        "source": "experiments/hafta6/2026-12-06-model/witnesses.json",
+        "items": [
+          [
+            "İz",
+            "Aynı anda gelen iki arka plan işinden ilki 3 slot çalışır. İkinci iş t=2'de eşiğe ulaşır, ama ilk kez t=3'te seçilir."
+          ],
+          [
+            "Neden",
+            "Eşik yalnız yeni seçim anında değerlendirilir. Yürüyen dilim eşik aşıldığı anda kesilmez."
+          ]
+        ],
+        "takeaway": "İlk yanıt 3 model ms > 2 model ms; iddia doğrudan çürütüldü.",
+        "visual": {
+          "type": "bars",
+          "title": "Yaş eşiği ve ilk yanıt",
+          "labels": [
+            "Yaş eşiği",
+            "Görev 2 ilk yanıt"
+          ],
+          "values": [
+            2.0,
+            3.0
+          ],
+          "unit": "model ms"
+        }
+      },
+      {
+        "section": "Tanık",
+        "title": "Geliş ve pencere yenilemesi kesmeyi zorlamaz",
+        "intro": "İki ayrı P2 tanığı, olay ile yeniden seçimin aynı şey olmadığını gösterir.",
+        "source": "experiments/hafta6/2026-12-06-model/witnesses.json",
+        "items": [
+          [
+            "Yeni geliş",
+            "İlk iş t=0'da başlar. İkinci iş t=1'de gelir; ilk işin dilimi bitmediği için karar continue olur."
+          ],
+          [
+            "Pencere yenilemesi",
+            "Görev 2 t=2'de seçilir. t=3'te reset=1 görülür, fakat dispatched=0; mevcut çalışma sürer."
+          ]
+        ],
+        "takeaway": "Başka koşullarda bu olaylar yeniden seçime denk gelebilir; reddedilen ifade “her zaman”dır.",
+        "visual": {
+          "type": "matrix",
+          "title": "İki tetik tanığı",
+          "labels": [
+            "Geliş: t=1, continue",
+            "Yenileme: t=3, dispatched=0"
+          ]
+        }
+      },
+      {
+        "section": "Bulgu",
+        "title": "Dört genelleme için karşı örnek bulundu",
+        "intro": "Her sütunun paydası aynı 1.296 etkileşimli politika temel olgusudur.",
+        "source": "experiments/hafta6/2026-12-06-model/cases.csv",
+        "items": [
+          [
+            "Sayaçlar",
+            "Katı kota iddiası 388; yaş üst sınırı 30; anında geliş kesmesi 300; her yenilemede seçim 440 olguda çürütüldü."
+          ],
+          [
+            "Yorum",
+            "Aynı olgu birden fazla iddiayı çürütebilir. Sayılar birbirine eklenerek toplam hata veya olasılık elde edilemez."
+          ]
+        ],
+        "takeaway": "Tanıklar modelin kusurları değil, model hakkında yanlış çıkarımların sınırlarıdır.",
+        "visual": {
+          "type": "bars",
+          "title": "Yanlış önerme başına tanık",
+          "labels": [
+            "Katı kota",
+            "Yaş üst sınırı",
+            "Geliş kesmesi",
+            "Yenilemede seçim"
+          ],
+          "values": [
+            388.0,
+            30.0,
+            300.0,
+            440.0
+          ],
+          "unit": "olgu"
+        }
+      },
+      {
+        "section": "Doğrulama",
+        "title": "Yanlış izlerin reddi de sınandı",
+        "intro": "Yedi yeni Hafta 6 kontrolü, denetleyicinin geçersiz girdileri kabul etmemesini sınar.",
+        "source": "tests/test_week6_model.py",
+        "items": [
+          [
+            "Kontrollü bozulmalar",
+            "Hazır iş varken boş slot, yanlış bütçe, uydurulmuş gecikme ve yanlış pencere numarası ayrı ayrı reddedilir."
+          ],
+          [
+            "Tekrar",
+            "Arşivde 56 test geçti. Doğrulamalı yeniden koşuda olgu CSV'si ve tanıklar bayt düzeyinde eşleşti; zamanlı manifestin eşitliği aranmadı."
+          ]
+        ],
+        "takeaway": "Arşiv 9.216 tam izi saklamaz; özet, dört tam tanık ve yeniden koşma yolu bulunur."
+      },
+      {
+        "section": "Karar",
+        "title": "Çekirdeğe aktarılacak sözleşme netleşti",
+        "intro": "Seçim noktasındaki davranış, ispatlanmamış mutlak garantilerden ayrıldı.",
+        "source": "docs/hafta6/README.md",
+        "items": [
+          [
+            "Referans",
+            "İş muhasebesi, dolu CPU kuralı, yeniden seçim tetikleri ve istisnalar sonraki aşamada karşılaştırılabilir."
+          ],
+          [
+            "Sınır ve devam",
+            "I/O uyanması, CPU göçü, sonsuz geliş ve gerçek çekirdek zamanlaması modelde yoktur. Sonraki hafta genelleme farklı yük ailelerinde sınanır."
+          ]
+        ],
+        "takeaway": "Küçük model evreninde doğrulama, Linux performansı veya evrensel açlık garantisi değildir."
+      }
+    ]
+  },
+  {
+    "week": 7,
+    "title": "Görülmemiş yüklerde parametre ödünleşimi",
+    "lead": "Ayrılmış sınama ile ilk yanıt, toplam bekleme ve arka plan ilerlemesinin modeldeki karşılıklarını birlikte değerlendirme",
+    "slides": [
+      {
+        "section": "Araştırma",
+        "title": "Bir ölçütte kazanmak yeterli mi?",
+        "intro": "İP2’nin bu adımı, özel politikanın üç yeni yük ailesinde aynı zaman dilimli RR’ye göre davranışını inceliyor.",
+        "items": [
+          [
+            "Soru",
+            "Kısa iş daha erken CPU alırken daha sonra daha fazla bekliyor mu?"
+          ],
+          [
+            "Koruma ölçütü",
+            "Arka planın en uzun kesintisiz hazır beklemesi de ayrı izleniyor."
+          ]
+        ],
+        "takeaway": "Üç ölçüt birlikte değerlendirildi; model ms Linux gecikmesi değildir.",
+        "source": "docs/hafta7/README.md",
+        "visual": {
+          "type": "flow",
+          "title": "Deneyin karar akışı",
+          "labels": [
+            "Önceden sabitlenen girdiler",
+            "Aynı dilimli RR",
+            "Üç ölçüt",
+            "Kalibrasyon kararı"
+          ]
+        }
+      },
+      {
+        "section": "Yöntem",
+        "title": "Altı girdi neden ikiye ayrıldı?",
+        "intro": "Üç aile, bir kalibrasyon ve bir ayrılmış sınama girdisiyle temsil edildi.",
+        "items": [
+          [
+            "Düzensiz periyot",
+            "İki kümede de 24 kısa ve 4 uzun iş bulunuyor; gelişler ve talepler farklı."
+          ],
+          [
+            "Dalga ve değişen arka plan",
+            "Dalga sınaması 30 kısa / 4 uzun; değişen arka plan sınaması 28 kısa / 7 uzun iş içeriyor."
+          ]
+        ],
+        "takeaway": "Ayrılmış sınama seçim kuralına girmedi; bu, istatistiksel bağımsızlık kanıtı değildir.",
+        "source": "docs/hafta7/teknik_rapor.md",
+        "visual": {
+          "type": "matrix",
+          "title": "Girdi aileleri",
+          "labels": [
+            "Düzensiz periyot",
+            "Dalga geçişi",
+            "Değişen arka plan"
+          ]
+        }
+      },
+      {
+        "section": "Yöntem",
+        "title": "Her politika kendi RR karşılığıyla kıyaslandı",
+        "intro": "On bir özel ayar ve üç RR dilimi her girdide birer kez çalıştırıldı.",
+        "items": [
+          [
+            "Eşleme",
+            "q=2 ayarı RR2, q=4 ayarı RR4, q=8 ayarı RR8 ile karşılaştırıldı."
+          ],
+          [
+            "Seçim kapsamı",
+            "Aday kararı yalnız q=4 ayarlarıyla sınırlı. Dört ek birleşim bütün parametre uzayını taramıyor."
+          ]
+        ],
+        "takeaway": "84 koşu toplamı önceki haftaları içermez.",
+        "source": "experiments/hafta7/2026-12-06-model/manifest.json",
+        "visual": {
+          "type": "bars",
+          "title": "Koşu sayıları",
+          "labels": [
+            "Özel politika",
+            "RR referansı"
+          ],
+          "values": [
+            66,
+            18
+          ],
+          "unit": "koşu"
+        }
+      },
+      {
+        "section": "Yöntem",
+        "title": "İlk yanıt ve toplam bekleme farklıdır",
+        "intro": "Kısa görev ilk CPU erişiminden sonra yeniden kuyruğa girebilir.",
+        "items": [
+          [
+            "İlk yanıt P95",
+            "İlk CPU adımından geliş zamanı çıkarılır. Sıralı örneklerde tavan(0,95 × n) konumu alınır."
+          ],
+          [
+            "Toplam bekleme ve arka plan",
+            "Toplam bekleme bitiş eksi geliş eksi CPU talebidir. Arka plan ölçütü bir hazır kuyruk aralığının en uzun süresidir."
+          ]
+        ],
+        "takeaway": "Bu üçüncü ölçüt gerçek Linux işçisi işlem hacmi değildir.",
+        "source": "docs/hafta7/README.md",
+        "visual": {
+          "type": "flow",
+          "title": "Görev yaşam çizgisi",
+          "labels": [
+            "Geliş",
+            "İlk CPU erişimi",
+            "Yeniden hazır bekleme",
+            "Bitiş"
+          ]
+        }
+      },
+      {
+        "section": "Karar",
+        "title": "Üç eşik aynı anda uygulanır",
+        "intro": "Her fark, özel politika sonucu eksi aynı girdideki RR sonucudur.",
+        "items": [
+          [
+            "Kalibrasyon",
+            "Üç kalibrasyon girdisi üzerinde her ölçütün en kötü farkı ayrı alınır."
+          ],
+          [
+            "Kabul ve Pareto",
+            "Eşikler sırayla 0, 0 ve +2 model ms. Pareto listesi bir ayarın eşikleri geçtiğini göstermez."
+          ]
+        ],
+        "takeaway": "Aday çıkmazsa seçim kuralı kazanan ilan etmez.",
+        "source": "experiments/hafta7/2026-12-06-model/karar.json"
+      },
+      {
+        "section": "Bulgular",
+        "title": "Kalibrasyonda uygun aday çıkmadı",
+        "intro": "P4 toplam bekleme sınırını, P10 arka plan sınırını aştı.",
+        "items": [
+          [
+            "P4",
+            "En kötü ilk yanıt −1, toplam bekleme +3, arka plan hazır bekleme +2 model ms."
+          ],
+          [
+            "P10",
+            "İki kısa iş ölçütü iyileşti: −7 ve −2,458 model ms. Arka plan +7 model ms ile +2 sınırını aştı."
+          ]
+        ],
+        "takeaway": "Kısa iş kazanımı arka plan ihlalini telafi etmek için kullanılmadı.",
+        "source": "experiments/hafta7/2026-12-06-model/karar.json",
+        "visual": {
+          "type": "bars",
+          "title": "P10 ve arka plan eşiği",
+          "labels": [
+            "İzin verilen fark",
+            "P10 gözlenen fark"
+          ],
+          "values": [
+            2,
+            7
+          ],
+          "unit": "model ms"
+        }
+      },
+      {
+        "section": "Bulgular",
+        "title": "Dalga yükünde erken yanıtın bedeli var",
+        "intro": "Ayrılmış dalga girdisinde P0, RR4’e göre kısa işlerin ilk CPU erişimini hızlandırdı.",
+        "items": [
+          [
+            "İlk yanıt",
+            "P95, 53’ten 44 model ms’ye düştü."
+          ],
+          [
+            "Toplam bekleme",
+            "Ortalama 43,800’den 58,567 model ms’ye çıktı. İlk erişimden sonraki hazır bekleme bu ölçüte dahil."
+          ]
+        ],
+        "takeaway": "P0 bir referans ayarı; sınama sonucu geriye dönük aday seçmez.",
+        "source": "experiments/hafta7/2026-12-06-model/ozet.csv",
+        "visual": {
+          "type": "bars",
+          "title": "Dalga yükünde ilk yanıt P95",
+          "labels": [
+            "RR4",
+            "P0"
+          ],
+          "values": [
+            53,
+            44
+          ],
+          "unit": "model ms"
+        }
+      },
+      {
+        "section": "Bulgular",
+        "title": "İz, arka plan ihlalinin nerede oluştuğunu gösteriyor",
+        "intro": "Kalibrasyonun düzensiz periyot girdisinde P10 altında görev 4’ü takip ettik.",
+        "items": [
+          [
+            "Gözlem",
+            "Görev 4, t=111 ile t=142 arasında 31 model ms hazır bekledi. RR4’te gözlenen en uzun aralık 24 model ms idi."
+          ],
+          [
+            "Karar nedeni",
+            "Görev 4 seçildiğinde yaş 31 ve eşik 40’tı. Seçim yaşlandırma değil FIFO gerekçesiyle kaydedildi."
+          ]
+        ],
+        "takeaway": "Karşılaştırma görev başına en uzun aralığı kullanır; eş zamanlı iki kesit değildir.",
+        "source": "docs/hafta7/teknik_rapor.md"
+      },
+      {
+        "section": "Kanıt",
+        "title": "Bağımsız oynatım kararları denetliyor",
+        "intro": "84 özet satırı ile 168 ham görev ve iz CSV’si doğrulandı.",
+        "items": [
+          [
+            "Süre muhasebesi",
+            "C izindeki CPU adımları ve bütçe, girdi ve görev sonuçlarıyla eşlendi."
+          ],
+          [
+            "Bağımsız yürütme",
+            "Python hazır liste modeli karar nedenlerini tekrar çıkardı. Arşivde 54 otomatik test geçti."
+          ]
+        ],
+        "takeaway": "Arşiv doğrulaması çekirdek üzerinde test değildir.",
+        "source": "experiments/hafta7/2026-12-06-model/tests.txt"
+      },
+      {
+        "section": "Sonuç",
+        "title": "P0 referans, P10 karşı örnek olarak kalır",
+        "intro": "Doygun altı sentetik girdi, seyrek veya gerçek Linux yüklerini temsil etmiyor.",
+        "items": [
+          [
+            "Bilimsel karar",
+            "Aday yok. Aile başına tek kalibrasyon ve sınama girdisinden genelleme oranı hesaplanamaz."
+          ],
+          [
+            "Sonraki soru",
+            "Faz veya arka plan talebi değiştiğinde aynı avantajlar kalıyor mu?"
+          ]
+        ],
+        "takeaway": "Sonraki hafta parametre terfisi yerine duyarlılık sınaması yapılır.",
+        "source": "docs/hafta7/README.md"
+      }
+    ]
+  },
+  {
+    "week": 8,
+    "title": "Faz duyarlılığı ve yük baskısı",
+    "lead": "Üç model yük ailesinde pencere hizasının ve artan arka plan talebinin zamanlama kararlarına etkisi",
+    "slides": [
+      {
+        "section": "Araştırma",
+        "title": "Faz ve arka plan baskısı sonucu değiştiriyor mu?",
+        "intro": "İP2’nin kapanışında Hafta 7’nin ayrılmış üç girdisi, kontrollü dönüşümlerin başlangıç noktası oldu.",
+        "items": [
+          [
+            "Faz sorusu",
+            "Kısa işin zaman penceresiyle çakışması değiştiğinde önceki kazanım korunuyor mu?"
+          ],
+          [
+            "Yük sorusu",
+            "Uzun işlerin CPU talebi arttığında üç kabul sınırı birlikte kalıyor mu?"
+          ]
+        ],
+        "takeaway": "Bu çalışma modelden çekirdeğe geçiş için sınırları belirler.",
+        "source": "docs/hafta8/README.md",
+        "visual": {
+          "type": "flow",
+          "title": "Sınama akışı",
+          "labels": [
+            "Üç temel girdi",
+            "Faz ve baskı dönüşümü",
+            "RR4 eşlemesi",
+            "Gözlenen sınırlar"
+          ]
+        }
+      },
+      {
+        "section": "Yöntem",
+        "title": "Üç yük ailesi 30 stres hücresi oluşturdu",
+        "intro": "Her girdi için beş faz ve iki arka plan talep seviyesi kullanıldı.",
+        "items": [
+          [
+            "Faz",
+            "Kısa iş gelişlerine 0, 5, 10, 15 veya 19 model ms eklendi. Uzun iş gelişleri değişmedi."
+          ],
+          [
+            "Baskı",
+            "B100 özgün arka plan talebi. B150, her uzun işin talebini 1,5 ile çarpıp yukarı yuvarlıyor."
+          ]
+        ],
+        "takeaway": "Her hücrede RR4 ve dört P ayarı olmak üzere beş koşu var.",
+        "source": "experiments/hafta8/2026-12-06-model/manifest.json",
+        "visual": {
+          "type": "matrix",
+          "title": "Tasarım boyutları",
+          "labels": [
+            "3 girdi ailesi",
+            "5 kısa iş fazı",
+            "2 uzun iş talebi",
+            "5 zamanlayıcı ayarı"
+          ]
+        }
+      },
+      {
+        "section": "Yöntem",
+        "title": "Eşikler önceki haftayla aynı kaldı",
+        "intro": "Özel politika, aynı dönüşümü geçiren RR4 ile kıyaslandı. Dilim 4, pencere 20 model ms.",
+        "items": [
+          [
+            "Koruma",
+            "Kısa iş P95 ve ortalama toplam bekleme farkı en fazla 0; en uzun arka plan hazır bekleme farkı en fazla +2 model ms."
+          ],
+          [
+            "Ayarlarda fark",
+            "P0 bütçe/yaş 8/20, P4 12/20, P9 4/10, P10 12/40 model ms."
+          ]
+        ],
+        "takeaway": "Eşikler veri görüldükten sonra gevşetilmedi; Linux yüzde hedeflerinden farklıdır.",
+        "source": "docs/hafta8/teknik_rapor.md"
+      },
+      {
+        "section": "Doğrulama",
+        "title": "İki dönüşüm tanı kontrolü olarak kullanıldı",
+        "intro": "150 baskı koşusuna ek olarak 30 model kontrolü çalıştırıldı.",
+        "items": [
+          [
+            "T20",
+            "Tüm gelişlere +20 eklenince ilk 20 boş adım, sonra aynı göreli iz ve bir üst pencere indeksi beklendi."
+          ],
+          [
+            "TERS",
+            "CSV ters çevrildi; kimlikler korununca görev sonuçları ve karar izi aynı olmalıydı."
+          ]
+        ],
+        "takeaway": "30/30 kontrol başarılı; bu belirli dönüşümler için sonuçtur.",
+        "source": "experiments/hafta8/2026-12-06-model/kontroller.csv",
+        "visual": {
+          "type": "bars",
+          "title": "Deney kapsamı",
+          "labels": [
+            "Baskı koşuları",
+            "Değişmezlik kontrolleri"
+          ],
+          "values": [
+            150,
+            30
+          ],
+          "unit": "koşu"
+        }
+      },
+      {
+        "section": "Bulgular",
+        "title": "Hiçbir ayar 30 hücrenin tamamını geçmedi",
+        "intro": "Geçiş için üç eşik aynı hücrede birlikte sağlanmalıydı.",
+        "items": [
+          [
+            "P4",
+            "20/30 ile en yüksek sayıya ulaştı; yine de en kötü toplam bekleme +1,300 ve arka plan farkı +5 model ms."
+          ],
+          [
+            "Diğerleri",
+            "P0 10/30, P9 0/30, P10 15/30. Bu sayılar bağımsız rastgele örneklerden başarı olasılığı değildir."
+          ]
+        ],
+        "takeaway": "En çok hücreyi geçen ayar, genellenebilir kazanan sayılmadı.",
+        "source": "experiments/hafta8/2026-12-06-model/dayaniklilik.json",
+        "visual": {
+          "type": "bars",
+          "title": "Birlikte geçilen stres hücreleri",
+          "labels": [
+            "P0",
+            "P4",
+            "P9",
+            "P10"
+          ],
+          "values": [
+            10,
+            20,
+            0,
+            15
+          ],
+          "unit": "hücre"
+        }
+      },
+      {
+        "section": "Bulgular",
+        "title": "Talep sabitken faz arka plan sonucunu değiştirdi",
+        "intro": "Düzensiz periyot ailesinde B150 altında P4’ün faz 15 ve 19 koşulları karşılaştırıldı.",
+        "items": [
+          [
+            "Faz 15",
+            "RR4’e göre arka planın en uzun hazır bekleme farkı −1 model ms idi; +2 sınırı içinde kaldı."
+          ],
+          [
+            "Faz 19",
+            "Fark +3 model ms’ye çıktı ve sınır aşıldı. Her iki koşulda toplam talep ve son bitiş 389 model ms."
+          ]
+        ],
+        "takeaway": "Fark iş miktarından değil, geliş sırasının pencereyle çakışmasından kaynaklanıyor.",
+        "source": "experiments/hafta8/2026-12-06-model/ozet.csv",
+        "visual": {
+          "type": "flow",
+          "title": "P4, düzensiz periyot ve B150",
+          "labels": [
+            "Faz 15: −1 model ms",
+            "Aynı 389 model ms talep",
+            "Faz 19: +3 model ms"
+          ]
+        }
+      },
+      {
+        "section": "Bulgular",
+        "title": "Aynı fark, aynı mutlak gecikme değildir",
+        "intro": "Düzensiz periyot ve B150’de P10’un arka plan sonucu iki fazda +11 model ms idi.",
+        "items": [
+          [
+            "Faz 15",
+            "P10 34 model ms, karşılığı RR4 23 model ms."
+          ],
+          [
+            "Faz 19",
+            "P10 31 model ms, karşılığı RR4 20 model ms."
+          ]
+        ],
+        "takeaway": "Mutlak değerler ve eşlenmiş fark birlikte okunmalıdır.",
+        "source": "experiments/hafta8/2026-12-06-model/ozet.csv",
+        "visual": {
+          "type": "bars",
+          "title": "Arka planın en uzun hazır beklemesi",
+          "labels": [
+            "Faz 15 P10",
+            "Faz 15 RR4",
+            "Faz 19 P10",
+            "Faz 19 RR4"
+          ],
+          "values": [
+            34,
+            23,
+            31,
+            20
+          ],
+          "unit": "model ms"
+        }
+      },
+      {
+        "section": "Kanıt",
+        "title": "Ham izler kararın nasıl çıktığını gösteriyor",
+        "intro": "180 koşu, girdi/görev/iz olarak 540 CSV üretti.",
+        "items": [
+          [
+            "Denetim",
+            "CPU talebi, boş adımlar ve sıra kararları ham izden doğrulandı; bağımsız hazır liste yürütmesi kullanıldı."
+          ],
+          [
+            "Kayıt",
+            "Manifest girdi ve çıktı kimliklerini; denetim tablosu T20 ve TERS sonuçlarını saklıyor. Arşivde 66 otomatik test geçti."
+          ]
+        ],
+        "takeaway": "Özet tablosu yanlışsa sonuç, etiket veya izden yeniden türetilebilir.",
+        "source": "experiments/hafta8/2026-12-06-model/README.md"
+      },
+      {
+        "section": "Geçiş",
+        "title": "P0, geliştirme referansı olarak sabitlendi",
+        "intro": "Özel çekirdek prototipi için 4/20/8/20 ms parametreleri kayda alındı.",
+        "items": [
+          [
+            "Kapsam ve durum",
+            "Yalnız seçili işler katılacak; kuyruk, pencere ve karar olayları ayrı doğrulanacak."
+          ],
+          [
+            "Geri dönüş",
+            "Özel politikanın yüklenmesi, fiilî etkinliği ve kaldırma sonrası varsayılan davranış izole konukta doğrulanacak."
+          ]
+        ],
+        "takeaway": "G1–G8 bir kabul planı; tamamlanmış çekirdek sonuçları listesi değildir.",
+        "source": "docs/hafta8/gecis_sozlesmesi.md",
+        "visual": {
+          "type": "flow",
+          "title": "İP3 kanıt zinciri",
+          "labels": [
+            "Kapsam",
+            "Karar izi",
+            "İş ilerlemesi",
+            "Varsayılana dönüş"
+          ]
+        }
+      },
+      {
+        "section": "Sonuç",
+        "title": "İP2, sınırları göstererek kapandı",
+        "intro": "Olumlu tekil koşular genel bir parametre kazananı üretmedi.",
+        "items": [
+          [
+            "Geçerlilik",
+            "Üç sabit girdi, iki yük baskısı ve beş faz sınandı. Gerçek I/O, çok çekirdek ve duvar zamanı yok."
+          ],
+          [
+            "Sıradaki kanıt",
+            "İP3, güvenli konukta P0 işlevselliğini sınar. Kontrollü Linux performans karşılaştırması ayrı aşamadır."
+          ]
+        ],
+        "takeaway": "Bu haftadan çekirdeğe sonuç değil, referans ve test sözleşmesi aktarıldı.",
+        "source": "docs/hafta8/README.md"
+      }
+    ]
+  },
+  {
+    "week": 9,
+    "title": "İlk işlevsel sched_ext prototipi",
+    "lead": "Özgün P0 politikasının izole Linux konuğunda yüklenmesi, kapsamı ve normal geri dönüşü",
+    "slides": [
+      {
+        "section": "Araştırma",
+        "title": "Bu kez yüklenen politika projeye ait",
+        "intro": "Hafta 4’te Linux’un değiştirilmemiş scx_simple örneği kullanılmıştı. Hafta 9’da kernel_cpu_p0 ilk kez çalıştırıldı.",
+        "items": [
+          [
+            "Soru",
+            "Özel politika bağlanabiliyor mu ve yalnız açıkça katılan işler üzerinde mi etkili?"
+          ],
+          [
+            "Normal ayrılma",
+            "Yaşayan katılımcının aynı PID ile varsayılan yürütmede ilerlemesi bekleniyor."
+          ]
+        ],
+        "takeaway": "İP3’ün ilk işlevsel prototipi; performans karşılaştırması değil.",
+        "source": "docs/hafta9/README.md",
+        "visual": {
+          "type": "flow",
+          "title": "Modelden işlevsel kanıta",
+          "labels": [
+            "C referans kararı",
+            "P0 eBPF kodu",
+            "İzole QEMU konuğu",
+            "Normal geri dönüş"
+          ]
+        }
+      },
+      {
+        "section": "Ortam",
+        "title": "Deney ana sistemden ayrıldı",
+        "intro": "QEMU 10.0.13, Q35, tek vCPU, 4096 MiB ve tek iş parçacıklı TCG kullanıldı.",
+        "items": [
+          [
+            "Çekirdek",
+            "Ubuntu 7.0.0-14-generic; BTF ve sched_ext desteği kaydedildi. Konuk geçici BusyBox initramfs ile açıldı."
+          ],
+          [
+            "Sınırlar",
+            "Konukta ağ, kalıcı disk veya ana sistem dizini paylaşımı yoktu. Yükleyici beklenen misafir koşulları yoksa başlamadı."
+          ]
+        ],
+        "takeaway": "Ana sisteme özel zamanlayıcı bağlanmadı.",
+        "source": "experiments/hafta9/2026-12-06-guest/inputs.json",
+        "visual": {
+          "type": "matrix",
+          "title": "İzole konuk bileşenleri",
+          "labels": [
+            "QEMU / TCG",
+            "Ubuntu çekirdeği",
+            "Tek vCPU",
+            "Geçici initramfs"
+          ]
+        }
+      },
+      {
+        "section": "Mimari",
+        "title": "Katılım ve sınıflandırma iki ayrı adımdır",
+        "intro": "Kısmi geçiş etkin; yalnız SCHED_EXT isteyen işler özel politikaya girer.",
+        "items": [
+          [
+            "İki sıra",
+            "Katılanlarda nice ≤ 0 etkileşimli, nice > 0 arka plan. İki FIFO sevk kuyruğu kullanılır."
+          ],
+          [
+            "Zaman bilgisi",
+            "Görev başı BPF depolaması kuyruğa giriş ve çalışmaya başlama zamanını tutar. Nice değerinden otomatik iş türü keşfi yapılmaz."
+          ]
+        ],
+        "takeaway": "SCHED_OTHER işinin kapsam dışı kalması deneyde ayrıca gözlendi.",
+        "source": "src/hafta9/kcpu_p0.bpf.c",
+        "visual": {
+          "type": "flow",
+          "title": "Görev yönlendirme",
+          "labels": [
+            "Açık SCHED_EXT katılımı",
+            "Nice sınıfı",
+            "İki FIFO sırası",
+            "CPU’ya sevk"
+          ]
+        }
+      },
+      {
+        "section": "Algoritma",
+        "title": "Yaşlandırma tercih bütçesinden önce gelir",
+        "intro": "Dilim 4 ms, pencere 20 ms, tercih bütçesi 8 ms, yaş eşiği 20 ms.",
+        "items": [
+          [
+            "Tek ve çift sıra",
+            "Tek sıra varsa o sıra ilerler. İki sıra varken yaş eşiğine ulaşılmışsa en uzun bekleyen sıra başı seçilir."
+          ],
+          [
+            "Bütçe kararı",
+            "Yaşlandırma yoksa bütçe kaldığında etkileşimli, tükendiğinde arka plan seçilir; eşit yaştaki bağ etkileşimli lehine çözülür."
+          ]
+        ],
+        "takeaway": "Kararlar yalnız sevk noktasında verilir; sert bekleme garantisi yoktur.",
+        "source": "src/hafta9/p0_contract.h",
+        "visual": {
+          "type": "flow",
+          "title": "Seçim önceliği",
+          "labels": [
+            "Tek hazır sınıf",
+            "En uzun bekleyen yaşlı baş",
+            "Bütçe varsa kısa iş",
+            "Aksi halde arka plan"
+          ]
+        }
+      },
+      {
+        "section": "Algoritma",
+        "title": "Çekirdek zamanlaması modelin birebir kopyası değil",
+        "intro": "Monoton saat, 20 ms pencereyi ve gözlenen çalışma aralığını tanımlıyor.",
+        "items": [
+          [
+            "Muhasebe",
+            "Etkileşimli işin çalışma aralığından yalnız son noktanın bulunduğu pencereyle kesişim yazılır. Pencere değişince sayaç sıfırlanır."
+          ],
+          [
+            "Uygulama farkı",
+            "4 ms istenen dilimdir. Modelin bütçe tükendiği anda dilimi kesmesi çekirdek prototipinde uygulanmadı."
+          ]
+        ],
+        "takeaway": "charged_ns, gerçek süreç CPU muhasebesi veya hız kazanımı olarak okunmamalıdır.",
+        "source": "docs/hafta9/teknik_rapor.md"
+      },
+      {
+        "section": "Yöntem",
+        "title": "Bir döngüde üç farklı kanıt toplandı",
+        "intro": "İki temiz açılışta aynı girdi karmaları kullanıldı. Her açılış üç döngü içerdi.",
+        "items": [
+          [
+            "Özel kapsam",
+            "Politika kimliği ve etkinleşme sırası kaydedildi; üç kısa katılımcının ve sıradan işin sonucu doğrulandı."
+          ],
+          [
+            "Geri dönüş",
+            "Bir gözlemci ilk parçayı özel sınıfta bitirdi. Normal ayrılmadan sonra aynı PID ikinci parçayı tamamladı."
+          ]
+        ],
+        "takeaway": "Talep edilen policy değeri farklı, fiilî ext.enabled durumu farklı kanıtlardır.",
+        "source": "docs/hafta9/teknik_rapor.md",
+        "visual": {
+          "type": "flow",
+          "title": "Döngü protokolü",
+          "labels": [
+            "Kapalı başlangıç",
+            "P0 bağlanır",
+            "Katılımcı işi",
+            "Normal ayrılma",
+            "Aynı PID ilerler"
+          ]
+        }
+      },
+      {
+        "section": "Bulgular",
+        "title": "İki açılışta altı normal geri dönüş doğrulandı",
+        "intro": "A ve B açılışlarının her birinde 3/3 döngü geçti.",
+        "items": [
+          [
+            "İş tamamlanması",
+            "Her döngüde üç kısa katılımcı 16 milyon adım tamamladı: toplam 18 iş."
+          ],
+          [
+            "Fiilî geri dönüş",
+            "Altı gözlemcide ext.enabled 1’den 0’a geçti; aynı PID ve bağımsız hesaplanan kontrol toplamları doğrulandı."
+          ]
+        ],
+        "takeaway": "18 kısa işin tamamlanması, gecikme veya throughput avantajı değildir.",
+        "source": "experiments/hafta9/2026-12-06-guest/summary.json",
+        "visual": {
+          "type": "bars",
+          "title": "Başarılı normal geri dönüşler",
+          "labels": [
+            "A açılışı",
+            "B açılışı"
+          ],
+          "values": [
+            3,
+            3
+          ],
+          "unit": "döngü"
+        }
+      },
+      {
+        "section": "Bulgular",
+        "title": "Karar sayaçları mekanizmayı görünür kıldı",
+        "intro": "A1’de etkileşimli tercih 6, bütçeyle arka plan 1, yaşlandırmayla arka plan 1 kez kaydedildi.",
+        "items": [
+          [
+            "Gözlenen sınır",
+            "Bazı döngülerde iki sıra arasında bu kararlar görünmedi; iki sınıfın eşzamanlı hazır kalması garanti edilmedi."
+          ],
+          [
+            "Yorum",
+            "Sayaç bir karar nedenini gösterir. Bir nedenin görülmemesi, kodun onu desteklemediği veya kabul kapsamının tamamlandığı anlamına gelmez."
+          ]
+        ],
+        "takeaway": "Canlı çekirdek kapsamı ile saf C sözleşme kapsamı ayrı tutuldu.",
+        "source": "docs/hafta9/teknik_rapor.md",
+        "visual": {
+          "type": "bars",
+          "title": "A1 karar nedenleri",
+          "labels": [
+            "Kısa iş tercihi",
+            "Arka plan bütçe",
+            "Arka plan yaşlandırma"
+          ],
+          "values": [
+            6,
+            1,
+            1
+          ],
+          "unit": "karar"
+        }
+      },
+      {
+        "section": "Kanıt",
+        "title": "Yürütmeye ek olarak arşiv de denetlendi",
+        "intro": "Birleşik Hafta 9 arşivinde 70 otomatik test geçti.",
+        "items": [
+          [
+            "Saf C sözleşmesi",
+            "13 assertion, iki sınıflı seçimi ve pencere kesişimini sınadı."
+          ],
+          [
+            "Arşiv denetimi",
+            "Bozuk PID, kontrol toplamı, sınıf, etkinlik ve hash kayıtlarını reddeden kontroller var. make week9-verify politika yüklemez."
+          ]
+        ],
+        "takeaway": "70 yazılım testi, 25 canlı çekirdek senaryosu hedefiyle aynı şey değildir.",
+        "source": "experiments/hafta9/2026-12-06-guest/tests.txt"
+      },
+      {
+        "section": "Sonuç",
+        "title": "Normal ayrılma hazır, arıza kapsamı açık",
+        "intro": "Kanıt tek Ubuntu çekirdeği ve tek vCPU’lu TCG konuğuyla sınırlı.",
+        "items": [
+          [
+            "Ölçülmeyenler",
+            "Çok çekirdek, göç, I/O, arıza kurtarma ve gecikme farkı doğrulanmadı."
+          ],
+          [
+            "Sonraki adım",
+            "Normal kapanmanın dışına çıkıp yükleyicinin zorunlu kaybından sonra süreç ilerlemesini ve yeniden bağlamayı sınamak."
+          ]
+        ],
+        "takeaway": "İşlevsel pilot tamamlandı; 25 senaryoluk İP3 hedefi kapanmadı.",
+        "source": "docs/hafta9/README.md"
+      }
+    ]
+  },
+  {
+    "week": 10,
+    "title": "Yükleyici kaybı ve güvenli geri dönüş",
+    "lead": "SIGTERM ve SIGKILL sonrası zamanlama durumunun, aynı PID ile ilerlemenin ve yeniden bağlanmanın doğrulanması",
+    "slides": [
+      {
+        "section": "Araştırma",
+        "title": "Yükleyici kaybolduğunda işler ilerler mi?",
+        "intro": "Hafta 9 normal ayrılmayı göstermişti. Yeni soru, yükleyici temiz kapanma yoluna girmeden sonlanırsa ne olduğudur.",
+        "items": [
+          [
+            "Hipotez",
+            "Sabitlenmemiş son BPF bağlantı tanıtıcısı kapanırsa özel politika ayrılır ve yaşayan süreç varsayılan yürütmede devam eder."
+          ],
+          [
+            "İkinci soru",
+            "Konuk yeniden başlatılmadan yeni bir yükleyici politikayı tekrar bağlayabilir mi?"
+          ]
+        ],
+        "takeaway": "Araştırılan arıza yükleyicinin sonlanmasıdır; çekirdek çökmesi değil.",
+        "source": "docs/hafta10/README.md",
+        "visual": {
+          "type": "flow",
+          "title": "İşlevsel hipotez",
+          "labels": [
+            "Etkin P0",
+            "Yükleyici sonlanır",
+            "Varsayılan yürütme",
+            "Yeni yükleyici bağlanır"
+          ]
+        }
+      },
+      {
+        "section": "Ortam",
+        "title": "Politika sabit, kapanma senaryosu yeni",
+        "intro": "Hafta 9’daki P0 karar kodu, yükleyici ve C iş yükü değişmedi.",
+        "items": [
+          [
+            "Konuk",
+            "QEMU/TCG ve tek vCPU, 4096 MiB, Ubuntu 7.0.0-14-generic ve geçici BusyBox initramfs."
+          ],
+          [
+            "Deney kontrolü",
+            "İki açılışta çekirdek, initramfs, BTF ve ikili kimlikleri eşleşti. Sinyal yalnız konuk koşucusunun yükleyici PID’sine verildi."
+          ]
+        ],
+        "takeaway": "Gözlenen fark yeni protokolün sonucudur; yeni algoritma kazanımı iddiası yoktur.",
+        "source": "experiments/hafta10/2026-12-06-recovery/inputs.json"
+      },
+      {
+        "section": "Yöntem",
+        "title": "Her açılışta aynı dört aşama uygulandı",
+        "intro": "İki temiz açılışta önceden belirtilen TERM, KILL, KILL, TERM sırası tekrarlandı.",
+        "items": [
+          [
+            "SIGTERM",
+            "Normal çıkışta durum 0 ve kapanış telemetrisi beklenir."
+          ],
+          [
+            "SIGKILL",
+            "Zorunlu çıkışta bu kabukta durum 137 ve kontrollü kapanış telemetrisi yok. Sondaki TERM yeniden bağlanma sonrası temiz yolu tekrar sınar."
+          ]
+        ],
+        "takeaway": "137 yükleyicinin kabuk çıkış durumudur; çekirdek hata kodu değildir.",
+        "source": "docs/hafta10/teknik_rapor.md",
+        "visual": {
+          "type": "flow",
+          "title": "A ve B açılışlarında uygulanan sıra",
+          "labels": [
+            "1. SIGTERM",
+            "2. SIGKILL",
+            "3. SIGKILL",
+            "4. SIGTERM"
+          ]
+        }
+      },
+      {
+        "section": "Yöntem",
+        "title": "Ayrılma ve süreç ilerlemesi birlikte doğrulandı",
+        "intro": "Ayrılma için seri çekirdek kaydı, disabled durumu ve sabit enable_seq birlikte arandı.",
+        "items": [
+          [
+            "İlk parça",
+            "Gözlemci ext.enabled=1 iken işi tamamladı; PID ve kontrol toplamı kaydedildi."
+          ],
+          [
+            "İkinci parça",
+            "Aynı PID, policy=7 isteğini korurken ext.enabled=0 ile doğru ikinci sonuç üretti. Sıradan süreç de tekrar tamamlandı."
+          ]
+        ],
+        "takeaway": "Tek bir bayrak veya tek bir çıktı geri dönüşü tanımlamak için yeterli değildir.",
+        "source": "docs/hafta10/teknik_rapor.md",
+        "visual": {
+          "type": "flow",
+          "title": "Aynı süreçte kanıt zinciri",
+          "labels": [
+            "PID ve ilk kontrol toplamı",
+            "Çekirdek ayrılma kaydı",
+            "Aynı PID ve ikinci sonuç",
+            "Sıradan iş tamamlandı"
+          ]
+        }
+      },
+      {
+        "section": "Bulgular",
+        "title": "Sekiz döngünün tamamında aynı PID devam etti",
+        "intro": "A ve B açılışlarının her biri dört doğrulanmış geri dönüş üretti.",
+        "items": [
+          [
+            "Kapanışlar",
+            "Toplam 4 SIGTERM ve 4 SIGKILL yaşandı; 8/8 gözlemci ikinci parçayı tamamladı."
+          ],
+          [
+            "Kısa işler",
+            "Her döngüdeki üç ayrı katılımcı toplam 24/24 iş üretti. Bunlar sekiz gözlemciye dahil değildir."
+          ]
+        ],
+        "takeaway": "Yeniden bağlama ve kısa iş sayıları ayrı paydalara sahiptir.",
+        "source": "experiments/hafta10/2026-12-06-recovery/summary.json",
+        "visual": {
+          "type": "bars",
+          "title": "Döngülerin kapanış türü",
+          "labels": [
+            "Normal kapanış",
+            "Zorunlu kapanış"
+          ],
+          "values": [
+            4,
+            4
+          ],
+          "unit": "döngü"
+        }
+      },
+      {
+        "section": "Bulgular",
+        "title": "Dört zorunlu kapanışın ardından yeniden bağlandı",
+        "intro": "Her SIGKILL’den sonraki planlı denemede yeni yükleyici başarıyla bağlandı.",
+        "items": [
+          [
+            "Nasıl oldu?",
+            "Yeni yükleyiciyi koşucu başlattı; Linux’un eski süreci otomatik yeniden başlattığı gösterilmedi."
+          ],
+          [
+            "Sıra kanıtı",
+            "Her açılışta enable_seq 0’dan 4’e ilerledi; her ayrılma anında değişmedi."
+          ]
+        ],
+        "takeaway": "4/4 yeniden bağlanma, bu iki deney sırasının sayımıdır; olasılık tahmini değildir.",
+        "source": "experiments/hafta10/2026-12-06-recovery/summary.json",
+        "visual": {
+          "type": "bars",
+          "title": "KILL sonrası başarılı yeniden bağlanmalar",
+          "labels": [
+            "A açılışı",
+            "B açılışı"
+          ],
+          "values": [
+            2,
+            2
+          ],
+          "unit": "bağlanma"
+        }
+      },
+      {
+        "section": "Kanıt",
+        "title": "Zorunlu yolda telemetri yokluğu beklenen sonuçtu",
+        "intro": "SIGKILL normal kapanış kodunu çalıştırmadı; çekirdek yine de bağlantıyı ayırdığını kaydetti.",
+        "items": [
+          [
+            "Normal yol",
+            "Yükleyici kapanış telemetrisi üretti, bağlantıyı açıkça bıraktı."
+          ],
+          [
+            "Zorunlu yol",
+            "Eksik sayaçlar sıfır kabul edilmedi. Ayrılma ve ilerleme için çekirdek kaydı, fiilî üyelik, PID ve kontrol toplamı kullanıldı."
+          ]
+        ],
+        "takeaway": "Bu düzenek, bağlantıyı başka bir süreç tutuyorsa aynı sonucu garanti etmez.",
+        "source": "experiments/hafta10/2026-12-06-recovery/boot-a.log",
+        "visual": {
+          "type": "matrix",
+          "title": "Kapanışta ve sonrasında kanıt",
+          "labels": [
+            "TERM: telemetri var",
+            "KILL: telemetri yok",
+            "İkisinde de çekirdek ayrılma kaydı",
+            "İkisinde de aynı PID sürüyor"
+          ]
+        }
+      },
+      {
+        "section": "Kanıt",
+        "title": "Arşiv denetleyicisi bozuk kanıtı reddediyor",
+        "intro": "Manifestin SHA-256 değerleri, olay sırası ve deterministik iş çıktıları tekrar denetlendi.",
+        "items": [
+          [
+            "Yedi yeni yöntem",
+            "Bir arşiv doğrulama ve altı olumsuz kayıt testi eklendi; örnekler yanlış PID, yanlış çıkış kodu ve bozuk iş çıktısı."
+          ],
+          [
+            "82 test",
+            "82/82 birleşik otomatik test geçti. Olumsuz kontroller günlük kopyalarını değiştirir; canlı çekirdek hata enjeksiyonu değildir."
+          ]
+        ],
+        "takeaway": "make week10-verify geçmiş deneyin kaydını denetler; yeni konuk başlatmaz.",
+        "source": "tests/test_week10_recovery.py"
+      },
+      {
+        "section": "Sınırlar",
+        "title": "Geri dönüş doğrulandı, kesinti süresi ölçülmedi",
+        "intro": "Gözlemci yükleyici sonlandığında sinyal bekliyordu; o anda CPU üzerinde çalışmıyordu.",
+        "items": [
+          [
+            "Açık arıza senaryoları",
+            "Donmuş yükleyici, watchdog, sabitlenmiş bağlantı, konuk çökmesi ve birden çok CPU bu deneyde yok."
+          ],
+          [
+            "Performans",
+            "Açılış UTC damgaları kayıt sırasını gösterir; kesinti süresini veya yeniden bağlama gecikmesini ölçmez."
+          ]
+        ],
+        "takeaway": "Sekiz döngüden genel bir hata toleransı veya hız kazanımı çıkarılmaz.",
+        "source": "docs/hafta10/README.md"
+      },
+      {
+        "section": "Sonuç",
+        "title": "Öncelik işlevsel matrisi tamamlamak",
+        "intro": "Bu hafta ayrı kapanış yollarında geri dönüş zincirinin nasıl doğrulanacağını gösterdi.",
+        "items": [
+          [
+            "İP3’ün kalan işi",
+            "Donma ve gözlemci yaşam döngüsü ayrı sınanmalı; 25 senaryoluk kabul hedefi henüz kapanmadı."
+          ],
+          [
+            "Sonraki deney",
+            "İşlevsel kapsam yeterli olunca aynı konuk ve yükte Linux ile P0, uyanma P95 ve arka plan ilerlemesi birlikte ölçülerek karşılaştırılacak."
+          ]
+        ],
+        "takeaway": "Sunulabilir sonuç: iki açılış, sekiz aynı-PID geri dönüşü, dört yeniden bağlanma.",
+        "source": "docs/hafta10/README.md",
+        "visual": {
+          "type": "flow",
+          "title": "Sonraki araştırma sırası",
+          "labels": [
+            "İşlevsel senaryolar",
+            "Aynı kurulum ve yük",
+            "Eşlenmiş Linux–P0 ölçümü",
+            "Sınırlı yorum"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "week": 11,
+    "title": "Yükleyici duraklatıldığında çekirdek ilerlemesi",
+    "lead": "Özel politika, bağlantıyı açan kullanıcı alanı süreci geçici olarak durduğunda ne yapıyor?",
+    "slides": [
+      {
+        "section": "Soru",
+        "title": "Duraklatma ile kapanma farklı olaylar",
+        "intro": "Hafta 10 sonlandırmayı sınadı; bu hafta süreç canlı fakat askıda tutuldu.",
+        "items": [
+          [
+            "Beklenti",
+            "Bağlantıyı tutan yükleyici ölmediği için çekirdek politikası etkin kalabilir."
+          ],
+          [
+            "Ölçüt",
+            "Gözlem yalnız sysfs durumuyla değil, gerçek sınıfa üye işlerin bitişi ve doğrulanmış çıktılarıyla yapılır."
+          ]
+        ],
+        "takeaway": "Süreç yaşam döngüsü ve çekirdek davranışı ayrı doğrulanır.",
+        "source": "docs/hafta11/README.md",
+        "visual": {
+          "type": "flow",
+          "title": "Ayrıştırılan olaylar",
+          "labels": [
+            "Yükleyiciyi duraklat",
+            "Özel sınıfı gözle",
+            "İş çıktısını doğrula"
+          ]
+        }
+      },
+      {
+        "section": "Ortam",
+        "title": "Konuk ana makineden yalıtıldı",
+        "intro": "Aynı P0 politikası, Ubuntu 7.0.0-14-generic ve QEMU/TCG.",
+        "items": [
+          [
+            "Sınır",
+            "Q35, tek vCPU, 4096 MiB; konuğa ağ, disk veya host dizini bağlanmadı."
+          ],
+          [
+            "Temiz başlangıç",
+            "Her açılışta `enable_seq=0` ve kapalı politika beklenir. Her deneme baştan doğrulanır."
+          ]
+        ],
+        "takeaway": "Ana sistemin zamanlayıcısına müdahale edilmedi.",
+        "source": "docs/hafta11/README.md",
+        "visual": {
+          "type": "matrix",
+          "title": "Deneyi tanımlayan bileşenler",
+          "labels": [
+            "QEMU/Q35",
+            "Tek vCPU",
+            "BusyBox initramfs",
+            "Değişmemiş P0"
+          ]
+        }
+      },
+      {
+        "section": "Deney",
+        "title": "Kontrol ve duraklatma aynı konukta",
+        "intro": "Her başlangıçta önce CONTROL, ardından PAUSE çalıştırıldı.",
+        "items": [
+          [
+            "Kontrol",
+            "İşler, aktif ve duraklatılmamış yükleyiciyle ilerler."
+          ],
+          [
+            "Duraklatma",
+            "PAUSE kolunda SIGSTOP gönderildi; işlerin öncesinde ve sonrasında görev durumu T okundu."
+          ]
+        ],
+        "takeaway": "Sıra sabit: çalışma performansı için rastgeleleştirilmiş A/B değildir.",
+        "source": "docs/hafta11/README.md",
+        "visual": {
+          "type": "flow",
+          "title": "Her açılışın akışı",
+          "labels": [
+            "Temiz açılış",
+            "Sinyalsiz CONTROL",
+            "SIGSTOP ile PAUSE",
+            "SIGCONT ve temiz çıkış"
+          ]
+        }
+      },
+      {
+        "section": "Gözlem",
+        "title": "İş bitişi sınıf üyeliğiyle birlikte okundu",
+        "intro": "Aynı yük altında sıradan iş ile açıkça katılan işler ayrı sınandı.",
+        "items": [
+          [
+            "Sıradan iş",
+            "SCHED_OTHER isteyen, özel sınıf dışında kalır; çıktısı ayrıca denetlenir."
+          ],
+          [
+            "Özel iş",
+            "Üç katılımcının istenen ve fiilî sınıfı ile deterministik iş kontrol toplamı doğrulanır."
+          ]
+        ],
+        "takeaway": "Bir işin bitmesi tek başına özel zamanlama üyesi olduğunu göstermez.",
+        "source": "docs/hafta11/README.md",
+        "visual": {
+          "type": "matrix",
+          "title": "Her döngüde gereken kanıt",
+          "labels": [
+            "Özel politika adı",
+            "Fiilî sınıf",
+            "Doğru iş çıktısı",
+            "Sinyal sırası"
+          ]
+        }
+      },
+      {
+        "section": "Bulgular",
+        "title": "Her iki duraklatma denemesinde işler bitti",
+        "intro": "İki temiz konuk açılışında toplam dört döngü tamamlandı.",
+        "items": [
+          [
+            "Katılımcı işler",
+            "Toplam 12 kısa özel iş; bunların altısı yükleyici T durumundayken tamamlandı."
+          ],
+          [
+            "Kontrol kolları",
+            "İki sinyalsiz kontrol aynı görev ilerlemesini gösterdi."
+          ]
+        ],
+        "takeaway": "Kısa, sonlu deney yükünde duraklatma iş ilerlemesini durdurmadı.",
+        "source": "experiments/hafta11/2026-12-13-pause/summary.json",
+        "visual": {
+          "type": "bars",
+          "title": "Tamamlanan kontrol döngüleri",
+          "unit": "döngü",
+          "labels": [
+            "CONTROL",
+            "PAUSE"
+          ],
+          "values": [
+            2,
+            2
+          ]
+        }
+      },
+      {
+        "section": "Devam",
+        "title": "SIGCONT yeni bir bağlantı açmadı",
+        "intro": "İki PAUSE kolunda yükleyicinin PID’si ve enable_seq değeri korundu.",
+        "items": [
+          [
+            "Süreç kanıtı",
+            "SIGCONT sonrası yükleyicinin T durumunda olmaması, aynı sürecin devamını gösterir."
+          ],
+          [
+            "Çekirdek kanıtı",
+            "Aynı politika adı ve değişmeyen sıra, yeni bir BPF bağlanması olmadığını gösterir."
+          ]
+        ],
+        "takeaway": "Bu gözlem, SIGKILL sonrasındaki yeniden bağlanmadan farklıdır.",
+        "source": "experiments/hafta11/2026-12-13-pause/summary.json",
+        "visual": {
+          "type": "flow",
+          "title": "Sürdürme kanıtı",
+          "labels": [
+            "Aynı yükleyici PID",
+            "T durumu kalktı",
+            "Aynı enable_seq"
+          ]
+        }
+      },
+      {
+        "section": "Ayrılma",
+        "title": "Dört gözlemci aynı PID ile devam etti",
+        "intro": "Temiz kapanma, kısa duraklatma deneyinden sonra ayrı adım olarak tetiklendi.",
+        "items": [
+          [
+            "Kayıt",
+            "SIGTERM, politikanın ayrılması ve sysfs disabled durumu birlikte görüldü."
+          ],
+          [
+            "İlerleme",
+            "Gözlemci PID’si özel üyelik olmadan ikinci işi doğru tamamladı."
+          ]
+        ],
+        "takeaway": "Geri dönüş var; kesinti süresi ölçülmedi.",
+        "source": "experiments/hafta11/2026-12-13-pause/summary.json",
+        "visual": {
+          "type": "bars",
+          "title": "Doğrulanan gözlemler",
+          "unit": "olay",
+          "labels": [
+            "Aynı yükleyiciyle devam",
+            "Aynı gözlemcide geri dönüş"
+          ],
+          "values": [
+            2,
+            4
+          ]
+        }
+      },
+      {
+        "section": "Yeniden üretim",
+        "title": "Ham seri iz komutla doğrulanabilir",
+        "intro": "Canlı koşu ayrı bir laboratuvarla, arşiv denetimi normal Python ile yürütülür.",
+        "items": [
+          [
+            "Çalıştırma",
+            "make week11-live LAB=… OUT=… yeni bir çıktı dizininde iki temiz açılış üretir."
+          ],
+          [
+            "Açık sınır",
+            "Watchdog, host çökmesi, pinlenmiş bağlantı, çok çekirdek ve toparlanma gecikmesi bu deneye dâhil değil."
+          ]
+        ],
+        "takeaway": "Hafta 11 işlevsel kapsama katkıdır; performans sonucu değildir.",
+        "source": "docs/hafta11/README.md"
+      }
+    ]
+  },
+  {
+    "week": 12,
+    "title": "P0 karar sözleşmesinin sınır denetimi",
+    "lead": "Prototipin kullandığı C başlığının eşik ve pencere davranışları, bağımsız beklenen sonuçla karşılaştırıldı.",
+    "slides": [
+      {
+        "section": "Soru",
+        "title": "P0 yardımcıları sınırda tutarlı mı?",
+        "intro": "Derlenen bileşen, çekirdek prototipinin kullandığı gerçek p0_contract.h dosyasıdır.",
+        "items": [
+          [
+            "Uygulama",
+            "İnce bir C uyarlayıcı, yardımcıları GCC ile kullanıcı alanı kitaplığına aktarır."
+          ],
+          [
+            "Beklenen değer",
+            "Bağımsız denetleyici seçimi, neden kodunu, kesişimi ve bütçeyi ayrı hesaplar."
+          ]
+        ],
+        "takeaway": "Taşınabilir başlık testi, canlı BPF kancası testi sayılmaz.",
+        "source": "docs/hafta12/README.md",
+        "visual": {
+          "type": "flow",
+          "title": "Uçtan uca denetim",
+          "labels": [
+            "Sınır girdisi",
+            "Derlenmiş C başlığı",
+            "Bağımsız beklenti",
+            "Sonuç ve neden karşılaştırması"
+          ]
+        }
+      },
+      {
+        "section": "Seçim",
+        "title": "İki hazır baş için öncelik kararı",
+        "intro": "Yaş eşiği ve bütçe, kuyrukların boş ya da dolu olmasına göre farklı sonuçlar üretir.",
+        "items": [
+          [
+            "Yaşlandırma",
+            "İki baş varsa eşiğe ulaşmış en yaşlı görev; eşitlikte etkileşimli baş."
+          ],
+          [
+            "Tek baş veya boş sıra",
+            "Tek hazır sınıf, kalan bütçe sıfır olsa da seçilebilir. Boş seçim neden alanını değiştirmemelidir."
+          ]
+        ],
+        "takeaway": "Görev seçimi kadar seçimin gerekçesi de denetlenir.",
+        "source": "docs/hafta12/README.md",
+        "visual": {
+          "type": "matrix",
+          "title": "Seçim kapsamı",
+          "labels": [
+            "Boş sıra",
+            "Tek hazır sınıf",
+            "Tam yaş eşiği",
+            "Eşit yaş"
+          ]
+        }
+      },
+      {
+        "section": "Muhasebe",
+        "title": "Bütçe sıfırın altına inmez",
+        "intro": "P0’da tercih bütçesi 8 ms; nümerik sınır değerleri ns olarak sınandı.",
+        "items": [
+          [
+            "Doyurma",
+            "Harcanan bütçeyi aştığında kalan tercih sıfırdır."
+          ],
+          [
+            "Uç değerler",
+            "B−1, B, B+1 ve UINT64_MAX çevresi girdi olarak denendi."
+          ]
+        ],
+        "takeaway": "Yardımcıdaki doyurma, canlı callback birikiminde taşma olmadığını kanıtlamaz.",
+        "source": "docs/hafta12/README.md",
+        "visual": {
+          "type": "flow",
+          "title": "Sınır çevresindeki girdiler",
+          "labels": [
+            "B − 1 ns",
+            "B",
+            "B + 1 ns",
+            "64 bit uç değer"
+          ]
+        }
+      },
+      {
+        "section": "Pencere",
+        "title": "Tam sınırda duruş yeni pencereye yazılmaz",
+        "intro": "Başlama ve bitişten yalnız duruşun bulunduğu pencereyle kesişim döner.",
+        "items": [
+          [
+            "Örnek",
+            "[19.999.990, 20.000.000) ns eski pencerededir; yeni pencereye katkı 0 ns."
+          ],
+          [
+            "Geçersiz aralık",
+            "Boş veya ters aralık da 0 döner. Bu, toplam geçmiş CPU zamanından farklı bir ölçüdür."
+          ]
+        ],
+        "takeaway": "Tam sınır, bir nanosaniyelik hatayı görünür kılar.",
+        "source": "docs/hafta12/README.md",
+        "visual": {
+          "type": "matrix",
+          "title": "Kesişim senaryoları",
+          "labels": [
+            "Pencere öncesi",
+            "Sınırda bitiş",
+            "Pencereyi aşma",
+            "Boş / ters aralık"
+          ]
+        }
+      },
+      {
+        "section": "Bulgular",
+        "title": "1.632 karşılaştırmanın tamamı eşleşti",
+        "intro": "Bir satır bir doğrulama vakasıdır; fonksiyon çağrısı veya çekirdek senaryosu değildir.",
+        "items": [
+          [
+            "Karar denetimi",
+            "900 seçim/neden ve 9 kalan bütçe satırı karşılaştırıldı."
+          ],
+          [
+            "Kesişim denetimi",
+            "576 giriş/çıkış ve 147 pencereye hizalı öteleme kontrolü gerçekleştirildi."
+          ]
+        ],
+        "takeaway": "Ayrı kontrol ailelerinin toplamı 1.632 karşılaştırmadır.",
+        "source": "experiments/hafta12/2026-12-13-local/summary.json",
+        "visual": {
+          "type": "bars",
+          "title": "Doğrulanmış satırlar",
+          "unit": "satır",
+          "labels": [
+            "Seçim ve neden",
+            "Pencere kesişimi",
+            "Öteleme",
+            "Kalan bütçe"
+          ],
+          "values": [
+            900,
+            576,
+            147,
+            9
+          ]
+        }
+      },
+      {
+        "section": "Falsifikasyon",
+        "title": "Sekiz kasıtlı hata derlenip yakalandı",
+        "intro": "Geçici başlık kopyaları değiştirilir; gerçek politika koduna dokunulmaz.",
+        "items": [
+          [
+            "Bozulmalar",
+            "Tam eşik davranışı, eşit yaş, doyurma, boş/tek baş ve pencere kenarı gibi farklı kurallar bozuldu."
+          ],
+          [
+            "Kabul şartı",
+            "Saptama sayılması için mutant derlenmeli ve denetleyici somut farklı çıktı göstermelidir."
+          ]
+        ],
+        "takeaway": "8/8 saptama, bu seçilmiş hata ailesi için duyarlılık kanıtıdır.",
+        "source": "docs/hafta12/README.md",
+        "visual": {
+          "type": "bars",
+          "title": "Derlenebilen ve saptanan değişiklikler",
+          "unit": "mutant",
+          "labels": [
+            "Derlendi",
+            "Saptandı"
+          ],
+          "values": [
+            8,
+            8
+          ]
+        }
+      },
+      {
+        "section": "Kanıt",
+        "title": "Ham tablo gözleneni ve bekleneni birlikte saklar",
+        "intro": "Yeniden üretimde karşılaştırma satırları arşivle bayt düzeyinde doğrulanır.",
+        "items": [
+          [
+            "Sonuç tablosu",
+            "Girdi, beklenen, gerçek değer ve başarı ayrı sütunlar olarak korunur."
+          ],
+          [
+            "Mutasyon kaydı",
+            "Her bozulma için ilk ayrışan girdi ve ayrışan satır sayısı saklanır."
+          ]
+        ],
+        "takeaway": "Kullanıcı alanı testini yerel derleyiciyle yeniden çalıştırmak yeterlidir.",
+        "source": "docs/hafta12/README.md",
+        "visual": {
+          "type": "flow",
+          "title": "Doğrulama zinciri",
+          "labels": [
+            "Gerçek başlık",
+            "Yerel derleme",
+            "Ham karşılaştırma",
+            "Karma ve yeniden oynatma"
+          ]
+        }
+      },
+      {
+        "section": "Sonuç",
+        "title": "G3–G5’in taşınabilir sınırları doğrulandı",
+        "intro": "Pencere, bütçe ve sınıf seçiminin saf C tarafı daha güçlü biçimde sınandı.",
+        "items": [
+          [
+            "Aidiyet",
+            "Geçen kontroller, gerçek DSQ sırası veya callback zamanlamasına taşınamaz."
+          ],
+          [
+            "Sonraki adım",
+            "Model ve yardımcıyı aynı gözlenebilir olaylarla karşılaştır, farklı davranışların tanıklarını çıkar."
+          ]
+        ],
+        "takeaway": "make week12-contract yeni bir sonuç dizini üretir.",
+        "source": "docs/hafta12/README.md"
+      }
+    ]
+  },
+  {
+    "week": 13,
+    "title": "Model ile prototip arasındaki karşı örnekler",
+    "lead": "Referans modelin zamanı ve P0 yardımcılarının karar anı nerede ayrışıyor?",
+    "slides": [
+      {
+        "section": "Amaç",
+        "title": "Aynı politika adı eşdeğerlik garantisi vermez",
+        "intro": "C modeli ve derlenmiş P0 C başlığı aynı araştırma sorusuna farklı soyutlamalarla yaklaşır.",
+        "items": [
+          [
+            "Model",
+            "Her 1 ms adımda görev ve bütçe kararları gözlenir."
+          ],
+          [
+            "Yardımcı",
+            "Hazır kuyruk başları ve duruş olayları dışarıdan verilen girdi olarak değerlendirilir."
+          ]
+        ],
+        "takeaway": "Hafta 13 iki yerel bileşeni karşılaştırır, çekirdek kancası yürütmez.",
+        "source": "docs/hafta13/README.md",
+        "visual": {
+          "type": "flow",
+          "title": "İki farklı yürütüm",
+          "labels": [
+            "Görev CSV’si ve C izlemesi",
+            "P0 başlığına olay girdisi",
+            "Uyum / karşı örnek"
+          ]
+        }
+      },
+      {
+        "section": "Yöntem",
+        "title": "Her tanık ham izlerle eşleşiyor",
+        "intro": "İş CSV’si, adım izi ve görev özeti birlikte saklanır.",
+        "items": [
+          [
+            "Tutarlılık",
+            "Modelin toplam CPU talebini koruduğu ve varıştan önce göreve hizmet vermediği kontrol edilir."
+          ],
+          [
+            "Karşılaştırma",
+            "Beklenen fark kümesi ve beş uyum örneği yeniden koşuda aynı sonuçla doğrulanır."
+          ]
+        ],
+        "takeaway": "İzlerin varlığı, modelden çekirdeğe doğrudan çıkarım yapma izni vermez.",
+        "source": "docs/hafta13/README.md",
+        "visual": {
+          "type": "matrix",
+          "title": "Arşiv öğeleri",
+          "labels": [
+            "Girdi CSV",
+            "Adım izi",
+            "Görev özeti",
+            "Yeniden oynatma"
+          ]
+        }
+      },
+      {
+        "section": "Bulgular",
+        "title": "Dokuz koşulda dört ayrışma saptandı",
+        "intro": "Üç ailenin her birinde üç amaçlı senaryo vardır.",
+        "items": [
+          [
+            "Uyum",
+            "Beş koşulda modelden beklenen seçim ile yardımcı çıktı uyuştu."
+          ],
+          [
+            "Ayrışma",
+            "Biri yeniden seçim, biri eşit yaş, ikisi pencere hesabıyla ilgili."
+          ]
+        ],
+        "takeaway": "4/9, gerçek Linux olaylarının görülme sıklığı değildir.",
+        "source": "docs/hafta13/README.md",
+        "visual": {
+          "type": "bars",
+          "title": "Amaçlı tanıklar",
+          "unit": "tanık",
+          "labels": [
+            "Uyum",
+            "Ayrışma"
+          ],
+          "values": [
+            5,
+            4
+          ]
+        }
+      },
+      {
+        "section": "G6",
+        "title": "Dilim ortasında geliş karar noktası yaratabilir",
+        "intro": "Modelde P0 bütçesi sıfırken arka plan t=9’da hazır olur.",
+        "items": [
+          [
+            "Model izi",
+            "Model, sürmekte olan dilimi yeniden değerlendirip arka plana geçer."
+          ],
+          [
+            "Yardımcı tanığı",
+            "Aynı anda dispatch/stop verilmezse yordam çağrılmaz. Bu, senaryonun varsayımıdır."
+          ]
+        ],
+        "takeaway": "Canlı Linux’un o anda kesip kesmeyeceği henüz gösterilmedi.",
+        "source": "docs/hafta13/README.md",
+        "visual": {
+          "type": "flow",
+          "title": "Örnek zaman çizgisi",
+          "labels": [
+            "t=0: kısa iş başlar",
+            "t=8: bütçe sıfır",
+            "t=9: uzun iş hazır",
+            "Karar anı ayrışır"
+          ]
+        }
+      },
+      {
+        "section": "G2 / G5",
+        "title": "Eşit yaşta farklı bağ kuralları var",
+        "intro": "İki iş 31 model ms beklediğinde seçim sırası eşitliğe kalır.",
+        "items": [
+          [
+            "Referans model",
+            "Önceki biletli arka plan işini seçer."
+          ],
+          [
+            "P0 başlığı",
+            "Eşit yaşta etkileşimli başı seçer; gerçekten daha yaşlı arka plan varsa öncelik ona geçer."
+          ]
+        ],
+        "takeaway": "Bağ kuralı farkını canlı DSQ sırasındaki farkla karıştırma.",
+        "source": "docs/hafta13/README.md",
+        "visual": {
+          "type": "matrix",
+          "title": "Eşit yaş örneği",
+          "labels": [
+            "Arka plan: 31 model ms",
+            "Etkileşimli: 31 model ms",
+            "Model: önceki bilet",
+            "Yardımcı: etkileşimli"
+          ]
+        }
+      },
+      {
+        "section": "G3 / G4",
+        "title": "Geçmiş harcama ile aktif pencere ayrıdır",
+        "intro": "Pencere sınırını geçen bir dilimde iki ölçü aynı değeri taşımayabilir.",
+        "items": [
+          [
+            "Örnek [18, 22)",
+            "Model ilk pencereye 2, ikinciye 2 model ms işler."
+          ],
+          [
+            "Aynı duruş girdisi",
+            "P0 yardımcısı yalnız duruş anının ait olduğu penceredeki 2 ms kesişimi döndürür."
+          ]
+        ],
+        "takeaway": "Bütün geçmiş tüketimle aktif tercih bütçesi ayrı adlandırılmalıdır.",
+        "source": "docs/hafta13/README.md",
+        "visual": {
+          "type": "bars",
+          "title": "Örnek harcama",
+          "unit": "model/temsilî ms",
+          "labels": [
+            "Model toplamı",
+            "Yardımcı, son pencere"
+          ],
+          "values": [
+            4,
+            2
+          ]
+        }
+      },
+      {
+        "section": "Kanıt",
+        "title": "G1–G8 tablosu kanıt seviyelerini ayırır",
+        "intro": "25 satırlık envanterin tamamı bu hafta canlı çalıştırılmış değildir.",
+        "items": [
+          [
+            "Katmanlar",
+            "Tarihsel konuk, taşınabilir sözleşme ve yerel karşılaştırma ayrı sınıflanır."
+          ],
+          [
+            "Eksik koşullar",
+            "Henüz çalıştırılmamış satırlar açık bırakılır; varsayım veya arşiv kanıtı canlı sonuç yerine geçmez."
+          ]
+        ],
+        "takeaway": "Hafta 14’ün 25 hücreli gerçek konuk deneyi bu envanterin bire bir tekrarı değildir.",
+        "source": "docs/hafta13/kabul-matrisi.csv",
+        "visual": {
+          "type": "matrix",
+          "title": "Matrisin kanıt tipleri",
+          "labels": [
+            "Tarihsel konuk",
+            "Taşınabilir sözleşme",
+            "Yerel karşılaştırma",
+            "Çalıştırılmadı"
+          ]
+        }
+      },
+      {
+        "section": "Sonuç",
+        "title": "Model ve prototip farkları ölçüm tasarımını belirler",
+        "intro": "Sonuçlar yeniden üretilebilir ve hangi davranışın nerede gözlenebildiğini gösterir.",
+        "items": [
+          [
+            "Uygulama",
+            "make week13-crosswalk gerçek C modelini ve yardımcı çağrılarını yeniden koşar."
+          ],
+          [
+            "Açık araştırma",
+            "Canlı kanca sırası, duvar ve CPU saati ile süreç sonrasında kuyruk üyeliği ayrıca ölçülmeli."
+          ]
+        ],
+        "takeaway": "Karar sözleşmesi açıklanır; eşdeğerlik iddiasında bulunulmaz.",
+        "source": "docs/hafta13/README.md"
+      }
+    ]
+  },
+  {
+    "week": 14,
+    "title": "Çekirdekte işlevsel kabul ve kanıt denetimi",
+    "lead": "Tarihsel arşivler ayrı doğrulandı; gerçek konukta 25 profil–aşama hücresi tekrarlandı.",
+    "slides": [
+      {
+        "section": "Amaç",
+        "title": "Arşiv kanıtı ve yeni yürütüm ayrı tutuldu",
+        "intro": "Kapsamı büyütmeyen bir arşiv kapısı ve yeni bir QEMU işlev matrisi tasarlandı.",
+        "items": [
+          [
+            "Arşiv",
+            "Hafta 9 ve 10 seri kayıtları kendi doğrulayıcılarıyla yeniden hesaplanır."
+          ],
+          [
+            "Canlı matris",
+            "Aynı politikayla beş nice profili, beş yaşam döngüsü aşamasında çalıştırılır."
+          ]
+        ],
+        "takeaway": "Yeni bir politikaya değil, gözlenebilir kabul kanıtına odaklanıldı.",
+        "source": "docs/hafta14/README.md",
+        "visual": {
+          "type": "flow",
+          "title": "İki kanıt yolu",
+          "labels": [
+            "Tarihsel arşiv doğrulaması",
+            "Canlı QEMU hücreleri",
+            "Ayrı sonuç ve sınır"
+          ]
+        }
+      },
+      {
+        "section": "Denetim",
+        "title": "Karma eşleşmesi iddiayı büyütmez",
+        "intro": "Karma, kayıtların bütünlüğünü doğrular; çalıştırma veya imza yerine geçmez.",
+        "items": [
+          [
+            "Kabul edilen",
+            "Arşiv/işlevsel isteği ham iz, kaynak ve iş sonucu eşleşince kabul edilir."
+          ],
+          [
+            "Reddedilen",
+            "Arşivden performans veya genel kabul iddiası 78; bozuk kanıt 65 ile reddedilir."
+          ]
+        ],
+        "takeaway": "Kayıt bütünlüğü ile deneyin ispatladığı şey farklı katmanlar.",
+        "source": "docs/hafta14/README.md",
+        "visual": {
+          "type": "matrix",
+          "title": "Denetimin kararları",
+          "labels": [
+            "Arşiv işlevsel: 0",
+            "Genel kabul: 78",
+            "Performans: 78",
+            "Bozuk kayıt: 65"
+          ]
+        }
+      },
+      {
+        "section": "Tasarım",
+        "title": "Beş profil ve beş aşama çaprazlandı",
+        "intro": "Nice sınırlarını kapsamak için −5, 0, +1, +5 ve +19 seçildi.",
+        "items": [
+          [
+            "Sınıf sınırı",
+            "0 ve +1, P0’ın nice tabanlı ayırdığı iki tarafı doğrudan örnekler."
+          ],
+          [
+            "Tekrar",
+            "İkinci soğuk açılış, aynı 25 hücreyi ve aynı girdi kimliklerini yeniden kullanır."
+          ]
+        ],
+        "takeaway": "İki tekrar, hücre sayısını 50’ye çıkarmaz; 25 hücre, 50 gözlem vardır.",
+        "source": "docs/hafta14/README.md",
+        "visual": {
+          "type": "matrix",
+          "title": "Deney uzayı",
+          "labels": [
+            "5 nice profili",
+            "5 yaşam döngüsü aşaması",
+            "25 özgün hücre",
+            "2 temiz açılış"
+          ]
+        }
+      },
+      {
+        "section": "Mimari",
+        "title": "İstenen sınıf ile fiilî üyelik ayrıldı",
+        "intro": "SCHED_EXT isteği, özel BPF politikası yüklenmeden fiilî üyelik anlamına gelmez.",
+        "items": [
+          [
+            "Yüklemeden önce",
+            "SCHED_OTHER ve SCHED_EXT isteği ayrı sınandı; ikisi de özel üyelikte değildi."
+          ],
+          [
+            "Bağlı ve ayrılmış",
+            "Politika bağlıyken yalnız açıkça katılan üyeydi. Ayrılma sonrası yeni SCHED_EXT isteği tekrar varsayılana düştü."
+          ]
+        ],
+        "takeaway": "Sysfs durumu ve süreç üyeliği birlikte okunmadan sonuç çıkarılmaz.",
+        "source": "docs/hafta14/README.md",
+        "visual": {
+          "type": "flow",
+          "title": "Durum akışı",
+          "labels": [
+            "Önce kapalı",
+            "Kısmi politika aktif",
+            "Temiz ayrılma",
+            "Varsayılan sınıf"
+          ]
+        }
+      },
+      {
+        "section": "Kabul",
+        "title": "Her hücre doğru iş çıktısı üretmeli",
+        "intro": "Durum ve sınıf kaydı tek başına yeterli değildir.",
+        "items": [
+          [
+            "İş doğruluğu",
+            "Her süreç 1.000.000 adım tamamlar; bağımsız hesap özet değeriyle karşılaştırır."
+          ],
+          [
+            "Güvenli kapsam",
+            "Konuk işareti, Q35 ve tek vCPU yoksa sonda ana sistemde yükü başlatmadan reddeder."
+          ]
+        ],
+        "takeaway": "Çıktı, süreç politikası, nice ve fiilî üyelik birlikte kontrol edildi.",
+        "source": "docs/hafta14/README.md",
+        "visual": {
+          "type": "matrix",
+          "title": "Bir vaka için gerekli kanıt",
+          "labels": [
+            "Nice ve sınıf",
+            "Önce/sonra üyelik",
+            "İş kontrol toplamı",
+            "Aşama ve sıra"
+          ]
+        }
+      },
+      {
+        "section": "Bulgular",
+        "title": "25 farklı hücrenin tamamı geçti",
+        "intro": "Birinci ve ikinci konuk açılışı aynı işlevsel sonucu verdi.",
+        "items": [
+          [
+            "Sayım",
+            "Her açılışta 25/25; iki açılış toplamı 50 gözlem."
+          ],
+          [
+            "Geçerlilik",
+            "Bu, proje önerisindeki 25 kontrol hücresi hedefini tek vCPU kapsamıyla karşılar."
+          ]
+        ],
+        "takeaway": "Genel çekirdek güvencesi veya tüm G1–G8 koşullarının kapanışı değildir.",
+        "source": "experiments/hafta14/2026-12-13-guest-matrix/summary.json",
+        "visual": {
+          "type": "bars",
+          "title": "Doğrulanan hücre sayısı",
+          "unit": "hücre",
+          "labels": [
+            "İlk açılış",
+            "İkinci açılış"
+          ],
+          "values": [
+            25,
+            25
+          ]
+        }
+      },
+      {
+        "section": "Geri dönüş",
+        "title": "Yeni süreçte varsayılana dönüş doğrulandı",
+        "intro": "Ayrılma kaydı ve enable_seq değişimi, P0 yaşam döngüsüyle karşılaştırıldı.",
+        "items": [
+          [
+            "Bu deney",
+            "Ayrılma sonrası açılan yeni SCHED_EXT istekli işler özel sınıf dışında tamamlandı."
+          ],
+          [
+            "İlgili farklı kanıt",
+            "Mevcut gözlemci PID’sinin korunması Hafta 10 ve 11’de ayrı sınandı."
+          ]
+        ],
+        "takeaway": "İki deney birbirini tamamlar ama aynı iddia için birbirinin yerine geçmez.",
+        "source": "docs/hafta14/README.md",
+        "visual": {
+          "type": "flow",
+          "title": "Ayrılma kanıtı",
+          "labels": [
+            "SIGTERM",
+            "Çekirdek ayrılma kaydı",
+            "Özel sınıf kapalı",
+            "Yeni iş tamamlandı"
+          ]
+        }
+      },
+      {
+        "section": "Sonuç",
+        "title": "Performans artık ayrı bir pilot sorusu",
+        "intro": "İşlevsel matris geçti; gecikme ve arka plan üretimi için eşlenmiş pilot gerekir.",
+        "items": [
+          [
+            "Tekrar",
+            "make week14-live LAB=… OUT=… gerçek misafir matrisini yeniden üretir."
+          ],
+          [
+            "Sınırlar",
+            "SMP, watchdog, üretim yükleri ve canlı pencere muhasebesi bu matrisin dışında."
+          ]
+        ],
+        "takeaway": "İşlevselliğin geçmesi, hızın artacağını garanti etmez.",
+        "source": "docs/hafta14/README.md"
+      }
+    ]
+  },
+  {
+    "week": 15,
+    "title": "Eşlenmiş ölçüm ve ilk Linux A/B pilotu",
+    "lead": "Önce stok Linux oynaklığı ölçüldü; sonra aynı QEMU konuğunda varsayılan zamanlama ile P0 karşılaştırıldı.",
+    "slides": [
+      {
+        "section": "Amaç",
+        "title": "İki farklı pilot iki ayrı soruyu yanıtlıyor",
+        "intro": "A/A düzeneğin oynaklığını, A/B bu tek konuk profilindeki yönü gösterir.",
+        "items": [
+          [
+            "Stok A/A",
+            "Konteynerde iki kol da varsayılan Linux; etiketler yalnız sırayı dengeler."
+          ],
+          [
+            "Konuk A/B",
+            "Tek vCPU’lu QEMU’da A varsayılan, B doğrulanmış özel P0 üyeliğidir."
+          ]
+        ],
+        "takeaway": "Toplamlar ve etkiler ayrı raporlanır; ham veriler birleştirilmedi.",
+        "source": "docs/hafta15/README.md",
+        "visual": {
+          "type": "flow",
+          "title": "Hazırlık sırası",
+          "labels": [
+            "Stok A/A tekrarı",
+            "İşlevsel P0 kapsamı",
+            "Aynı konukta A/B",
+            "Ana deney tasarımı"
+          ]
+        }
+      },
+      {
+        "section": "A/A",
+        "title": "Aynı zamanlayıcıda bile gecikme oynuyor",
+        "intro": "İki ayrı stok serinin her birinde 16 düzen dengeli çift çalıştırıldı.",
+        "items": [
+          [
+            "İstek muhasebesi",
+            "Toplam 6.400 istek sunuldu; 6.386 tamamlandı, 14 kaçtı ve yarım kalan olmadı."
+          ],
+          [
+            "Oynaklık",
+            "Mutlak göreli uyanma P95 farkı P90’da serilere göre %37,9 ve %32,4."
+          ]
+        ],
+        "takeaway": "Konteyner oynaklığını QEMU’daki politika etkisinden çıkaramayız.",
+        "source": "docs/hafta15/README.md",
+        "visual": {
+          "type": "bars",
+          "title": "Stok A/A: göreli uyanma farkı P90",
+          "unit": "%",
+          "labels": [
+            "İlk seri",
+            "Ayrı tekrar"
+          ],
+          "values": [
+            37.9,
+            32.4
+          ]
+        }
+      },
+      {
+        "section": "A/B yöntemi",
+        "title": "Her çiftte aynı çekirdek ve aynı iş yükü",
+        "intro": "İki temiz açılışta aynı AB–BA–BA–AB sırası; toplam sekiz eşlenmiş çift.",
+        "items": [
+          [
+            "İstek düzeni",
+            "600 ms pencere, 20 ms periyot ve kol başına 30 kısa iş; iki sürekli arka plan işçisi."
+          ],
+          [
+            "Kapsam kanıtı",
+            "Nice 0 ve +5; A’da özel üyelik yok, B’de katılımcılar pencere başı ve sonunda fiilen üye."
+          ]
+        ],
+        "takeaway": "P0 her B kolunun sonunda temiz biçimde ayrıldı.",
+        "source": "docs/hafta15/README.md",
+        "visual": {
+          "type": "flow",
+          "title": "Her açılıştaki dört çift",
+          "labels": [
+            "AB",
+            "BA",
+            "BA",
+            "AB"
+          ]
+        }
+      },
+      {
+        "section": "Ölçütler",
+        "title": "Gecikme ile iş ilerlemesi birlikte okunur",
+        "intro": "Birincil ölçüt planlanan geliş ile işin başlatılması arasındaki süre.",
+        "items": [
+          [
+            "Uyanma P95",
+            "Başlayan işlerin sıralı dağılımında en yakın sıra seçilir; kayıp ve yarım iş ayrıca sayılır."
+          ],
+          [
+            "Arka plan",
+            "Yalnız pencere içinde biten iş birimleri ve işçi başına sonuç kaydedilir; CPU zamanı diye sunulmaz."
+          ]
+        ],
+        "takeaway": "Karşılaştırma medyanının hangi paydadan geldiği açık tutulur.",
+        "source": "docs/hafta15/README.md",
+        "visual": {
+          "type": "matrix",
+          "title": "Kol başına kayıt",
+          "labels": [
+            "Uyanma P95",
+            "Tamamlandı",
+            "Kaçan / yarım kalan",
+            "Arka plan birimi"
+          ]
+        }
+      },
+      {
+        "section": "A/B Bulgusu",
+        "title": "Bu pilotta P0 daha yüksek uyanma P95 verdi",
+        "intro": "Kol başına koşu P95’lerinin medyanı, varsayılanda 0,939 ms ve P0’da 4,743 ms.",
+        "items": [
+          [
+            "Eşlenmiş fark",
+            "B−A medyanı +3,714 ms; sekiz çiftin tamamında yön P0 aleyhine."
+          ],
+          [
+            "Kayıp denetimi",
+            "Her iki kolda 240/240 tamamlandı; kayıp veya yarım iş gözlenmedi."
+          ]
+        ],
+        "takeaway": "Bu tek profilin olumsuz pilot sonucu, bütün iş yüklerine genellenmez.",
+        "source": "experiments/hafta15/2026-12-13-guest/summary.json",
+        "visual": {
+          "type": "bars",
+          "title": "Kolların koşu P95 medyanı",
+          "unit": "ms",
+          "labels": [
+            "Varsayılan Linux",
+            "P0"
+          ],
+          "values": [
+            0.939,
+            4.743
+          ]
+        }
+      },
+      {
+        "section": "A/B Bulgusu",
+        "title": "Arka plan toplamı yakın kaldı",
+        "intro": "Toplam tamamlanan iş birimleri A’da 140.687, B’de 140.308.",
+        "items": [
+          [
+            "Çift farkı",
+            "Eşlenmiş yüzde fark medyanı −%0,072. Tekil çiftler iki yöne de değişti."
+          ],
+          [
+            "Yorum",
+            "Yakın arka plan toplamı, ön planın uyanma gecikmesindeki kötüleşmeyi ortadan kaldırmaz."
+          ]
+        ],
+        "takeaway": "İki ölçüt birlikte raporlanır; tek eşik başarı değildir.",
+        "source": "experiments/hafta15/2026-12-13-guest/summary.json",
+        "visual": {
+          "type": "bars",
+          "title": "Sekiz eşlenmiş çiftte arka plan iş birimleri",
+          "unit": "birim",
+          "labels": [
+            "Varsayılan Linux",
+            "P0"
+          ],
+          "values": [
+            140687,
+            140308
+          ]
+        }
+      },
+      {
+        "section": "Tekrar",
+        "title": "Ham kayıtlar sayı ve sınıf hatalarına karşı denetlenir",
+        "intro": "Canlı seri dosyaları çift sırasını, üyeliği, iş sayısını ve zaman sınırlarını taşır.",
+        "items": [
+          [
+            "Bağımsız doğrulama",
+            "Yanlış politika, eksik iş, yeniden kullanılan aynı günlük veya bozuk checksum reddedilir."
+          ],
+          [
+            "Çalıştırma",
+            "make week15-live izole misafiri; make week15-stock-pilot yalnız stok ölçümünü çalıştırır."
+          ]
+        ],
+        "takeaway": "Arşiv doğrulayıcısı yeni misafir başlatmadan da sonuçları yeniden hesaplar.",
+        "source": "docs/hafta15/README.md",
+        "visual": {
+          "type": "flow",
+          "title": "Kanıt zinciri",
+          "labels": [
+            "Kilitlenen protokol",
+            "Ham seri kayıt",
+            "İş ve üye denetimi",
+            "Eşlenmiş karşılaştırma"
+          ]
+        }
+      },
+      {
+        "section": "Sonuç",
+        "title": "Ana karşılaştırma daha geniş örneklem gerektiriyor",
+        "intro": "Bu çalışma İP4’e ilk veri sağlar ama ana deneyin yerine geçmez.",
+        "items": [
+          [
+            "Açık iş",
+            "Ana gecikme kolu için 1.000 örnek ve önerideki yük hücreleri; önce hedef konukta stok A/A."
+          ],
+          [
+            "Bilimsel karar",
+            "P0’ı kazanan ilan etmek ya da pilotun sonucuna göre fark ettirmeden ayar seçmek doğru olmaz."
+          ]
+        ],
+        "takeaway": "Bu pilotta P0 daha yavaştı; sonraki deney bunun hangi yükte ve neden değiştiğini sınar.",
+        "source": "docs/hafta15/README.md"
+      }
+    ]
+  }
+]

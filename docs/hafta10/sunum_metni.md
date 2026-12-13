@@ -1,112 +1,161 @@
-# Hafta 10 · Konuşma notları
+# Hafta 10: Sunum metni
 
-## 1. Ani yükleyici kaybı ve geri dönüş
-> Gecikme odaklı CPU zamanlama
-> Hafta 10 · İP3 işlevsel doğrulaması
-> Burak Şanlı · Harran Üniversitesi · Bilgisayar Mühendisliği
-> Danışman: Prof. Dr. Dursun Akaslan · 6 Aralık 2026 UTC
+**Yükleyici kaybı ve güvenli geri dönüş**
 
-Önceki hafta ilk özel politikayı başlatıp temiz biçimde kaldırmıştım. Bu hafta, yükleyici temiz kapanış yoluna giremezse aynı süreçlerin ilerleyip ilerleyemediğine bakıyorum.
+SIGTERM ve SIGKILL sonrası zamanlama durumunun, aynı PID ile ilerlemenin ve yeniden bağlanmanın doğrulanması
 
-## 2. Bu hafta değişen şey politika değil, deney
-> Araştırma sorusu
-> Hafta 9 BPF politikası ve C iş yükü değiştirilmedi.
-> Yeni parça: misafir içinde normal ve zorunlu kapanış koşucusu.
-> Ölçtüğüm şey işlevsel dönüş ve tekrar bağlanma, hız değil.
+[Sunum](Kernel_CPU_Hafta_10_Guncel_Sunum.pdf) · [Akademik Rapor](Kernel_CPU_Hafta_10_Akademik_Rapor.pdf)
 
-Karar algoritmasını değiştirirsem eski bulgularla ayrıştırmak zorlaşır. Bu yüzden tek değişken, sonlandırma biçimi ve onu takip eden doğrulamadır.
+## Slayt 02: Yükleyici kaybolduğunda işler ilerler mi?
 
-## 3. Sinyaller yalnız yalıtılmış konuğa gitti
-> Deney ortamı
-> QEMU/TCG, Q35, tek vCPU, Linux 7.0.0-14.
-> Ağ kartı, disk veya paylaşılan host dizini yok.
-> Sinyal yalnız konuğun başlattığı yükleyiciye verildi.
+Hafta 9 normal ayrılmayı göstermişti. Yeni soru, yükleyici temiz kapanma yoluna girmeden sonlanırsa ne olduğudur.
 
-Bu adım host zamanlayıcısını değiştirmez. ARM, SMP veya yerel WSL ortamı için sonuç çıkarmıyorum.
+- **Hipotez:** Sabitlenmemiş son BPF bağlantı tanıtıcısı kapanırsa özel politika ayrılır ve yaşayan süreç varsayılan yürütmede devam eder.
+- **İkinci soru:** Konuk yeniden başlatılmadan yeni bir yükleyici politikayı tekrar bağlayabilir mi?
 
-## 4. İki açılışta aynı dört adım
-> Deney matrisi
-> Her açılışta TERM → KILL → KILL → TERM.
-> İlk sıra değeri sıfır; her yeni bağlamada bir artıyor.
-> Aynı çekirdek, BTF ve initramfs karmaları doğrulandı.
+Araştırılan arıza yükleyicinin sonlanmasıdır; çekirdek çökmesi değil.
 
-Ardışık iki zorunlu kapanma, yeniden bağlanmanın yalnız tek bir olaydan sonra çalışmasına bağlı olmadığını sınar. Sondaki normal kapanış yolunun da tekrar çalışması gerekir.
+[Slaytın kaynağı](../../docs/hafta10/README.md)
 
-## 5. Temiz ve zorunlu sonlanma ayrıldı
-> Bağımsız kontrol
-> TERM: yükleyici 0 ile kapanır, son sayaçlar yazılır.
-> KILL: kabuk durumu 137, temiz kapanış sayaçları yoktur.
-> Sayaç yokluğu, sayacın değeri sıfır demek değildir.
+## Slayt 03: Politika sabit, kapanma senaryosu yeni
 
-137'yi çekirdek hata sonucu gibi değil, test kabuğunun zorunlu sinyalle sonlanan süreç durumunu gösteren değer olarak okuyorum.
+Hafta 9’daki P0 karar kodu, yükleyici ve C iş yükü değişmedi.
 
-## 6. Önce katılım, sonra ilerleme
-> İş yükü kontrolü
-> Sıradan iş politika etkin iken bile SCHED_OTHER kalır.
-> Döngü başına üç katılımcı iş doğru kontrol toplamıyla biter.
-> Ayrı bir gözlemci, ilk parçadan sonra devam sinyalini bekler.
+- **Konuk:** QEMU/TCG ve tek vCPU, 4096 MiB, Ubuntu 7.0.0-14-generic ve geçici BusyBox initramfs.
+- **Deney kontrolü:** İki açılışta çekirdek, initramfs, BTF ve ikili kimlikleri eşleşti. Sinyal yalnız konuk koşucusunun yükleyici PID’sine verildi.
 
-Gözlemciyi ayrı tutmak PID'nin değişmediğini sınamaya yarar. Bu düzenek, sonlandırma anında bizzat CPU üzerinde çalışan görevin hemen sonraki davranışını ölçmez.
+Gözlenen fark yeni protokolün sonucudur; yeni algoritma kazanımı iddiası yoktur.
 
-## 7. Aynı PID ikinci parçayı da bitirdi
-> Geri dönüş ölçütü
-> Çekirdek unregister kaydı ve sysfs disabled birlikte görülür.
-> Aynı PID: policy=7 kalırken fiilî ext.enabled 1’den 0’a döner.
-> İkinci parça için kontrol toplamı yeniden hesaplanır.
+[Slaytın kaynağı](../../experiments/hafta10/2026-12-06-recovery/inputs.json)
 
-Bir süreç istediği politika değerini kaybetmeden özel sınıfın fiilen dışına çıkabilir. O nedenle tek bir sysfs veya süreç alanına dayanmadım.
+## Slayt 04: Her açılışta aynı dört aşama uygulandı
 
-## 8. Sekiz döngünün sekizi geçti
-> Seri konsoldan çıkarılan olaylar
-> @donguler.png
-> Kutular birer durumdur, süre değildir. TERM ve KILL ayrı etiketlenmiştir.
+İki temiz açılışta önceden belirtilen TERM, KILL, KILL, TERM sırası tekrarlandı.
 
-Solda özel zamanlama etkin, sağda aynı PID varsayılan zamanlama altında ilerliyor. Pencerelerin eni bağlanma veya geri dönüş gecikmesi değildir.
+- **SIGTERM:** Normal çıkışta durum 0 ve kapanış telemetrisi beklenir.
+- **SIGKILL:** Zorunlu çıkışta bu kabukta durum 137 ve kontrollü kapanış telemetrisi yok. Sondaki TERM yeniden bağlanma sonrası temiz yolu tekrar sınar.
 
-## 9. Yeniden yükleme dört kez doğrulandı
-> KILL sonrasındaki kontrol
-> Dört zorunlu çıkıştan sonra dört yeni bağlanma başarılı.
-> Yeni yükleyiciyi deney koşucusu başlattı.
-> Otomatik restart veya kalıcı servis iddiası yok.
+137 yükleyicinin kabuk çıkış durumudur; çekirdek hata kodu değildir.
 
-Sıra numarasının yeni bağlamada artıp ayrılmada sabit kalması gözlenen olayların ayrımını sağlıyor. Her tekrar açıkça başlatılır.
+[Slaytın kaynağı](../../docs/hafta10/teknik_rapor.md)
 
-## 10. İş tamamlama ile gözlemci ayrı sayıldı
-> Sonuç sayımı
-> 8 döngü × 3 katılımcı iş = 24 doğrulanmış iş.
-> Her iş 16.000.000 deterministik adım tamamladı.
-> Önce ve sonra çıktı veren 8 gözlemci bu sayıya dahil değil.
+## Slayt 05: Ayrılma ve süreç ilerlemesi birlikte doğrulandı
 
-Görev sonucunu yalnız süreçten dönüşle değil beklenen çıktı ile denetledim. Sayı çalışırlık için anlamlıdır; iş hacmi karşılaştırması değildir.
+Ayrılma için seri çekirdek kaydı, disabled durumu ve sabit enable_seq birlikte arandı.
 
-## 11. Bozuk kanıt başarılı sayılamaz
-> Otomatik arşiv doğrulaması
-> Yanlış çıkış kodu, farklı PID ve bozuk iş çıktısı reddedildi.
-> Eksik unregister veya geri dönüş olayı da reddedildi.
-> Yedi yeni yöntemle toplam 82 test geçti.
+- **İlk parça:** Gözlemci ext.enabled=1 iken işi tamamladı; PID ve kontrol toplamı kaydedildi.
+- **İkinci parça:** Aynı PID, policy=7 isteğini korurken ext.enabled=0 ile doğru ikinci sonuç üretti. Sıradan süreç de tekrar tamamlandı.
 
-Bu olumsuz testler ham kayıtların kopyalarını bozar; Linux üzerinde yeni bir hata enjekte etmez. Ama denetleyicinin sessizce başarı vermediğini gösterir.
+Tek bir bayrak veya tek bir çıktı geri dönüşü tanımlamak için yeterli değildir.
 
-## 12. Olumlu sonucun kapsamı dar
-> İç ve dış geçerlilik
-> Aynı çekirdek, aynı yük, aynı sıra ve tek vCPU.
-> Sabitlenmiş bağlantı, donma ve konuk çökmesi denenmedi.
-> Performans ve azami geri dönüş süresi ölçülmedi.
+[Slaytın kaynağı](../../docs/hafta10/teknik_rapor.md)
 
-Hız veya evrensel tolerans iddiası için bu pilot yetmez. Özel sınıfa katılan görevin güvenli ilerlemesi, ancak burada gözlenen koşullarda doğrulanmıştır.
+## Slayt 06: Sekiz döngünün tamamında aynı PID devam etti
 
-## 13. Ham kayıttan deneyi yeniden kur
-> GitHub’daki kanıt
-> İki seri günlük, derleme kaydı, kaynak karmaları ve özet.
-> Arşiv denetimi: make week10-verify.
-> Canlı tekrar yalnız hazırlanmış ve izole QEMU konuğuyla.
+A ve B açılışlarının her biri dört doğrulanmış geri dönüş üretti.
 
-Salt okunur doğrulama gerçek çekirdeğe politika bağlamaz. Canlı deney tarifi ve yeniden derlenen ikililerin hash'ine ilişkin sınırlama arşiv sayfasındadır.
+- **Kapanışlar:** Toplam 4 SIGTERM ve 4 SIGKILL yaşandı; 8/8 gözlemci ikinci parçayı tamamladı.
+- **Kısa işler:** Her döngüdeki üç ayrı katılımcı toplam 24/24 iş üretti. Bunlar sekiz gözlemciye dahil değildir.
 
-## 14. İP3 için karar
-> Sonuç ve sonraki adım
-> Normal ve zorunlu sonlanma yolları pilotta çalıştı.
-> Dört zorunlu çıkış sonrası yeni bağlantı kuruldu.
-> Sonraki iş: donma ve görev yaşam döngüsü koşullarını ayrı sınamak.
+Yeniden bağlama ve kısa iş sayıları ayrı paydalara sahiptir.
 
-İP3'ün en az 25 senaryoluk tam kabulünü tamamlamış saymıyorum. Bu hafta onun somut bir hata koşulunu, kanıtı ve test koduyla tamamlıyor.
+[Slaytın kaynağı](../../experiments/hafta10/2026-12-06-recovery/summary.json)
+
+## Slayt 07: Dört zorunlu kapanışın ardından yeniden bağlandı
+
+Her SIGKILL’den sonraki planlı denemede yeni yükleyici başarıyla bağlandı.
+
+- **Nasıl oldu?:** Yeni yükleyiciyi koşucu başlattı; Linux’un eski süreci otomatik yeniden başlattığı gösterilmedi.
+- **Sıra kanıtı:** Her açılışta enable_seq 0’dan 4’e ilerledi; her ayrılma anında değişmedi.
+
+4/4 yeniden bağlanma, bu iki deney sırasının sayımıdır; olasılık tahmini değildir.
+
+[Slaytın kaynağı](../../experiments/hafta10/2026-12-06-recovery/summary.json)
+
+## Slayt 08: Zorunlu yolda telemetri yokluğu beklenen sonuçtu
+
+SIGKILL normal kapanış kodunu çalıştırmadı; çekirdek yine de bağlantıyı ayırdığını kaydetti.
+
+- **Normal yol:** Yükleyici kapanış telemetrisi üretti, bağlantıyı açıkça bıraktı.
+- **Zorunlu yol:** Eksik sayaçlar sıfır kabul edilmedi. Ayrılma ve ilerleme için çekirdek kaydı, fiilî üyelik, PID ve kontrol toplamı kullanıldı.
+
+Bu düzenek, bağlantıyı başka bir süreç tutuyorsa aynı sonucu garanti etmez.
+
+[Slaytın kaynağı](../../experiments/hafta10/2026-12-06-recovery/boot-a.log)
+
+## Slayt 09: Arşiv denetleyicisi bozuk kanıtı reddediyor
+
+Manifestin SHA-256 değerleri, olay sırası ve deterministik iş çıktıları tekrar denetlendi.
+
+- **Yedi yeni yöntem:** Bir arşiv doğrulama ve altı olumsuz kayıt testi eklendi; örnekler yanlış PID, yanlış çıkış kodu ve bozuk iş çıktısı.
+- **82 test:** 82/82 birleşik otomatik test geçti. Olumsuz kontroller günlük kopyalarını değiştirir; canlı çekirdek hata enjeksiyonu değildir.
+
+make week10-verify geçmiş deneyin kaydını denetler; yeni konuk başlatmaz.
+
+[Slaytın kaynağı](../../tests/test_week10_recovery.py)
+
+## Slayt 10: Ayrılma ile yeniden bağlanma iki olaydır
+
+Sabitlenmemiş bağlantı sonlandığında politika ayrılır; deneyi işleten koşucu yeni yükleyiciyi başlatır.
+
+- **İlk olay:** Kernel seri ayrılma kaydı ve disabled sysfs durumuyla özel etkinliğin bittiği gösterilir.
+- **İkinci olay:** Takip eden yükleyici yeni enable_seq değeriyle ayrılmış bağlamın yeniden kurulabildiğini gösterir.
+
+Zorunlu çıkıştan sonra görülen bağlantı, prototipte otomatik yeniden başlatma mekanizması değildir.
+
+[Slaytın kaynağı](../../experiments/hafta10/2026-12-06-recovery/README.md)
+
+## Slayt 11: İki sinyal aynı kanıtı üretmez
+
+Bir sinyalin doğru uygulandığı çıkış kodu ve temiz kapanış kaydıyla çapraz doğrulanır.
+
+- **TERM:** Dört normal denemede temiz kapanış kaydı ve sıfır çıkış beklenir.
+- **KILL:** Dört zorunlu denemede 137 ve temiz kapanış kaydının olmaması beklenir. Bu yokluk tek başına ayrılma kanıtı değildir.
+
+Her yolda çalışır geri dönüş ayrıca sysfs, aynı PID ve hesap çıktısıyla gösterilir.
+
+[Slaytın kaynağı](../../experiments/hafta10/2026-12-06-recovery/summary.json)
+
+## Slayt 12: Hangi arıza bu deneyde yok?
+
+Sinyal bekleyen gözlemci kullanıldı; amaç ani yükleyici kaybından sonra işin kalıp ilerlemesidir.
+
+- **Eksik olaylar:** Sabitlenmiş BPF bağlantısı, donma, watchdog, konuk çökmesi veya SMP bu deneyde sınanmadı.
+- **Eksik ölçüm:** En uzun duraklama, geri dönüş gecikmesi ve performans kaybı toplanmadı. Açılış UTC damgaları yalnız koşu kimliğidir.
+
+Toparlanmanın işlevsel olarak mümkün olması, nicel servis sürekliliği garantisi değildir.
+
+[Slaytın kaynağı](../../docs/hafta10/teknik_rapor.md)
+
+## Slayt 13: Geri dönüş doğrulandı, kesinti süresi ölçülmedi
+
+Gözlemci yükleyici sonlandığında sinyal bekliyordu; o anda CPU üzerinde çalışmıyordu.
+
+- **Açık arıza senaryoları:** Donmuş yükleyici, watchdog, sabitlenmiş bağlantı, konuk çökmesi ve birden çok CPU bu deneyde yok.
+- **Performans:** Açılış UTC damgaları kayıt sırasını gösterir; kesinti süresini veya yeniden bağlama gecikmesini ölçmez.
+
+Sekiz döngüden genel bir hata toleransı veya hız kazanımı çıkarılmaz.
+
+[Slaytın kaynağı](../../docs/hafta10/README.md)
+
+## Slayt 14: Öncelik işlevsel matrisi tamamlamak
+
+Bu hafta ayrı kapanış yollarında geri dönüş zincirinin nasıl doğrulanacağını gösterdi.
+
+- **İP3’ün kalan işi:** Donma ve gözlemci yaşam döngüsü ayrı sınanmalı; 25 senaryoluk kabul hedefi henüz kapanmadı.
+- **Sonraki deney:** İşlevsel kapsam yeterli olunca aynı konuk ve yükte Linux ile P0, uyanma P95 ve arka plan ilerlemesi birlikte ölçülerek karşılaştırılacak.
+
+Sunulabilir sonuç: iki açılış, sekiz aynı-PID geri dönüşü, dört yeniden bağlanma.
+
+[Slaytın kaynağı](../../docs/hafta10/README.md)
+
+## Slayt 15: Kanıt, kapsam ve yeniden üretim
+
+İzole tek vCPU’lu Linux konuğu
+
+- **Doğrulanan:** Dört normal ve dört zorunlu kapanış, aynı PID geri dönüşü ve dört yeni bağlanma.
+- **Sınır:** Kapanma ve tekrar bağlama süreleri, watchdog ve gerçek politika hızı ölçülmedi.
+
+Sonuçlar yalnız bu haftanın belirtilen koşulları ve kaynakları için geçerlidir.
+
+[Slaytın kaynağı](../../docs/hafta10/README.md)

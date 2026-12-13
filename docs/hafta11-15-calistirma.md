@@ -1,6 +1,6 @@
 # 11–15. haftalar: danışman için çalıştırma
 
-Her haftada bir teknik rapor, bir güncel sunum ve ayrı deney kayıtları vardır. C kaynak kodu, testler, protokoller ve ham veriler aynı GitHub deposundadır. İndirilen işletim sistemi paketleri ve derlenmiş ikililer depoya eklenmez.
+Her haftada bir akademik rapor, bir güncel sunum ve ayrı deney kayıtları vardır. C kaynak kodu, testler, protokoller ve ham veriler aynı GitHub deposundadır. İndirilen işletim sistemi paketleri ve derlenmiş ikililer depoya eklenmez.
 
 ## VS Code veya Ubuntu terminalinde hızlı gösterim
 
@@ -58,9 +58,9 @@ Markdown rapor metni ve sunum verileri depodadır. İsteğe bağlı PDF üretimi
 sudo apt install -y pandoc python3-venv fonts-dejavu-core libpango-1.0-0 libpangoft2-1.0-0
 python3 -m venv .venv
 . .venv/bin/activate
-pip install -r scripts/hafta11_15/requirements.txt
+pip install -r scripts/belgeler/requirements.txt
 mkdir -p results
-python3 scripts/hafta11_15/build_pdfs.py --output results/danisman-pdf
+python3 scripts/belgeler/build.py --weeks 11-15 --output results/danisman-pdf
 ```
 
 Yazı tipi ve üretici sürümüne göre PDF baytları farklı olabilir. Yöntem ve sayısal içerik aynı kalır.

@@ -17,7 +17,7 @@ from reportlab.lib.styles import ParagraphStyle
 
 ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = ROOT / "experiments/hafta2/2026-11-05"
-OUT = ROOT / "docs/hafta2"
+OUT = ROOT / "results/legacy/hafta2"
 FIGURES = OUT / "grafikler"
 PDF = OUT / "Burak_Sanli_Hafta2_CPU_Zamanlama.pdf"
 BG = "#0B1728"
@@ -32,7 +32,7 @@ W, H = 960, 540
 
 
 def figures(data):
-    FIGURES.mkdir(exist_ok=True)
+    FIGURES.mkdir(parents=True, exist_ok=True)
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 11,
                          "text.color": TEXT, "axes.labelcolor": MUTED,
                          "xtick.color": TEXT, "ytick.color": MUTED,

@@ -1,6 +1,6 @@
 # Hafta 11 · Yükleyici duraklatıldığında çekirdek ilerlemesi
 
-[Teknik rapor PDF](Burak_Sanli_Hafta11_Teknik_Rapor.pdf) · [Sunum PDF](Kernel_CPU_Hafta_11_Guncel_Sunum.pdf) · [Sunum metni](sunum_metni.md) · [Çalıştırma rehberi](../hafta11-15-calistirma.md)
+[Akademik Rapor](Kernel_CPU_Hafta_11_Akademik_Rapor.pdf) · [Sunum](Kernel_CPU_Hafta_11_Guncel_Sunum.pdf) · [Sunum metni](sunum_metni.md) · [Çalıştırma rehberi](../hafta11-15-calistirma.md)
 
 [Hafta 10](../hafta10/README.md) · [Ham deney kayıtları](../../experiments/hafta11/2026-12-13-pause/README.md) · [Konuk betiği](../../scripts/hafta11/guest-init.sh)
 

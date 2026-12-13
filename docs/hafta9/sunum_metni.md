@@ -1,125 +1,161 @@
-# Hafta 9 | Sunum ve konuşma metni
+# Hafta 09: Sunum metni
 
-**Harran Üniversitesi, Bilgisayar Mühendisliği • Burak Şanlı, 210504018 • Danışman: Prof. Dr. Dursun Akaslan**
+**İlk işlevsel sched_ext prototipi**
 
-## 01. İlk özel sched_ext prototipi
-> İP 3: çekirdek zamanlayıcısı
-> kernel_cpu_p0 | 6 Aralık 2026 UTC
-> Burak Şanlı (210504018)
-> Harran Üniversitesi • Bilgisayar Mühendisliği
-> Danışman: Prof. Dr. Dursun Akaslan
+Özgün P0 politikasının izole Linux konuğunda yüklenmesi, kapsamı ve normal geri dönüşü
 
-**Anlatım:** Hafta 9'da P0 referansını özel bir çekirdek prototipine dönüştürdüm. QEMU içinde derlenmiş BPF politikasının gerçek bağlanma, ilerleme ve geri dönüş kanıtını göstereceğim.
+[Sunum](Kernel_CPU_Hafta_09_Guncel_Sunum.pdf) · [Akademik Rapor](Kernel_CPU_Hafta_09_Akademik_Rapor.pdf)
 
-## 02. P0 bir geliştirme referansı
-> Özgün plan ve önceki haftayla bağlantı
-> Hafta 4'te bağlanan politika Linux'un hazır scx_simple örneğiydi.
-> Bu hafta yüklenen politika projenin kernel_cpu_p0 prototipi.
-> Önceki model taraması uygun bir kazanan seçmedi.
-> İP 3 daha kapsamlı işlev ve güvenli dönüş denetimi gerektirir.
+## Slayt 02: Bu kez yüklenen politika projeye ait
 
-**Anlatım:** Hafta 7'nin performans kararı “aday yok” idi. Bu nedenle yeni prototipin P0 ayarını seçip kazanan ilan etmedim. İlk hedef uygun çekirdek üzerinde işlevi göstermekti.
+Hafta 4’te Linux’un değiştirilmemiş scx_simple örneği kullanılmıştı. Hafta 9’da kernel_cpu_p0 ilk kez çalıştırıldı.
 
-## 03. QEMU misafiri hosttan ayrı çalıştı
-> Deney ortamı
-> QEMU 10.0.13 TCG, Q35, 1 vCPU ve 4096 MiB
-> Ubuntu 7.0.0-14-generic; geçici BusyBox initramfs
-> Sanal ağ kartı, disk ve host dizini paylaşımı yok.
-> Hostta yükleyici BPF açmadan exit=78 ile reddetti.
+- **Soru:** Özel politika bağlanabiliyor mu ve yalnız açıkça katılan işler üzerinde mi etkili?
+- **Normal ayrılma:** Yaşayan katılımcının aynı PID ile varsayılan yürütmede ilerlemesi bekleniyor.
 
-**Anlatım:** Ayrı emüle çekirdek açtım. Misafir için tek CPU, DMI ve bu deneye özgü komut satırı işaretçisi gerekliydi. Yükleme yetkisi misafirin içindeydi. Ana sistemde yalnız derledim ve ret dalını doğruladım.
+İP3’ün ilk işlevsel prototipi; performans karşılaştırması değil.
 
-## 04. Özel BPF programı gerçek BTF ile derlendi
-> Yeniden üretim ve yapıt kimliği
-> Linux v7.0 başlıkları ile gerçek misafir BTF kaydı
-> Clang 19.1.7, BPF v3, bpftool 7.5.0 ve GCC 14.2.0
-> struct_ops, haritalar ve BTF bölümleri ELF kaydında
-> Derleme ve ortam girdilerinin SHA-256 değerleri arşivde
+[Slaytın kaynağı](../../docs/hafta9/README.md)
 
-**Anlatım:** Derlenmiş ELF'te struct_ops ve BTF bölümlerini kaydettim. bpftool skeleton üretirken, yükleyici v7.0 ağacından derlenen statik libbpf kullanıyor. İki açılış aynı kernel ve initramfs hash'leriyle başladı.
+## Slayt 03: Deney ana sistemden ayrıldı
 
-## 05. Yalnız açıkça katılan işler etkilenir
-> SCX_OPS_SWITCH_PARTIAL
-> SCHED_EXT isteyen test işleri özel politikaya girer.
-> SCHED_OTHER işlem yüklüyken de policy=0 ve ext.enabled=0.
-> İki sınıf: testte nice≤0 etkileşimli, nice>0 arka plan.
-> Bu eşleme ürün düzeyinde bir sınıflandırıcı değildir.
+QEMU 10.0.13, Q35, tek vCPU, 4096 MiB ve tek iş parçacıklı TCG kullanıldı.
 
-**Anlatım:** Prototip tam geçiş yapmaz. Ana guest init ve sıradan süreçler kendi sınıflarında kalır. Opt-in işler için aynı çekirdekte ext.enabled=1 gözlendi. Politika numarası, tek başına hangi zamanlayıcının fiilen çalıştığını göstermez.
+- **Çekirdek:** Ubuntu 7.0.0-14-generic; BTF ve sched_ext desteği kaydedildi. Konuk geçici BusyBox initramfs ile açıldı.
+- **Sınırlar:** Konukta ağ, kalıcı disk veya ana sistem dizini paylaşımı yoktu. Yükleyici beklenen misafir koşulları yoksa başlamadı.
 
-## 06. Karar iki FIFO sıra başı arasında
-> q=4 ms, W=20 ms, B=8 ms, A=20 ms
-> Tek sınıf varsa o sınıf ilerler.
-> İki sınıfta eşik dolduğunda daha eski sıra başı önce gelir.
-> Yaşlandırma yoksa bütçe varlığında etkileşimli iş seçilir.
-> Tercih bütçesi kalmadığında arka plan seçilir.
+Ana sisteme özel zamanlayıcı bağlanmadı.
 
-**Anlatım:** Görev verisinde kuyruk ve çalışmaya başlama damgaları tutuluyor. FIFO sıra başlarına bakıyorum. Yaş eşitse bağ çözümü etkileşimli sıradır. Bu çekirdek prototipinde bütçe tüketildiği anda çalışan işi kesen C model kuralını taşımadım.
+[Slaytın kaynağı](../../experiments/hafta9/2026-12-06-guest/inputs.json)
 
-## 07. Bütçeye yalnız aktif pencere payı girer
-> Monoton saat muhasebesi
-> Monoton pencere numarası değişince hesap sıfırlanır.
-> Etkileşimli çalışma aralığının mevcut pencereyle kesişimi eklenir.
-> Kalan tercih = max(0, bütçe − hesap).
-> Çalışan dilimi ortadan kesmez; sayaç saf süreç CPU süresi değildir.
+## Slayt 04: Katılım ve sınıflandırma iki ayrı adımdır
 
-**Anlatım:** Geçmiş pencere payını yeni pencereye yüklemiyorum. Muhasebenin sınır durumları ortak C başlığıyla test edildi. Monoton zaman ve işlevsel muhasebe, performans ölçümü veya sert CPU kotası değildir.
+Kısmi geçiş etkin; yalnız SCHED_EXT isteyen işler özel politikaya girer.
 
-## 08. İki soğuk başlangıç, altı döngü
-> Dışa açık seri kayıt ve bütünü doğrulanabilir arşiv
-> A: 23:18:59–23:19:09 UTC, 3/3
-> B: 23:19:09–23:19:19 UTC, 3/3
-> Her ikisinde başlangıç disabled ve enable_seq=0.
-> Yükleme sonrası sıra 1, 2, 3; ayırmada sabit.
+- **İki sıra:** Katılanlarda nice ≤ 0 etkileşimli, nice > 0 arka plan. İki FIFO sevk kuyruğu kullanılır.
+- **Zaman bilgisi:** Görev başı BPF depolaması kuyruğa giriş ve çalışmaya başlama zamanını tutar. Nice değerinden otomatik iş türü keşfi yapılmaz.
 
-**Anlatım:** Önce çekirdeğin partial olarak etkinleştirdiğini ve özel ops adını doğruladım. Sonra sınıfa özel yük çalıştı. SIGTERM sonrasında iki açılışta da aynı üç normal dönüş oldu; bu açılış süreleri hız karşılaştırması değil.
+SCHED_OTHER işinin kapsam dışı kalması deneyde ayrıca gözlendi.
 
-## 09. 18 açık katılımcı iş tamamlandı
-> Üç iş, her döngüde
-> Her iş 16.000.000 deterministik adım.
-> İstenen policy=7 ve fiilî ext.enabled=1.
-> Bağımsız kontrol toplamı: her işin sonucu beklenen değer.
-> Ayrıca sıradan işler yüklüyken de SCHED_OTHER olarak ilerledi.
+[Slaytın kaynağı](../../src/hafta9/kcpu_p0.bpf.c)
 
-**Anlatım:** Başlangıç 1, 2 ve 3 olan işlerin son değerleri 1428341761, 1001018370 ve 573694979. Kontrol aracında bu sayıları afin üs almayla bağımsız hesapladım. Bitirme kontrolü, bir throughput kıyaslaması değildir.
+## Slayt 05: Yaşlandırma tercih bütçesinden önce gelir
 
-## 10. Aynı süreç ayrılmadan sonra ilerledi
-> Her döngüde aynı PID, policy=7 korunarak geçiş
-> @geri_donus.png
-> Etkinlik 1→0; ikinci iş parçası da doğru kontrol toplamıyla bitti.
+Dilim 4 ms, pencere 20 ms, tercih bütçesi 8 ms, yaş eşiği 20 ms.
 
-**Anlatım:** Bu noktada yeni bir süreç başlatmadım. Aynı PID önce SCHED_EXT ile ilerledi, sinyal bekledi, sonra yükleyici ayrılınca ikinci parçayı aynı policy isteği ile fakat gerçek ext.enabled=0 durumunda bitirdi. Yalnız normal ayrılmayı doğruladım.
+- **Tek ve çift sıra:** Tek sıra varsa o sıra ilerler. İki sıra varken yaş eşiğine ulaşılmışsa en uzun bekleyen sıra başı seçilir.
+- **Bütçe kararı:** Yaşlandırma yoksa bütçe kaldığında etkileşimli, tükendiğinde arka plan seçilir; eşit yaştaki bağ etkileşimli lehine çözülür.
 
-## 11. Başarı sayaçlarının kapsamı sınırlı
-> Altı döngüde başarılı kuyruk aktarım nedenleri
-> @kararlar.png
-> Yaşlandırmanın etkileşimli dalı canlı kayıtta görünmedi.
+Kararlar yalnız sevk noktasında verilir; sert bekleme garantisi yoktur.
 
-**Anlatım:** 21 etkileşimli tercih, 4 bütçe nedeniyle arka plan ve 2 arka plan yaşlandırma sevki gözlendi. Bazı döngülerde rekabet olayları görülmedi. Olay sayısı ayrı görev sayısı, hız, CPU süresi veya adalet oranı değildir.
+[Slaytın kaynağı](../../src/hafta9/p0_contract.h)
 
-## 12. Üç ayrı doğrulama katmanı
-> Ortak C sözleşmesi, arşiv denetimi, gerçek misafir
-> 13 saf C sınır kontrolü.
-> 9 Hafta 9 test yöntemi; tam pakette 70 test geçti.
-> Hatalı kimlik, checksum, PID, ext veya sınıf sayacı reddedildi.
-> Altı canlı döngü test metotlarından ayrı sayılır.
+## Slayt 06: Çekirdek zamanlaması modelin birebir kopyası değil
 
-**Anlatım:** Saf C testleri karar fonksiyonunun duvar saati sınırlarını da denetliyor. Arşiv testi bozulmuş gözlemleri reddediyor. Gerçek misafir ise BPF verifier, yükleme, kapsam ve ayrılma işinin gerçekten işlemesine ilişkin bağımsız kanıt.
+Monoton saat, 20 ms pencereyi ve gözlenen çalışma aralığını tanımlıyor.
 
-## 13. Gecikme ve çoklu CPU kapsam dışı
-> Geçerlilik
-> Tek vCPU ve iki sentetik görev sınıfı.
-> C modelindeki tüm olay ve kesme kuralları taşınmadı.
-> Hata dönüşü, CPU göçü ve yüksek yük kapsanmadı.
-> Politikaları karşılaştıran gecikme ölçümü yapılmadı.
+- **Muhasebe:** Etkileşimli işin çalışma aralığından yalnız son noktanın bulunduğu pencereyle kesişim yazılır. Pencere değişince sayaç sıfırlanır.
+- **Uygulama farkı:** 4 ms istenen dilimdir. Modelin bütçe tükendiği anda dilimi kesmesi çekirdek prototipinde uygulanmadı.
 
-**Anlatım:** Bir tek çekirdekte yürüyen örnekten başka çekirdeklere veya gerçek donanıma kazanç aktarmıyorum. Örneğin bu prototip pencerede bütçe bitince çalışan işi anında kesmiyor. Ayrıca SIGKILL veya watchdog dönüşü test edilmedi.
+charged_ns, gerçek süreç CPU muhasebesi veya hız kazanımı olarak okunmamalıdır.
 
-## 14. İP 3 için çalışan başlangıç sürümü
-> Sonuç ve sonraki kabul
-> Özel çekirdek prototipi bağlandı ve normal biçimde ayrıldı.
-> Her iki sınıf ilerledi; aynı katılımcıda altı gerçek dönüş gözlendi.
-> Sonraki adım: başarısızlık sınıfları ve genişletilmiş senaryo matrisi.
-> İP 3'ün bütün 25 senaryo eşiği henüz tamamlanmadı.
+[Slaytın kaynağı](../../docs/hafta9/teknik_rapor.md)
 
-**Anlatım:** Bu teslim, projenin gerçek çekirdekte çalışan ilk özel prototipidir. İP 3'ü tamamlanmış göstermiyorum. Sonraki adım hata dönüşü ve işlevsel sınırları derinleştirip karşılaştırmalı deney öncesi kabul kapsamını büyütmek.
+## Slayt 07: Bir döngüde üç farklı kanıt toplandı
+
+İki temiz açılışta aynı girdi karmaları kullanıldı. Her açılış üç döngü içerdi.
+
+- **Özel kapsam:** Politika kimliği ve etkinleşme sırası kaydedildi; üç kısa katılımcının ve sıradan işin sonucu doğrulandı.
+- **Geri dönüş:** Bir gözlemci ilk parçayı özel sınıfta bitirdi. Normal ayrılmadan sonra aynı PID ikinci parçayı tamamladı.
+
+Talep edilen policy değeri farklı, fiilî ext.enabled durumu farklı kanıtlardır.
+
+[Slaytın kaynağı](../../docs/hafta9/teknik_rapor.md)
+
+## Slayt 08: İki açılışta altı normal geri dönüş doğrulandı
+
+A ve B açılışlarının her birinde 3/3 döngü geçti.
+
+- **İş tamamlanması:** Her döngüde üç kısa katılımcı 16 milyon adım tamamladı: toplam 18 iş.
+- **Fiilî geri dönüş:** Altı gözlemcide ext.enabled 1’den 0’a geçti; aynı PID ve bağımsız hesaplanan kontrol toplamları doğrulandı.
+
+18 kısa işin tamamlanması, gecikme veya throughput avantajı değildir.
+
+[Slaytın kaynağı](../../experiments/hafta9/2026-12-06-guest/summary.json)
+
+## Slayt 09: Karar sayaçları mekanizmayı görünür kıldı
+
+A1’de etkileşimli tercih 6, bütçeyle arka plan 1, yaşlandırmayla arka plan 1 kez kaydedildi.
+
+- **Gözlenen sınır:** Bazı döngülerde iki sıra arasında bu kararlar görünmedi; iki sınıfın eşzamanlı hazır kalması garanti edilmedi.
+- **Yorum:** Sayaç bir karar nedenini gösterir. Bir nedenin görülmemesi, kodun onu desteklemediği veya kabul kapsamının tamamlandığı anlamına gelmez.
+
+Canlı çekirdek kapsamı ile saf C sözleşme kapsamı ayrı tutuldu.
+
+[Slaytın kaynağı](../../docs/hafta9/teknik_rapor.md)
+
+## Slayt 10: Girdi kimliği doğrulamanın ilk halkasıdır
+
+Derleme günlüğü taşınacak BPF nesnesi ve yükleyici ile hedef ortamı birbirine bağlar.
+
+- **Başlıklar:** Misafirin gerçek BTF'si ve Linux v7.0 başlıkları, BPF nesnesinin hedefini tanımlar.
+- **Araç ayrımı:** Yükleyici libbpf 1.7.0 ile bağlandı; bpftool kendi libbpf sürümünü 1.5 bildirir. Bunlar çelişen sürüm kayıtları değildir.
+
+Derlenmiş nesnenin varlığı özel politikanın misafirde etkin olduğunu tek başına kanıtlamaz.
+
+[Slaytın kaynağı](../../experiments/hafta9/2026-12-06-guest/build.txt)
+
+## Slayt 11: Kesişimin sıfır olduğu sınır örneği
+
+Duruşun pencere sınırına denk gelmesi, eski penceredeki işi yeni bütçeye yazmamalıdır.
+
+- **Örnek:** W=20 ms, çalışma [19,20) ms ve duruş t=20 ms. Yeni pencerenin alt sınırı 20 ms olduğundan kesişim 0'dır.
+- **Karşı örnek:** [19,21) ms aralığında duruş penceresine 1 ms düşer; tam 2 ms'yi yeni pencereye yazmak sözleşmeye aykırıdır.
+
+Hesap, tek duruşun aktif pencereye katkısıdır; toplam gerçek CPU süresi değildir.
+
+[Slaytın kaynağı](../../src/hafta9/p0_contract.h)
+
+## Slayt 12: Çıktı doğruysa süreç sırf görünür kalmamıştır
+
+Deneme işi bilinen bir modüler yineleme çalıştırır; bağımsız kod beklenen değeri hesaplar.
+
+- **Doğrudan kanıt:** Üç katılımcı 16.000.000 adım tamamlar. Gözlemcinin iki ardışık parçası PID ve kontrol toplamıyla bağlanır.
+- **Sınır:** PID eşitliği farklı açılışlar arasında anlamsızdır; eşleşme yalnız aynı döngünün yükleme ve ayrılma bölümleri arasında yapılır.
+
+İş çıktısının doğruluğu, çalışma hızının ölçüldüğü anlamına gelmez.
+
+[Slaytın kaynağı](../../scripts/verify_week9_guest.py)
+
+## Slayt 13: Yürütmeye ek olarak arşiv de denetlendi
+
+Birleşik Hafta 9 arşivinde 70 otomatik test geçti.
+
+- **Saf C sözleşmesi:** 13 assertion, iki sınıflı seçimi ve pencere kesişimini sınadı.
+- **Arşiv denetimi:** Bozuk PID, kontrol toplamı, sınıf, etkinlik ve hash kayıtlarını reddeden kontroller var. make week9-verify politika yüklemez.
+
+70 yazılım testi, 25 canlı çekirdek senaryosu hedefiyle aynı şey değildir.
+
+[Slaytın kaynağı](../../experiments/hafta9/2026-12-06-guest/tests.txt)
+
+## Slayt 14: Normal ayrılma hazır, arıza kapsamı açık
+
+Kanıt tek Ubuntu çekirdeği ve tek vCPU’lu TCG konuğuyla sınırlı.
+
+- **Ölçülmeyenler:** Çok çekirdek, göç, I/O, arıza kurtarma ve gecikme farkı doğrulanmadı.
+- **Sonraki adım:** Normal kapanmanın dışına çıkıp yükleyicinin zorunlu kaybından sonra süreç ilerlemesini ve yeniden bağlamayı sınamak.
+
+İşlevsel pilot tamamlandı; 25 senaryoluk İP3 hedefi kapanmadı.
+
+[Slaytın kaynağı](../../docs/hafta9/README.md)
+
+## Slayt 15: Kanıt, kapsam ve yeniden üretim
+
+İzole tek vCPU’lu Linux konuğu
+
+- **Doğrulanan:** Özgün P0 bağlandı; altı normal ayrılma ve aynı PID ile ilerleme doğrulandı.
+- **Sınır:** Zorunlu kapanma, hız üstünlüğü ve çok çekirdek bu haftada ölçülmedi.
+
+Sonuçlar yalnız bu haftanın belirtilen koşulları ve kaynakları için geçerlidir.
+
+[Slaytın kaynağı](../../docs/hafta9/README.md)

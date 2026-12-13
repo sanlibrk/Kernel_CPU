@@ -45,7 +45,7 @@ koşusu** vardır. Sonraki haftada eklenen izleme ve testler kendi
 - [Uygulama mimarisi ve algoritma ayrıntıları](uygulama.md)
 - [Deney yöntemi, tüm koşular ve sonuçların değerlendirilmesi](deney_sonuclari.md)
 - [Aşama değerlendirmesi ve sonraki adımlar](degerlendirme_ve_sonraki_adimlar.md)
-- [Teknik rapor PDF](Burak_Sanli_Hafta2_Teknik_Rapor.pdf) · [Sunum PDF](Kernel_CPU_Hafta_02_Guncel_Sunum.pdf)
+- [Akademik Rapor](Kernel_CPU_Hafta_02_Akademik_Rapor.pdf) · [Sunum](Kernel_CPU_Hafta_02_Guncel_Sunum.pdf) · [Sunum metni](sunum_metni.md)
 - [Arşivlenmiş ham veriler](../../experiments/hafta2/2026-11-05)
 
 Uygulama belgesi, veri yapıları ve fonksiyonları, seçim kurallarını, komut satırı
@@ -136,9 +136,9 @@ Politika henüz çekirdekte çalışmadığından Linux'a karşı kazanç ölç�
 Çekirdek/dağıtım seçimi, `sched_ext` ve BTF desteği, ayrı test sanal makinesi,
 yükleme/geri dönüş deneyi ve gerçek politika karşılaştırması açık işlerdir.
 
-## 8. PDF sunumu ve grafikler
+## 8. Sunum ve grafikler
 
-18 slaytlık sunum; problem tanımını, kaynak bileşenlerini, algoritma kurallarını,
+Güncel sunum; problem tanımını, kaynak bileşenlerini, algoritma kurallarını,
 kontrollü zamanlama örneğini, model sonuçlarını, gerçek Linux başlangıç ölçümünü,
 testleri, sınırlılıkları ve sonraki aşamanın ölçütlerini içerir. Sayısal veriler
 ilk deney arşivinden alınmıştır; yerel Ubuntu/WSL kurulumu veya yerel performans
@@ -148,10 +148,7 @@ doğrulanmış bir deney sonucu olarak sunulmaz.
 - [Yoğun etkileşimli model iş yükü grafiği](grafikler/interactive_pressure.png)
 - [Gerçek Linux P95 grafiği](grafikler/linux_p95.png)
 
-Sunum ve grafikler, `requirements-presentation.txt` bağımlılıklarıyla
-`make presentation` komutu kullanılarak üretilir. Üretici:
-[`scripts/build_week2_presentation.py`](../../scripts/build_week2_presentation.py).
-Bu komut arşivi değiştirmez ve yeni performans deneyi çalıştırmaz.
+Güncel PDF’ler [ortak belge üreticisiyle](../../scripts/belgeler/build.py) hazırlanır. Konuya ait tarihsel grafik düzeneğini tekrar çalıştırmak için `make presentation` kullanılabilir. Bu eski üretici `results/legacy/hafta2/` altında ayrı bir çıktı oluşturur, güncel PDF’yi veya ham arşivi değiştirmez ve yeni performans deneyi çalıştırmaz.
 
 ## 9. Gerçek Linux başlangıç ölçümü
 

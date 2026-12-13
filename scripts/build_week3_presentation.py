@@ -24,7 +24,7 @@ from reportlab.platypus import Paragraph
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_ARCHIVE = ROOT / "experiments/hafta3/2026-11-16"
-OUT = ROOT / "docs/hafta3"
+OUT = ROOT / "results/legacy/hafta3"
 FIGURES = OUT / "grafikler"
 PDF = OUT / "Burak_Sanli_Hafta3_CPU_Zamanlama.pdf"
 REPO = "https://github.com/sanlibrk/Kernel_CPU/tree/main/docs/hafta3"

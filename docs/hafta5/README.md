@@ -18,7 +18,7 @@
 
 ## Rapor, sunum ve deney dosyaları
 
-[Akademik rapor PDF](Burak_Sanli_Hafta5_Teknik_Rapor.pdf) · [Rapor metni](teknik_rapor.md) · [Sunum PDF](Kernel_CPU_Hafta_05_Guncel_Sunum.pdf) · [Konuşma metni](sunum_metni.md)
+[Akademik Rapor](Kernel_CPU_Hafta_05_Akademik_Rapor.pdf) · [Rapor metni](teknik_rapor.md) · [Sunum](Kernel_CPU_Hafta_05_Guncel_Sunum.pdf) · [Konuşma metni](sunum_metni.md)
 
 [Karar sözleşmesi](model_sozlesmesi.md) · [Model arşivi](../../experiments/hafta5/2026-12-06-model/README.md) · [Linux A/A arşivi](../../experiments/hafta5/2026-12-06-cloud/README.md)
 

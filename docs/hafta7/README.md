@@ -161,7 +161,7 @@ python3 scripts/build_week7_academic.py
 
 Bu sayfa araştırma sorusunu, yöntemi, bulguları ve sınırlamaları doğrudan içerir. Aşağıdaki belgeler arşiv incelemesi ve sunum için ayrıca erişilebilir:
 
-- [Teknik rapor PDF](Burak_Sanli_Hafta7_Teknik_Rapor.pdf) · [Rapor kaynağı](teknik_rapor.md)
-- [Sunum PDF](Kernel_CPU_Hafta_07_Guncel_Sunum.pdf) · [Sunum metni](sunum_metni.md)
+- [Akademik Rapor](Kernel_CPU_Hafta_07_Akademik_Rapor.pdf) · [Rapor kaynağı](teknik_rapor.md)
+- [Sunum](Kernel_CPU_Hafta_07_Guncel_Sunum.pdf) · [Sunum metni](sunum_metni.md)
 - [Deney arşivi ve doğrulama dosyaları](../../experiments/hafta7/2026-12-06-model/README.md)
 - [84 koşunun özeti](../../experiments/hafta7/2026-12-06-model/ozet.csv) · [Makine okunur seçim kararı](../../experiments/hafta7/2026-12-06-model/karar.json)

@@ -1,12 +1,12 @@
-# Hafta 14 · Sunum notları
+# Hafta 14: Sunum metni
 
 **Çekirdekte işlevsel kabul ve kanıt denetimi**
 
 Tarihsel arşivler ayrı doğrulandı; gerçek konukta 25 profil–aşama hücresi tekrarlandı.
 
-[Teknik rapor](Burak_Sanli_Hafta14_Teknik_Rapor.pdf) · [Sunum PDF](Kernel_CPU_Hafta_14_Guncel_Sunum.pdf) · [Hafta sayfası](README.md)
+[Sunum](Kernel_CPU_Hafta_14_Guncel_Sunum.pdf) · [Akademik Rapor](Kernel_CPU_Hafta_14_Akademik_Rapor.pdf)
 
-## Slayt 02 · Arşiv kanıtı ve yeni yürütüm ayrı tutuldu
+## Slayt 02: Arşiv kanıtı ve yeni yürütüm ayrı tutuldu
 
 Kapsamı büyütmeyen bir arşiv kapısı ve yeni bir QEMU işlev matrisi tasarlandı.
 
@@ -15,9 +15,9 @@ Kapsamı büyütmeyen bir arşiv kapısı ve yeni bir QEMU işlev matrisi tasarl
 
 Yeni bir politikaya değil, gözlenebilir kabul kanıtına odaklanıldı.
 
-[Slaytın dayanağı](../../docs/hafta14/README.md)
+[Slaytın kaynağı](../../docs/hafta14/README.md)
 
-## Slayt 03 · Karma eşleşmesi iddiayı büyütmez
+## Slayt 03: Karma eşleşmesi iddiayı büyütmez
 
 Karma, kayıtların bütünlüğünü doğrular; çalıştırma veya imza yerine geçmez.
 
@@ -26,9 +26,9 @@ Karma, kayıtların bütünlüğünü doğrular; çalıştırma veya imza yerine
 
 Kayıt bütünlüğü ile deneyin ispatladığı şey farklı katmanlar.
 
-[Slaytın dayanağı](../../docs/hafta14/README.md)
+[Slaytın kaynağı](../../docs/hafta14/README.md)
 
-## Slayt 04 · Beş profil ve beş aşama çaprazlandı
+## Slayt 04: Beş profil ve beş aşama çaprazlandı
 
 Nice sınırlarını kapsamak için −5, 0, +1, +5 ve +19 seçildi.
 
@@ -37,9 +37,9 @@ Nice sınırlarını kapsamak için −5, 0, +1, +5 ve +19 seçildi.
 
 İki tekrar, hücre sayısını 50’ye çıkarmaz; 25 hücre, 50 gözlem vardır.
 
-[Slaytın dayanağı](../../docs/hafta14/README.md)
+[Slaytın kaynağı](../../docs/hafta14/README.md)
 
-## Slayt 05 · İstenen sınıf ile fiilî üyelik ayrıldı
+## Slayt 05: İstenen sınıf ile fiilî üyelik ayrıldı
 
 SCHED_EXT isteği, özel BPF politikası yüklenmeden fiilî üyelik anlamına gelmez.
 
@@ -48,9 +48,9 @@ SCHED_EXT isteği, özel BPF politikası yüklenmeden fiilî üyelik anlamına g
 
 Sysfs durumu ve süreç üyeliği birlikte okunmadan sonuç çıkarılmaz.
 
-[Slaytın dayanağı](../../docs/hafta14/README.md)
+[Slaytın kaynağı](../../docs/hafta14/README.md)
 
-## Slayt 06 · Her hücre doğru iş çıktısı üretmeli
+## Slayt 06: Her hücre doğru iş çıktısı üretmeli
 
 Durum ve sınıf kaydı tek başına yeterli değildir.
 
@@ -59,9 +59,9 @@ Durum ve sınıf kaydı tek başına yeterli değildir.
 
 Çıktı, süreç politikası, nice ve fiilî üyelik birlikte kontrol edildi.
 
-[Slaytın dayanağı](../../docs/hafta14/README.md)
+[Slaytın kaynağı](../../docs/hafta14/README.md)
 
-## Slayt 07 · 25 farklı hücrenin tamamı geçti
+## Slayt 07: 25 farklı hücrenin tamamı geçti
 
 Birinci ve ikinci konuk açılışı aynı işlevsel sonucu verdi.
 
@@ -70,9 +70,53 @@ Birinci ve ikinci konuk açılışı aynı işlevsel sonucu verdi.
 
 Genel çekirdek güvencesi veya tüm G1–G8 koşullarının kapanışı değildir.
 
-[Slaytın dayanağı](../../experiments/hafta14/2026-12-13-guest-matrix/summary.json)
+[Slaytın kaynağı](../../experiments/hafta14/2026-12-13-guest-matrix/summary.json)
 
-## Slayt 08 · Yeni süreçte varsayılana dönüş doğrulandı
+## Slayt 08: Arşivde iki ayrı reddetme katmanı var
+
+Dosya doğru ve okuma başarılı olsa bile istenen iddia deney kapsamını aşabilir.
+
+- **Kapsam reddi:** Arşivden performans ya da yeni konuk kabulü çıkarma isteğinde beklenen çıkış 78.
+- **İçerik reddi:** Eksik veya değişmiş arşivde 65. Kısmi sonuç genel kabul kararı değildir.
+
+Politika ve performans kapsamı, arşivin sağlamlığından bağımsız denetlenir.
+
+[Slaytın kaynağı](../../experiments/hafta14/2026-12-13-governance/exit-status.txt)
+
+## Slayt 09: Etkinlik, istek ve üyelik ayrı değişkenler
+
+İstenen SCHED_EXT politikası 7, yüklenmemiş durumda fiilî üyeliği 0 bırakır.
+
+- **Kapsam dışı:** Politika etkinken de SCHED_OTHER isteği 0, üyelik 0 olur.
+- **Katılan:** Yalnız politika etkinken SCHED_EXT isteyen işte üyelik 1 beklenir; ayrılma sonrası tekrar 0.
+
+İstek değeri veya sysfs durumu tek başına olumlu üyelik kanıtı değildir.
+
+[Slaytın kaynağı](../../experiments/hafta14/2026-12-13-guest-matrix/protocol.json)
+
+## Slayt 10: Son ayrılma gözlemi, önceki sayıma bağlı
+
+İlk bağımsız durumda sıralama sayacı 0; P0 bağlandıktan sonra 1 olarak kalır.
+
+- **Ayrılma anı:** Son fazda state disabled, istek 7 ve üyelik 0 olarak doğrulanır. Sıra yine 1’dir.
+- **Yeni gözlemci:** Ayrılma sonrası süreçler yeni sondalardır. Önceki aynı-PID devamı farklı protokollerde gösterildi.
+
+Ek bağlanma sayılmadan varsayılan sınıf davranışı doğrulanır.
+
+[Slaytın kaynağı](../../scripts/hafta14/verify_guest_matrix.py)
+
+## Slayt 11: Eşik çevresindeki nice örnekleri kapsamı tarif eder
+
+Beş nice düzeyi politika eşiğinin iki tarafını örnekler; seçim nedeninin kapsandığı anlamına gelmez.
+
+- **İki taraf:** −5 ve 0 etkileşimli taraf, +1, +5 ve +19 arka plan tarafıdır. Faz–nice çaprazı 25 hücre verir.
+- **Açık ölçüm:** Yaşlandırma, pencere hesabı ve DSQ başlarının sırası bu işlevsel yükün kabul ölçütü değildir.
+
+Aynı matrisi iki kez koşturmak 50 gözlem, 25 koşul üretir.
+
+[Slaytın kaynağı](../../docs/hafta14/README.md)
+
+## Slayt 12: Yeni süreçte varsayılana dönüş doğrulandı
 
 Ayrılma kaydı ve enable_seq değişimi, P0 yaşam döngüsüyle karşılaştırıldı.
 
@@ -81,9 +125,9 @@ Ayrılma kaydı ve enable_seq değişimi, P0 yaşam döngüsüyle karşılaştı
 
 İki deney birbirini tamamlar ama aynı iddia için birbirinin yerine geçmez.
 
-[Slaytın dayanağı](../../docs/hafta14/README.md)
+[Slaytın kaynağı](../../docs/hafta14/README.md)
 
-## Slayt 09 · Performans artık ayrı bir pilot sorusu
+## Slayt 13: Performans artık ayrı bir pilot sorusu
 
 İşlevsel matris geçti; gecikme ve arka plan üretimi için eşlenmiş pilot gerekir.
 
@@ -92,4 +136,15 @@ Ayrılma kaydı ve enable_seq değişimi, P0 yaşam döngüsüyle karşılaştı
 
 İşlevselliğin geçmesi, hızın artacağını garanti etmez.
 
-[Slaytın dayanağı](../../docs/hafta14/README.md)
+[Slaytın kaynağı](../../docs/hafta14/README.md)
+
+## Slayt 14: Kanıt, kapsam ve yeniden üretim
+
+Tarihsel doğrulama ve yeni canlı matris
+
+- **Doğrulanan:** 25 farklı nice/aşama hücresi, iki önyüklemede 50 gözlem; arşiv kapısı ayrı.
+- **Sınır:** Aynı PID devamı bu yeni matriste sınanmadı; genel çekirdek güvencesi yok.
+
+Sonuçlar yalnız bu haftanın belirtilen koşulları ve kaynakları için geçerlidir.
+
+[Slaytın kaynağı](../../docs/hafta14/README.md)

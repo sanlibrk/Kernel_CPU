@@ -1,6 +1,6 @@
 # 14. Hafta · Tekrarlanabilirlik ve kanıt kabulü
 
-[Teknik rapor PDF](Burak_Sanli_Hafta14_Teknik_Rapor.pdf) · [Sunum PDF](Kernel_CPU_Hafta_14_Guncel_Sunum.pdf) · [Sunum metni](sunum_metni.md) · [Çalıştırma rehberi](../hafta11-15-calistirma.md)
+[Akademik Rapor](Kernel_CPU_Hafta_14_Akademik_Rapor.pdf) · [Sunum](Kernel_CPU_Hafta_14_Guncel_Sunum.pdf) · [Sunum metni](sunum_metni.md) · [Çalıştırma rehberi](../hafta11-15-calistirma.md)
 
 **Soru:** Zamanlayıcının belirli bir QEMU deneyinde işlevsel çalıştığını gösteren kayıt, hangi iddialara yeter? Bu hafta iki ayrı iş tamamlandı: tarihsel kayıtları kapsamı değişmeden kabul eden bir denetim kapısı ve gerçek Linux konuğunda yeni bir 25 senaryolu işlevsel matris. Zamanlayıcının karar kodu değiştirilmedi.
 

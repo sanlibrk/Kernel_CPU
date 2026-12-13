@@ -1,12 +1,12 @@
-# Hafta 15 · Sunum notları
+# Hafta 15: Sunum metni
 
 **Eşlenmiş ölçüm ve ilk Linux A/B pilotu**
 
 Önce stok Linux oynaklığı ölçüldü; sonra aynı QEMU konuğunda varsayılan zamanlama ile P0 karşılaştırıldı.
 
-[Teknik rapor](Burak_Sanli_Hafta15_Teknik_Rapor.pdf) · [Sunum PDF](Kernel_CPU_Hafta_15_Guncel_Sunum.pdf) · [Hafta sayfası](README.md)
+[Sunum](Kernel_CPU_Hafta_15_Guncel_Sunum.pdf) · [Akademik Rapor](Kernel_CPU_Hafta_15_Akademik_Rapor.pdf)
 
-## Slayt 02 · İki farklı pilot iki ayrı soruyu yanıtlıyor
+## Slayt 02: İki farklı pilot iki ayrı soruyu yanıtlıyor
 
 A/A düzeneğin oynaklığını, A/B bu tek konuk profilindeki yönü gösterir.
 
@@ -15,9 +15,9 @@ A/A düzeneğin oynaklığını, A/B bu tek konuk profilindeki yönü gösterir.
 
 Toplamlar ve etkiler ayrı raporlanır; ham veriler birleştirilmedi.
 
-[Slaytın dayanağı](../../docs/hafta15/README.md)
+[Slaytın kaynağı](../../docs/hafta15/README.md)
 
-## Slayt 03 · Aynı zamanlayıcıda bile gecikme oynuyor
+## Slayt 03: Aynı zamanlayıcıda bile gecikme oynuyor
 
 İki ayrı stok serinin her birinde 16 düzen dengeli çift çalıştırıldı.
 
@@ -26,9 +26,9 @@ Toplamlar ve etkiler ayrı raporlanır; ham veriler birleştirilmedi.
 
 Konteyner oynaklığını QEMU’daki politika etkisinden çıkaramayız.
 
-[Slaytın dayanağı](../../docs/hafta15/README.md)
+[Slaytın kaynağı](../../docs/hafta15/README.md)
 
-## Slayt 04 · Her çiftte aynı çekirdek ve aynı iş yükü
+## Slayt 04: Her çiftte aynı çekirdek ve aynı iş yükü
 
 İki temiz açılışta aynı AB–BA–BA–AB sırası; toplam sekiz eşlenmiş çift.
 
@@ -37,9 +37,9 @@ Konteyner oynaklığını QEMU’daki politika etkisinden çıkaramayız.
 
 P0 her B kolunun sonunda temiz biçimde ayrıldı.
 
-[Slaytın dayanağı](../../docs/hafta15/README.md)
+[Slaytın kaynağı](../../docs/hafta15/README.md)
 
-## Slayt 05 · Gecikme ile iş ilerlemesi birlikte okunur
+## Slayt 05: Gecikme ile iş ilerlemesi birlikte okunur
 
 Birincil ölçüt planlanan geliş ile işin başlatılması arasındaki süre.
 
@@ -48,9 +48,9 @@ Birincil ölçüt planlanan geliş ile işin başlatılması arasındaki süre.
 
 Karşılaştırma medyanının hangi paydadan geldiği açık tutulur.
 
-[Slaytın dayanağı](../../docs/hafta15/README.md)
+[Slaytın kaynağı](../../docs/hafta15/README.md)
 
-## Slayt 06 · Bu pilotta P0 daha yüksek uyanma P95 verdi
+## Slayt 06: Bu pilotta P0 daha yüksek uyanma P95 verdi
 
 Kol başına koşu P95’lerinin medyanı, varsayılanda 0,939 ms ve P0’da 4,743 ms.
 
@@ -59,9 +59,9 @@ Kol başına koşu P95’lerinin medyanı, varsayılanda 0,939 ms ve P0’da 4,7
 
 Bu tek profilin olumsuz pilot sonucu, bütün iş yüklerine genellenmez.
 
-[Slaytın dayanağı](../../experiments/hafta15/2026-12-13-guest/summary.json)
+[Slaytın kaynağı](../../experiments/hafta15/2026-12-13-guest/summary.json)
 
-## Slayt 07 · Arka plan toplamı yakın kaldı
+## Slayt 07: Arka plan toplamı yakın kaldı
 
 Toplam tamamlanan iş birimleri A’da 140.687, B’de 140.308.
 
@@ -70,9 +70,53 @@ Toplam tamamlanan iş birimleri A’da 140.687, B’de 140.308.
 
 İki ölçüt birlikte raporlanır; tek eşik başarı değildir.
 
-[Slaytın dayanağı](../../experiments/hafta15/2026-12-13-guest/summary.json)
+[Slaytın kaynağı](../../experiments/hafta15/2026-12-13-guest/summary.json)
 
-## Slayt 08 · Ham kayıtlar sayı ve sınıf hatalarına karşı denetlenir
+## Slayt 08: P95 paydası iş durumuyla birlikte okunur
+
+Uyanma P95 yalnız başlayan işlerden, yanıt P95 yalnız tamamlanan işlerden türetilir.
+
+- **Sansür:** Kaçan işin uyanma süresi yoktur; yarım işin uyanma değeri olabilir ama yanıt değeri yoktur.
+- **Pilot:** A/B’de her kolda 240/240 tamamlandı; stok A/A serilerinin her birinde 7 istek kaçtı. Kampanyalar birleştirilmez.
+
+0 kayıp olan A/B gözlemi, başka profilde kayıp olmayacağını göstermez.
+
+[Slaytın kaynağı](../../docs/hafta15/README.md)
+
+## Slayt 09: P0 aleyhine yön iki açılışta da görüldü
+
+Sekiz eşlenmiş B−A uyanma P95 farkının tamamı pozitiftir.
+
+- **Aralık:** En küçük fark +0,374 ms; en büyük +4,396 ms. Medyan +3,714 ms.
+- **Birim:** Her fark aynı çiftteki iki koşu P95’indendir; toplam 240 isteğin P95 farkı değildir.
+
+İşaretin tekrarı betimleyicidir; bağımsızlık veya anlamlılık iddiası değildir.
+
+[Slaytın kaynağı](../../experiments/hafta15/2026-12-13-guest/summary.json)
+
+## Slayt 10: Arka plan eşiği gecikme sonucunu kurtarmıyor
+
+Önerideki iki kabul ölçütü ayrı paydalarla ve birlikte uygulanır.
+
+- **İlerleme:** En düşük çift farkı −%5,9915; bu pilotta sekiz çiftin her biri −%10 arka plan sınırının içindeydi.
+- **Gecikme:** Sekiz çiftte P0’ın P95’i daha yüksekti; bu nedenle 0/8 çift %20 iyileşme yönünde.
+
+Bunlar eşiğin pilot aritmetiğidir; ana İP4 kabul kararı değildir.
+
+[Slaytın kaynağı](../../experiments/hafta15/2026-12-13-guest/summary.json)
+
+## Slayt 11: Sonraki deneyde iki belirsizlik ayrılmalı
+
+Stok konteyner A/A oynaklığı gösterdi; hedef QEMU konuğundaki gürültüyü sayısal olarak belirlemedi.
+
+- **Ölçüm güveni:** Hedef konukta stok A/A ve koşu başlangıcı etkileri ayrıca belgelenmeli.
+- **Politika etkisi:** Önceden sabitlenen yükler ve örnek hacmiyle A/B yinelenmeli; sebep hipotezleri ayrıca sınanmalı.
+
+1.000 istek/kol hedefi ve belirsizlik değerlendirmesi tamamlanmadı.
+
+[Slaytın kaynağı](../../docs/hafta15/README.md)
+
+## Slayt 12: Ham kayıtlar sayı ve sınıf hatalarına karşı denetlenir
 
 Canlı seri dosyaları çift sırasını, üyeliği, iş sayısını ve zaman sınırlarını taşır.
 
@@ -81,9 +125,9 @@ Canlı seri dosyaları çift sırasını, üyeliği, iş sayısını ve zaman s�
 
 Arşiv doğrulayıcısı yeni misafir başlatmadan da sonuçları yeniden hesaplar.
 
-[Slaytın dayanağı](../../docs/hafta15/README.md)
+[Slaytın kaynağı](../../docs/hafta15/README.md)
 
-## Slayt 09 · Ana karşılaştırma daha geniş örneklem gerektiriyor
+## Slayt 13: Ana karşılaştırma daha geniş örneklem gerektiriyor
 
 Bu çalışma İP4’e ilk veri sağlar ama ana deneyin yerine geçmez.
 
@@ -92,4 +136,15 @@ Bu çalışma İP4’e ilk veri sağlar ama ana deneyin yerine geçmez.
 
 Bu pilotta P0 daha yavaştı; sonraki deney bunun hangi yükte ve neden değiştiğini sınar.
 
-[Slaytın dayanağı](../../docs/hafta15/README.md)
+[Slaytın kaynağı](../../docs/hafta15/README.md)
+
+## Slayt 14: Kanıt, kapsam ve yeniden üretim
+
+Stok Linux A/A ve ayrı izole A/B pilotu
+
+- **Doğrulanan:** Stok A/A oynaklığı ile ölçülmüş Linux–P0 farkı ayrı tutuldu. A/B’de uyanma P95 farkı P0 aleyhine.
+- **Sınır:** Tek profil ve kol başına 30 istek; ana İP4 deneyinin kapsamını karşılamaz.
+
+Sonuçlar yalnız bu haftanın belirtilen koşulları ve kaynakları için geçerlidir.
+
+[Slaytın kaynağı](../../docs/hafta15/README.md)

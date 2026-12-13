@@ -18,15 +18,14 @@ Linux altyapısı üzerinde geliştirilebilecek sınırlı bir zamanlama politik
 kapsamını, gerekçesini ve ileride nasıl değerlendirileceğini ortaya koymaktır.
 
 **Haftanın sonucu:** Geliştirilecek bileşen ve değerlendirilecek ödünleşim
-belirlendi. Bu hafta henüz kod, koşu veya ölçüm yok; PDF, aşağıda açıklanan
-kararların özgün sunum kaydıdır.
+belirlendi. Bu hafta henüz kod, koşu veya ölçüm yok. Akademik rapor ve sunum, aşağıda açıklanan kararları ayrı biçimlerde belgeler.
 
 **Sayfa içi rehber:** [Tasarım kararı](#4-önerilen-politika-ve-uygulama-yolu) ·
 [Değerlendirme planı](#5-planlanan-değerlendirme-yaklaşımı) ·
 [Kapsam ve riskler](#6-kapsam-sınırları-ve-teknik-riskler) ·
 [Haftanın çıktıları](#7-birinci-haftanın-tamamlanan-çıktıları)
 
-**[Teknik rapor PDF](Burak_Sanli_Hafta1_Teknik_Rapor.pdf) · [Sunum PDF](Kernel_CPU_Hafta_01_Guncel_Sunum.pdf)**
+**[Akademik Rapor](Kernel_CPU_Hafta_01_Akademik_Rapor.pdf) · [Sunum](Kernel_CPU_Hafta_01_Guncel_Sunum.pdf) · [Sunum metni](sunum_metni.md)**
 
 ## 1. Ele alınan problem
 
@@ -174,17 +173,9 @@ Ubuntu kurulumunun aynı çekirdek özelliklerini desteklediği varsayılmamış
 İlk haftada politika kodu geliştirilmemiş ve performans deneyi yürütülmemiştir.
 Bu kayıt, sonraki haftalardaki uygulama ve sonuçların başlangıç gerekçesidir.
 
-## 8. Özgün PDF için okuma rehberi
+## 8. Başlangıç kaynakları
 
-| Sayfalar | İçerik |
-|---|---|
-| 1–5 | Kimlik bilgileri, seçilen konu, problem, gerekçe ve hedeflenen yetkinlikler. |
-| 6–8 | Ubuntu/Linux ayrımı, hazır altyapı ve zamanlama yaklaşımları. |
-| 9–12 | Geliştirme alanı, önerilen politika, katkı ve uygulama yolu. |
-| 13–15 | Bellek/termal ilişkiler, planlanan değerlendirme ve kapsam yönetimi. |
-| 16–18 | Bitirme projesi değeri, teknik başlangıç kaynakları ve konu seçiminin sonucu. |
-
-PDF'nin 17. sayfasında [sched_ext](https://docs.kernel.org/scheduler/sched-ext.html),
+Tasarım sırasında [sched_ext](https://docs.kernel.org/scheduler/sched-ext.html),
 [EEVDF](https://docs.kernel.org/scheduler/sched-eevdf.html),
 [CFS](https://docs.kernel.org/scheduler/sched-design-CFS.html),
 [cgroup v2](https://docs.kernel.org/admin-guide/cgroup-v2.html) ve

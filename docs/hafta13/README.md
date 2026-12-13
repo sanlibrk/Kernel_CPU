@@ -1,6 +1,6 @@
 # Hafta 13: Model–prototip sözleşmesi karşı örnekleri
 
-[Teknik rapor PDF](Burak_Sanli_Hafta13_Teknik_Rapor.pdf) · [Sunum PDF](Kernel_CPU_Hafta_13_Guncel_Sunum.pdf) · [Sunum metni](sunum_metni.md) · [Çalıştırma rehberi](../hafta11-15-calistirma.md)
+[Akademik Rapor](Kernel_CPU_Hafta_13_Akademik_Rapor.pdf) · [Sunum](Kernel_CPU_Hafta_13_Guncel_Sunum.pdf) · [Sunum metni](sunum_metni.md) · [Çalıştırma rehberi](../hafta11-15-calistirma.md)
 
 **Gecikme odaklı CPU zamanlama | Harran Üniversitesi, Bilgisayar Mühendisliği**
 **Burak Şanlı | Danışman: Prof. Dr. Dursun Akaslan**

@@ -140,6 +140,6 @@ Yeni günlükler `BUILD` altında kalır; tarihsel arşivin üzerine yazılmaz. 
 
 Bu sayfa araştırma sorusunu, yöntemi, bulguları ve sınırlamaları doğrudan içerir. Aşağıdaki belgeler arşiv incelemesi ve sunum için ayrıca erişilebilir:
 
-- [Teknik rapor PDF](Burak_Sanli_Hafta10_Teknik_Rapor.pdf) · [Rapor kaynağı](teknik_rapor.md)
-- [Sunum PDF](Kernel_CPU_Hafta_10_Guncel_Sunum.pdf) · [Sunum metni](sunum_metni.md)
+- [Akademik Rapor](Kernel_CPU_Hafta_10_Akademik_Rapor.pdf) · [Rapor kaynağı](teknik_rapor.md)
+- [Sunum](Kernel_CPU_Hafta_10_Guncel_Sunum.pdf) · [Sunum metni](sunum_metni.md)
 - [Deney arşivi ve doğrulama dosyaları](../../experiments/hafta10/2026-12-06-recovery/README.md)

@@ -1,125 +1,161 @@
-# Hafta 4 | Sunum ve konuşmacı notları
+# Hafta 04: Sunum metni
 
-**Harran Üniversitesi, Bilgisayar Mühendisliği • Burak Şanlı, 210504018 • Danışman: Prof. Dr. Dursun Akaslan**
+**Sabit pencereli Linux ölçümü**
 
-## 01. Sabit pencereli Linux ölçümü
-> CPU zamanlaması | Hafta 4
-> Paylaşımlı Linux'ta tek pencerelik işlevsel pilot
-> Harran Üniversitesi, Bilgisayar Mühendisliği
-> Burak Şanlı (210504018)
-> Danışman: Prof. Dr. Dursun Akaslan
-> Ölçüm: 6 Aralık 2026 UTC
+Bir 500 ms ölçüm pilotu ve ayrı bir QEMU yükleme, kaldırma ve geri dönüş deneyi
 
-**Anlatım:** Üçüncü haftanın modelinden sonra, gerçek Linux üzerinde ön plan gecikmesini ve arka plan ilerlemesini ortak pencerede gözledim. İlk kanıt tek pencerelik ölçüm pilotu; ikinci kanıt ayrı QEMU misafirinde Linux'un hazır scx_simple örneğiyle üç geçiş. Projeye özgü politika çalıştırılmadı.
+[Sunum](Kernel_CPU_Hafta_04_Guncel_Sunum.pdf) · [Akademik Rapor](Kernel_CPU_Hafta_04_Akademik_Rapor.pdf)
 
-## 02. Bir koşuda 25 işin tamamı kayda geçti
-> Çalışırlık sorusu ve sonuç
-> 25 sunulan • 25 tamamlanan • 0 kaçan • 0 bitmemiş
-> Ön plan yanıt p95'i: 3,940 ms
-> Arka plan: 830 + 806 sabit döngü birimi
-> Bu bulgular tek 500 ms pencereye aittir.
+## Slayt 02: İki deney, iki ayrı kanıt
 
-**Anlatım:** İlk soru, her planlı gelişi kaydedebilmek ve aynı pencere için işçi bazında ilerlemeyi ölçmekti. Dört durum sayacı birlikte okunmalı. Pilot görevlerin başarıyla kayda geçtiğini gösteriyor. Sıfır kayıp, daha uzun koşulara yönelik garanti veya istatistiksel üstünlük değildir.
+İP1 kapanışında ölçüm düzeneği ve örnek zamanlayıcı geçişi birbirinden ayrı sınandı.
 
-## 03. İP 1 için iki ayrı kayıt
-> Özgün 2209/A takvimi: hafta 1–4
-> Paylaşımlı pilot: özellik görünürlüğü kısmi, yükleme yok.
-> Ayrı QEMU misafiri: BTF ve sched_ext doğrulandı.
-> Linux'un örnek politikası: 3 yükleme ve 3 varsayılana dönüş.
-> Projeye özgü politika ve performans karşılaştırması kapsam dışı.
+- **Paylaşımlı Linux:** SCHED_OTHER sınıfındaki sentetik karma yük, sabit bir duvar saati penceresinde ölçüldü.
+- **Yalıtılmış konuk:** Aynı Linux kaynak ağacındaki değişmemiş scx_simple örneği QEMU içinde yüklendi ve normal biçimde kaldırıldı.
 
-**Anlatım:** Araştırma önerisi 1–4. haftalar için geri yüklenebilir misafir ve üç başarılı yükleme-kaldırma ile dönüş ister. Paylaşımlı sistem bunu sağlamadı. Ayrı disksiz misafir ve Linux'un hazır scx_simple örneğine ait seri kaydı, işlevsel kabul kanıtını daha sonra aynı UTC gününde sağladı.
+Özel proje politikasının Linux gecikmesine etkisi dördüncü haftada sınanmadı.
 
-## 04. Model adımı ile Linux milisaniyesi ayrı
-> Hafta 3 ve Hafta 4'ün ölçüleri
-> Hafta 3: ayrık zamanlı C modeli, ilk yanıt ve hazır-kuyruk beklemesi
-> Hafta 4: kullanıcı alanı, monoton gerçek geçen süre
-> Uyanma ölçüsü kernel sched_switch izi değildir.
-> Model ve pilot değerleri hız karşılaştırmasında birleştirilmez.
+[Slaytın kaynağı](../../docs/hafta4/README.md)
 
-**Anlatım:** C modelindeki zaman adımına milisaniye atamak için dayanak yok. Burada planlı geliş ile Python sürecinin ölçtüğü ilk çalışma anı ve bitişi arasına bakıyorum. Bu iki deney aynı soruya farklı düzeyde katkı veriyor ama sayıları doğrudan kıyaslanamaz.
+## Slayt 03: Pencere 500 ms, geliş aralığı 20 ms
 
-## 05. Üç süreç bir mantıksal CPU'yu paylaştı
-> Yük ve değişkenler
-> 500 ms pencere, 20 ms periyot: 25 geliş
-> Bir ön plan akışı: iş başına 2.000 iterasyon
-> İki arka plan işçisi: birim başına 4.000 iterasyon
-> CPU 0, Linux 6.18.64, x86_64, Python 3.12.16, SCHED_OTHER
+Ön plan istekleriyle iki arka plan işçisi aynı izinli mantıksal CPU'da çalıştı.
 
-**Anlatım:** İş birimi n=1 ile başlayan ve her iterasyonda 32 bit modüler dönüşüm uygulayan aynı sentetik döngüdür. İşçi birimi bir CPU-ms ölçüsü değildir. Her süreç CPU 0'a sabitlendi; sabitleme bu CPU üzerinde yalnız bizim koştuğumuzu garanti etmez.
+- **Hazırlık:** Ana süreç işçilerin hazır işaretini bekler. Ortak başlangıç, monoton saatin 100 ms ilerisine konur; hazırlık ölçüme girmez.
+- **Sentetik iş:** Ön plan 2.000, her arka plan iş birimi 4.000 döngü adımıdır. İş birimi CPU-ms değildir ve CPU 0'a sabitleme fiziksel yalıtım sağlamaz.
 
-## 06. Sayaçlar ortak pencerenin sınırlarını kullanır
-> Ölçüm akışı
-> İşçileri başlat ve hazır işaretlerini bekle.
-> Ortak başlangıcı monoton saate 100 ms ekleyerek belirle.
-> Yalnız pencere içindeki gelişleri ve tamamlanan işçi birimlerini say.
-> Sonuçları topla ve eski CPU maskesini geri yükle.
+0, 20, …, 480 ms çizelgesi tam 25 planlı geliş içerir.
 
-**Anlatım:** Başlatma giderini deney penceresine katmamak için önce süreçlerin hazır olduğu doğrulanıyor. İşçiler ile ana süreç S ve E sınırlarını paylaşıyor. Sonuç boruları ve temizlik, ölçümün tekrarlanabilmesi için önemlidir. CPU maskesini geri almak bir çekirdek politika geri dönüş provası değildir.
+[Slaytın kaynağı](../../experiments/hafta4/2026-12-06-cloud/mixed.json)
 
-## 07. Uyanma ve yanıt farklı iş kümelerinden
-> Ön plan sözleşmesi
-> Uyanma = kullanıcı alanı başlangıcı − planlı geliş
-> Yanıt = iş bitişi − planlı geliş
-> Uyanma: başlayan işler. Yanıt: yalnız tamamlananlar.
-> Başlama aralığını kaçıran: missed. Pencereyi aşarak biten: unfinished.
+## Slayt 04: Bir planlı geliş üç durumdan birini alır
 
-**Anlatım:** İlk gözlem bir sonraki planlı zamana veya pencere sonuna ulaştıysa iş kaçmıştır. Başlayan iş pencere sonunda bitmemişse uyanması vardır, yanıtı yoktur. Kaçanda iki alan da boştur. P95'i yorumlarken paydalar ve sayaçlar bu yüzden vazgeçilmezdir. Tamamlanan iş kendi sonraki gelişini aşmış olabilir; bu tanım klasik son-tarih ihlali değildir.
+Payda ilk sırada belirlenir; çalışmayan istekler ölçütlerden sessizce atılmaz.
 
-## 08. Dört gelişte yanıt 1 ms'yi aştı
-> Ön plan | 25 gözlem
-> @on_plan_zaman.png
-> En büyük yanıt 7,907 ms, planlanan geliş 60 ms.
+- **Tamamlanan ve bitmemiş:** İş geçerli başlatma aralığında başlayıp pencereyi aşmadan biterse tamamlanır; pencereyi aşarsa bitmemiştir.
+- **Kaçan:** İlk gözlem, bir sonraki gelişe ya da pencere sonuna ulaşmışsa eski istek çalıştırılmaz. Kaçan işin uyanma ve yanıt süresi yoktur.
 
-**Anlatım:** Eşleşen iki seri ham kaydın 25 gelişini gösteriyor. 0, 20, 60 ve 340 ms gelişlerinde yanıt 1 ms'yi aştı. 60 ms gelişinde 7,906751 ms yanıtın 7,753514 ms'si başlamadan önce geçti. Grafikten host, çekirdek veya kota gibi gecikme nedeni çıkarılamaz.
+Sunulan iş sayısı tamamlanan, kaçan ve bitmemiş iş sayılarının toplamıdır.
 
-## 09. P95 bu örnekte ikinci en büyük değerdir
-> Nearest rank: 25 örnekte p50 sırası 13, p95 sırası 24
-> Yanıt: p50 0,216583 ms • p95 3,940184 ms • max 7,906751 ms
-> Uyanma: p50 0,073294 ms • p95 3,769842 ms • max 7,753514 ms
-> Yüzdelik, yanında durum sayacı ve örnek sayısıyla anlam kazanır.
+[Slaytın kaynağı](../../scripts/run_week4.py)
 
-**Anlatım:** Nearest-rank yüzde p için tavan(n×p/100) sırasını seçiyor. Kuyruk medyandan ayrılıyor ve p95 maksimumu göstermiyor. Daha fazla kayıp olursa yavaş olan işler yanıt dağılımından dışarıda kalabilir; p95 tek başına başarı ölçüsü değildir.
+## Slayt 05: Uyanma ve yanıt farklı anlarda biter
 
-## 10. Benzer toplamlar, farklı ilerleme aralıkları
-> Arka plan | iki işçi
-> @arka_plan.png
-> İşçi 1'in en uzun ilerlemesiz aralığı 2,059 ms daha uzun.
+Her iki gecikme de planlı geliş anından başlar ve kullanıcı alanındaki monoton saatle ölçülür.
 
-**Anlatım:** İşçi 0 830, işçi 1 806 sabit döngü birimi tamamladı. İlk aralığı pencere açılışından, son aralığı pencere kapanışına kadar alıyoruz. 6,272543 ve 8,331485 ms değerleri işçi özetinden gelir; ham bitiş damgaları arşivde yok. İki yakın toplamdan adalet sonucu çıkarılamaz.
+- **Uyanma:** Planlı gelişten işin başlangıcına kadar geçen süredir. Çekirdekte runnable → running aralığının doğrudan izi değildir.
+- **Yanıt:** Planlı gelişten tamamlanmaya kadardır. İki ölçünün farkı, işlemle birlikte araya giren duvar saati kesintilerini de içerir.
 
-## 11. Bulut ön kontrolü, misafirden ayrı
-> Paylaşımlı Linux 6.18.64 | süreç kapsamındaki gözlemler
-> sched_ext ve BTF yolları süreçten görünmedi.
-> CONFIG_SCHED_CLASS_EXT kayıtta yok. CONFIG_DEBUG_INFO_BTF=n.
-> clang ve bpftool bulunmadı. Etkin yetki maskesi sıfırdı.
-> Yükleme ve varsayılana dönüş denenmedi.
+Yakın sıra hesabında 25 gözlem için p95 ikinci en büyük değerdir.
 
-**Anlatım:** Erişilebilir /proc/config.gz, BPF ve BPF_SYSCALL için y, JIT için n gösterdi. Bir özelliğin bu süreçten görünmemesi, host üzerinde kesin yokluk veya devre dışı kalma kanıtı değil. Libbpf sürümünü de doğrulamadım. Bu eksiği slayt 14'te gösterilen ayrı misafirde kurduğum deney karşılıyor.
+[Slaytın kaynağı](../../docs/hafta4/rapor.md)
 
-## 12. 36 test ölçüm sözleşmesini denetledi
-> Arşiv ve yeniden üretim
-> Durum sınıfları ve eksik değerler
-> Pencere kenarları, geçersiz damga ve nearest rank
-> Açık sched_ext görünürse affinity ayarlanmadan ret
-> make test • make kernel-check • make week4 • arşiv SHA-256
+## Slayt 06: Tipik süre kısa, üst yüzde dilimi daha yüksek
 
-**Anlatım:** Testlerin beşi doğrudan Hafta 4'e ait. Arşivde bütün paket 36 test olarak 0,306 saniyede geçti. Ham kayıt, ön kontrol ve test günlüğü SHA-256 ile karşılaştırılabilir. Bu testler fonksiyon davranışını kontrol eder, çekirdekte örnek politika kurulumunu veya performans kararlılığını değil.
+Arşiv koşusunda 25 isteğin tamamı bitti; kaçan veya bitmemiş istek yoktu.
 
-## 13. Bir pencere, 25 bağımsız koşu sayılmaz
-> Geçerlilik sınırları
-> Ortak host, CPU kotası ve frekans kontrol edilmedi.
-> Python ve kullanıcı alanı ölçüm maliyeti sonuca dahildir.
-> 25 iş, ana deneyin koşu başına 1.000 gözlem hedefini karşılamaz.
-> Sabit iterasyonlar 500 µs süreç CPU süresine kalibre edilmedi.
+- **Yanıt:** Medyan 0,217 ms; p95 3,940 ms. Uyanmada sırasıyla 0,073 ve 3,770 ms gözlendi.
+- **Uç örnek:** 60 ms'de planlanan istekte 7,754 ms uyanma ve 7,907 ms yanıt görüldü. Gecikmenin çoğu iş başlamadan önce yaşandı; nedeni kayıtta belirlenmedi.
 
-**Anlatım:** Değişkenlik ve nedensellik için bağımsız pencereler gerekir. Tek pencere içindeki gelişler ortak çalışma koşullarını paylaşır. Aynı profilden bile yeni süreler farklı çıkabilir. Önerideki ana deney, daha uzun koşular, ayrı misafir ve kalibre süreç CPU zamanı ister.
+Tek penceredeki 25 iş, 25 bağımsız deney tekrarı değildir.
 
-## 14. İzole misafirde üç dönüş doğrulandı
-> QEMU 10.0.13 TCG | Ubuntu 7.0.0-14-generic
-> 2 vCPU ve 4.096 MiB RAM; ağ kartı ve kalıcı disk yok.
-> simple: disabled → enabled → disabled; üç yüklemede sıra 0'dan 3'e çıktı.
-> ext.enabled: 1 → 0. İşlev kontrolü: 100.000 adım, kontrol toplamı 694140833.
-> Sıradaki iş: projeye özgü politikayı aynı altyapıda geliştirmek.
+[Slaytın kaynağı](../../experiments/hafta4/2026-12-06-cloud/mixed.json)
 
-**Anlatım:** BTF dosyası ile gerekli yapılandırma okundu. Linux v7.0 kaynak ağacındaki değişmemiş scx_simple örneği yalnız misafirde çalıştırıldı. Her döngüde hazır örnek yüklenince ext.enabled 1, ayırınca 0 oldu; sabit işin 100.000 adımı ve 694140833 kontrol toplamı değişmedi. Aynı initramfs ile ikinci soğuk açılışta sıra sayacı 0'a döndü ve üç döngü yeniden geçti. Bu, özel politika veya gecikme ölçümü değildir. Projeye özgü politika doğrulandıktan sonra eşlenmiş performans karşılaştırması yapılabilir.
+## Slayt 07: Arka plan toplamı, hizmet aralığını gizler
+
+İşçi 0 830, işçi 1 806 döngü parçası tamamladı.
+
+- **İlerleme ölçütü:** Pencere başı ve sonu da hesaba katılarak tamamlanmalar arasındaki en uzun boşluk hesaplandı.
+- **Fark:** İşçi 0 için en uzun aralık 6,273 ms, işçi 1 için 8,331 ms oldu. Benzer toplamlar benzer en kötü aralık anlamına gelmiyor.
+
+İşçi özetinde bütün ham bitiş damgaları bulunmadığı için boşluklar arşivden yeniden türetilemez.
+
+[Slaytın kaynağı](../../docs/hafta4/rapor.md)
+
+## Slayt 08: Olumsuz ön kontrol ayrı konuk gerektirdi
+
+Paylaşımlı ortamda yükleme için gerekli zincirin tamamı doğrulanamadı.
+
+- **Gözlem:** Süreçten sched_ext durum dosyası ve BTF görünmedi; BPF ile ilgili etkin yetkiler yoktu. Bu görünmezlik özelliğin kesin olarak kapalı olduğunu kanıtlamaz.
+- **Karar:** Bulut ortamı stok ölçümle sınırlı tutuldu. İşlevsel deney için çekirdeği ve BTF'si kayıtlı, ayrı bir yeniden başlatılabilir QEMU konuğu kullanıldı.
+
+Stok pilotun süresi QEMU konuğuna veya örnek zamanlayıcıya atfedilemez.
+
+[Slaytın kaynağı](../../experiments/hafta4/2026-12-06-cloud/preflight.json)
+
+## Slayt 09: Örnek politika üç kez ayrılıp döndü
+
+Ubuntu 7.0.0-14 konuğunda ağ ve kalıcı disk olmadan değişmemiş scx_simple çalıştı.
+
+- **Geçiş kanıtı:** disabled → enabled / ops=simple → disabled. Her yüklemede enable_seq bir arttı, ayrılmada aynı kaldı.
+- **İş kanıtı:** Örnek etkinken ve ayrıldıktan sonra deneme işi 100.000 birim ilerledi; kontrol toplamı iki durumda da 694140833 oldu.
+
+Temiz soğuk açılışta üç geçiş daha tekrarlandı; bu disk snapshot dönüşü değildi.
+
+[Slaytın kaynağı](../../experiments/hafta4/2026-12-06-vm/guest-trials.log)
+
+## Slayt 10: En yavaş gözlemde gecikme başlangıçta toplandı
+
+60 ms planlı gelişte en büyük uyanma ve yanıt aynı işe aittir.
+
+- **Eşleşen değerler:** Uyanma 7,753514 ms, yanıt 7,906751 ms. Aradaki 0,153237 ms, başlangıçtan sonuca gözlenen duvar zamanı farkıdır.
+- **Yorum sınırı:** Tek gözlem, hangi çekirdek seçiminin veya paylaşımlı host olayının gecikmeyi oluşturduğunu belirlemez.
+
+Yanıt eksi uyanma, kısa işin saf CPU süresi değildir.
+
+[Slaytın kaynağı](../../experiments/hafta4/2026-12-06-cloud/mixed.json)
+
+## Slayt 11: Eksik yükler sıfır gecikme sayılmaz
+
+Başlamış fakat pencereyi aşmış bir iş ile hiç başlamamış bir iş farklı bilgi bırakır.
+
+- **Yanıt paydası:** Yalnız tamamlananlar. Kaçan ve bitmemiş işler için yanıt yoktur.
+- **Uyanma paydası:** Pencere içinde başlayanlar. Bitmemiş bir iş uyanma örneği sağlayabilir; kaçan sağlamaz.
+
+Tamamlanma düşerken P95 düşebilir; kayıp sayacı olmadan avantaj yorumu yapılmaz.
+
+[Slaytın kaynağı](../../docs/hafta4/rapor.md)
+
+## Slayt 12: Bir üyenin fiili durumu politika etiketinden okunmaz
+
+Örnek politika genel geçişte yüklenirken deneme görevi SCHED_OTHER etiketiyle gözlendi.
+
+- **Bağlı:** sysfs enabled ve ops=simple görülür; örnekte süreç ext.enabled=1 olarak çalışır.
+- **Ayrılmış:** sysfs disabled, sequence bir önceki bağlanma değerinde; süreç ext.enabled=0 iken deterministik işi bitirir.
+
+Kimlik, etkin üyelik ve doğru çıktı birlikte kullanıldığında geri dönüş kanıtı güçlenir.
+
+[Slaytın kaynağı](../../experiments/hafta4/2026-12-06-vm/guest-trials.log)
+
+## Slayt 13: Ölçüyü ve ham kaydı ayrı doğrulama
+
+Ölçüm komutları ile mevcut seri logların denetimi farklı işlerdir.
+
+- **Paylaşımlı koşu:** make kernel-check ön kontrolü; make week4 yeni pilotu üretir. Gecikme sayılarının yeni ortamda birebir eşleşmesi beklenmez.
+- **Arşiv:** SHA-256 dosya bütünlüğünü; verify_traces.py QEMU geçiş sırasını denetler. Tarihsel make test çıktısı 36/36 geçti.
+
+Arşiv denetimi yeni bir konuk önyüklemesi veya yeni bir gecikme ölçümü değildir.
+
+[Slaytın kaynağı](../../docs/hafta4/README.md)
+
+## Slayt 14: İP1 çalıştı; karşılaştırma henüz açılmadı
+
+Pilot, ölçüm düzeneğini; QEMU, örnek politikadan normal geri dönüşü destekledi.
+
+- **Ölçek farkı:** Planlanan ana deneyde en az 1.000 kısa iş ve kalibre edilmiş yük gerekir. Tek profil ve 25 iş bu kabulü karşılamaz.
+- **Sonraki aşama:** Modelde karar mantığı ve sınır örnekleri genişletilmeli; özel çekirdek politikası ancak sonraki pakette canlı sınanmalı.
+
+Bu haftanın savunulabilir sonucu hazırlık ve çalışırlık; performans üstünlüğü değil.
+
+[Slaytın kaynağı](../../experiments/hafta4/2026-12-06-vm/README.md)
+
+## Slayt 15: Kanıt, kapsam ve yeniden üretim
+
+Stok Linux ve yalıtılmış konuk
+
+- **Doğrulanan:** Sabit pencere ölçümü ve Linux upstream örnek politikasının işlevsel kabulü ayrı yürütüldü.
+- **Sınır:** scx_simple, özel P0 politikası değildir; politika hız üstünlüğü ölçülmedi.
+
+Sonuçlar yalnız bu haftanın belirtilen koşulları ve kaynakları için geçerlidir.
+
+[Slaytın kaynağı](../../docs/hafta4/README.md)

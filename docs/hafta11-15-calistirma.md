@@ -4,18 +4,20 @@ Her haftada bir akademik rapor, bir güncel sunum ve ayrı deney kayıtları var
 
 ## VS Code veya Ubuntu terminalinde hızlı gösterim
 
-Linux x86_64 veya Windows’ta WSL 2 / Ubuntu kullanın. Python 3.11 veya üzeri gerekir. WSL eklentisiyle Ubuntu terminalinden `code .` komutuyla klasörü VS Code’da açabilirsiniz. İlk iki komut için QEMU gerekmez.
+Linux x86_64 veya Windows’ta WSL 2 / Ubuntu kullanın. Python 3.11 veya üzeri gerekir. WSL eklentisiyle Ubuntu terminalinden `code .` komutuyla klasörü VS Code’da açabilirsiniz. Aşağıdaki doğrulama için QEMU gerekmez.
 
 ```bash
 sudo apt update
 sudo apt install -y git build-essential python3 make tzdata
 git clone https://github.com/sanlibrk/Kernel_CPU.git
 cd Kernel_CPU
-make test
+python3 --version
 make verify-weeks-11-15
 ```
 
-`make test` iki C aracını derler; 124 otomatik kontrol kapsar. `make verify-weeks-11-15` ham deney kayıtlarını tekrar çözümler ve yeni bir QEMU konuğu açmaz. Testler güncel Linux ortamında çalıştırıldı; her kişisel Windows/WSL kurulumu ayrı doğrulanmalıdır.
+`make verify-weeks-11-15`, `make test` adımını zaten çalıştırır: iki C aracı derlenir, 124 otomatik test yürütülür ve ham deney kayıtları doğrulanır. Yeni bir QEMU konuğu açılmaz. Komut temiz GitHub kopyasında Python 3.11 ile doğrulandı; her Windows/WSL kurulumu için ayrı sonuç iddia edilmez.
+
+Ubuntu 22.04’te `python3` hâlâ 3.10 ise ayrı kurulu Python 3.11 ile `make PYTHON=python3.11 verify-weeks-11-15` çalıştırın. Yeni WSL kurulumlarında Ubuntu 24.04 LTS kullanılabilir.
 
 ```bash
 make week12-contract     # P0 C başlığının sınır deneyi
@@ -23,7 +25,7 @@ make week13-crosswalk    # Model ve P0 karşı örnekleri
 make week15-stock-pilot  # Kendi ortamında yalnız stok Linux A/A
 ```
 
-VS Code’da **Terminal → Run Task** menüsünden bu iki işlemi görev olarak da çalıştırabilirsiniz. Terminalin WSL/Ubuntu olduğunu kontrol edin.
+VS Code’da **Terminal → Run Task → Kernel CPU: 11–15. hafta kanıtlarını doğrula (QEMU gerekmez)** aynı doğrulamayı başlatır. Görev varsayılan `python3`’ü kullanır; terminalin WSL/Ubuntu olduğunu ve Python sürümünü kontrol edin.
 
 Yeni sonuçlar Git tarafından izlenmeyen `results/` altında ayrı dizinlere yazılır. Canlı ölçümlerin süreleri kendi makinenize göre değişebilir.
 

@@ -124,7 +124,7 @@ değerlendirilmesi gerektiğini gösterir; Linux'ta ölçülmüş politika kazan
 ## Hızlı başlangıç
 
 Tam derleme ve test akışı için **Linux veya Windows üzerinde Ubuntu/WSL**,
-C11 destekli GCC, GNU Make ve Python 3.10+ gerekir. Windows PowerShell'den
+C11 destekli GCC, GNU Make ve **Python 3.11 veya üzeri** gerekir. Windows PowerShell'den
 Ubuntu'ya `wsl -d Ubuntu` ile geçilir; dağıtım adı kurulu adla aynı olmalıdır.
 
 Ubuntu/Debian üzerinde ilk araç kurulumu:
@@ -133,6 +133,12 @@ Ubuntu/Debian üzerinde ilk araç kurulumu:
 sudo apt update
 sudo apt install -y build-essential python3 python3-venv git tzdata
 ```
+
+Kurulumdan sonra `python3 --version` ile sürümü kontrol edin. Yeni WSL
+kurulumunda Ubuntu 24.04 LTS uygundur. Ubuntu 22.04’ün varsayılan Python
+3.10’u, arşivlerdeki `Z` son ekli UTC zaman damgalarını çözümleyen bazı
+doğrulamalarda hata verir. Python 3.11 ayrı kuruluysa örneğin
+`make PYTHON=python3.11 verify-weeks-11-15` kullanın.
 
 İlk kez kopyalama ve çalıştırma:
 

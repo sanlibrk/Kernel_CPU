@@ -4,8 +4,6 @@
 
 Her haftanın **Sunum** PDF’i sözlü anlatım için tek akıştır. **Akademik Rapor** PDF’i ise yazılı inceleme içindir: araştırma sorusu, yöntem, kanıt, bu hafta doğrulanmayan noktalar ve kaynaklar. Sunumlara eski PDF sayfaları eklenmemiştir. Sayfa sayısı konuya göre değişir.
 
-> **[Ara Sunum · Özel hafta](ara-sunum/):** 1–15. haftaları birleştiren teslim sunumu. [PowerPoint](ara-sunum/210504018_BurakSanli_CPU.pptx) · [PDF](ara-sunum/210504018_BurakSanli_CPU.pdf)
-
 | Hafta ve konu | Sunum | Akademik Rapor |
 |---|---|---|
 | [01: Konu seçimi ve araştırma tasarımı](hafta1/README.md) | [Sunum · 14 slayt](hafta1/Kernel_CPU_Hafta_01_Guncel_Sunum.pdf) | [Akademik Rapor · 7 sayfa](hafta1/Kernel_CPU_Hafta_01_Akademik_Rapor.pdf) |
@@ -23,6 +21,7 @@ Her haftanın **Sunum** PDF’i sözlü anlatım için tek akıştır. **Akademi
 | [13: Model ile prototip arasındaki karşı örnekler](hafta13/README.md) | [Sunum · 14 slayt](hafta13/Kernel_CPU_Hafta_13_Guncel_Sunum.pdf) | [Akademik Rapor · 5 sayfa](hafta13/Kernel_CPU_Hafta_13_Akademik_Rapor.pdf) |
 | [14: Çekirdekte işlevsel kabul ve kanıt denetimi](hafta14/README.md) | [Sunum · 14 slayt](hafta14/Kernel_CPU_Hafta_14_Guncel_Sunum.pdf) | [Akademik Rapor · 6 sayfa](hafta14/Kernel_CPU_Hafta_14_Akademik_Rapor.pdf) |
 | [15: Eşlenmiş ölçüm ve ilk Linux A/B pilotu](hafta15/README.md) | [Sunum · 14 slayt](hafta15/Kernel_CPU_Hafta_15_Guncel_Sunum.pdf) | [Akademik Rapor · 8 sayfa](hafta15/Kernel_CPU_Hafta_15_Akademik_Rapor.pdf) |
+| [Ara Sunum](ara-sunum/) | [PDF](ara-sunum/210504018_BurakSanli_CPU.pdf) · [PowerPoint](ara-sunum/210504018_BurakSanli_CPU.pptx) | [Teknik özet](ara-sunum/README.md) |
 
 ## PDF’leri yeniden oluşturma
 

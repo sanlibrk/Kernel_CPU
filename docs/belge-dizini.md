@@ -4,6 +4,8 @@
 
 Her haftanın **Sunum** PDF’i sözlü anlatım için tek akıştır. **Akademik Rapor** PDF’i ise yazılı inceleme içindir: araştırma sorusu, yöntem, kanıt, bu hafta doğrulanmayan noktalar ve kaynaklar. Sunumlara eski PDF sayfaları eklenmemiştir. Sayfa sayısı konuya göre değişir.
 
+> **[1. Dönem Sonu Sunumu](hafta15/README.md#1-dönem-sonu-sunumu--115-haftalar):** 1–15. haftaları birleştiren teslim sunumu. [PowerPoint](hafta15/1-donem-sonu/210504018_BurakSanli_CPU.pptx) · [PDF](hafta15/1-donem-sonu/210504018_BurakSanli_CPU.pdf)
+
 | Hafta ve konu | Sunum | Akademik Rapor |
 |---|---|---|
 | [01: Konu seçimi ve araştırma tasarımı](hafta1/README.md) | [Sunum · 14 slayt](hafta1/Kernel_CPU_Hafta_01_Guncel_Sunum.pdf) | [Akademik Rapor · 7 sayfa](hafta1/Kernel_CPU_Hafta_01_Akademik_Rapor.pdf) |

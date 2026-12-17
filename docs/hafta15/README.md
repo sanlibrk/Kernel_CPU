@@ -7,6 +7,14 @@
 
 [Haftalık belgeler](../README.md) · [Öneri](../basvuru/2209a/README.md) · [A/A protokolü](pilot_protokolu.json) · [Ham ölçüm ve özet](../../experiments/hafta15/2026-12-13-stock-aa/README.md)
 
+## 1. Dönem Sonu Sunumu · 1–15. haftalar
+
+**[PowerPoint](1-donem-sonu/210504018_BurakSanli_CPU.pptx) · [PDF](1-donem-sonu/210504018_BurakSanli_CPU.pdf)** · [Linux terminal kaydı](1-donem-sonu/terminal-ciktisi.txt) · [Konuk deneyi betiği](1-donem-sonu/guest-init.sh)
+
+Tek sunum, 15 slayt. x86-64 işlemcinin algılanması ve sürücülerinden Linux zamanlama prototipine, ölçüm yöntemine ve A/B pilotuna uzanır. PowerPoint, yaklaşık 10,5 dakikalık konuşmacı notları içerir.
+
+Terminal kaydı, 17 Aralık 2026'da QEMU q35/TCG üzerinde Linux `7.0.0-14-generic` ve iki x86-64 sanal CPU ile alındı. İlk `dmesg` satırındaki ters eğik çizgi, komutun değil günlük etiketinin parçasıdır. Deney, fiziksel CPU topolojisini veya geçiş gecikmesini ölçmez. [A/B zamanlama ham kanıtı](../../experiments/hafta15/2026-12-13-guest/) ayrı bir deneydir.
+
 ## Araştırma sorusu ve kanıt sınırı
 
 Aynı varsayılan Linux zamanlayıcısı, aynı CPU ve aynı iş yüküyle tekrar çalıştırıldığında ön plan uyanma gecikmesi ve arka plan ilerlemesi çiftler arasında ne kadar oynuyor? Ölçüm aracı, gecikme yüzdeliğiyle birlikte tamamlanamayan işleri de kaydederek sonraki karşılaştırma için kullanılabilir mi?

@@ -1,0 +1,37 @@
+=== LAB ===
+\$ dmesg | grep -E "Using ACPI.*MADT|smp: Brought up"
+[    0.053456] ACPI: Using ACPI (MADT) for SMP configuration information
+[    1.027924] smp: Brought up 1 node, 2 CPUs
+$ uname -rm
+7.0.0-14-generic x86_64
+possible: 0-1
+present: 0-1
+online: 0-1
+$ cat /sys/devices/system/cpu/online
+0-1
+cpu0 core_id=0
+cpu0 thread_siblings_list=0
+cpu1 core_id=1
+cpu1 thread_siblings_list=1
+$ grep -m1 "^model name" /proc/cpuinfo
+model name	: QEMU TCG CPU version 2.5+
+$ cat /sys/devices/system/clocksource/clocksource0/current_clocksource
+tsc
+$ sleep 20 & PID=$!
+$ taskset -pc 1 "$PID"
+pid 93's current affinity list: 0-1
+pid 93's new affinity list: 1
+$ grep Cpus_allowed_list /proc/$PID/status
+Cpus_allowed_list:	1
+$ taskset -pc 0 "$PID"
+pid 93's current affinity list: 1
+pid 93's new affinity list: 0
+$ grep Cpus_allowed_list /proc/$PID/status
+Cpus_allowed_list:	0
+/sys/devices/system/cpu/cpufreq
+/sys/devices/system/cpu/cpuidle
+available_governors  current_governor
+current_driver       current_governor_ro
+cpuidle current_driver: none
+cpufreq policy count: 0
+=== END ===

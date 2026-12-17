@@ -21,7 +21,7 @@ Her haftanın **Sunum** PDF’i sözlü anlatım için tek akıştır. **Akademi
 | [13: Model ile prototip arasındaki karşı örnekler](hafta13/README.md) | [Sunum · 14 slayt](hafta13/Kernel_CPU_Hafta_13_Guncel_Sunum.pdf) | [Akademik Rapor · 5 sayfa](hafta13/Kernel_CPU_Hafta_13_Akademik_Rapor.pdf) |
 | [14: Çekirdekte işlevsel kabul ve kanıt denetimi](hafta14/README.md) | [Sunum · 14 slayt](hafta14/Kernel_CPU_Hafta_14_Guncel_Sunum.pdf) | [Akademik Rapor · 6 sayfa](hafta14/Kernel_CPU_Hafta_14_Akademik_Rapor.pdf) |
 | [15: Eşlenmiş ölçüm ve ilk Linux A/B pilotu](hafta15/README.md) | [Sunum · 14 slayt](hafta15/Kernel_CPU_Hafta_15_Guncel_Sunum.pdf) | [Akademik Rapor · 8 sayfa](hafta15/Kernel_CPU_Hafta_15_Akademik_Rapor.pdf) |
-| [Ara Sunum](ara-sunum/) | [PDF](ara-sunum/210504018_BurakSanli_CPU.pdf) · [PowerPoint](ara-sunum/210504018_BurakSanli_CPU.pptx) | [Teknik özet](ara-sunum/README.md) |
+| [Ara Sunum](ara-sunum/README.md) | [PDF](ara-sunum/210504018_BurakSanli_CPU.pdf) · [PowerPoint](ara-sunum/210504018_BurakSanli_CPU.pptx) | [Teknik özet](ara-sunum/README.md) |
 
 ## PDF’leri yeniden oluşturma
 

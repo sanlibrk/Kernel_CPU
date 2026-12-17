@@ -33,6 +33,12 @@ sunum kaydı; kaynak kod ve ham veriler uygulamanın ve sonuçların kanıtıdı
 | [Hafta 14](hafta14/README.md) | Tek vCPU’lu Linux konuğunda 25 farklı hücre iki açılışta geçti; arşiv denetimi ayrı. | [Akademik Rapor](hafta14/Kernel_CPU_Hafta_14_Akademik_Rapor.pdf) | [Sunum](hafta14/Kernel_CPU_Hafta_14_Guncel_Sunum.pdf) · [Sunum metni](hafta14/sunum_metni.md) |
 | [Hafta 15](hafta15/README.md) | 32 stok A/A çifti ayrı; aynı konukta 8 A/B çiftinde P0 uyanma P95’i daha yüksek. Ana deney açık. | [Akademik Rapor](hafta15/Kernel_CPU_Hafta_15_Akademik_Rapor.pdf) | [Sunum](hafta15/Kernel_CPU_Hafta_15_Guncel_Sunum.pdf) · [Sunum metni](hafta15/sunum_metni.md) |
 
+## Ara Sunum · Özel hafta
+
+[**Ara Sunum dosyaları ve teknik özet**](ara-sunum/) · [PowerPoint](ara-sunum/210504018_BurakSanli_CPU.pptx) · [PDF](ara-sunum/210504018_BurakSanli_CPU.pdf)
+
+1–15. haftaların tek sunumu: Linux’un x86-64 işlemciyi algılamasından CPU zamanlama prototipinin testlerine ve ilk A/B pilotuna. Bu özel bölüm, 15. haftanın kendi rapor ve sunumunun yerine geçmez.
+
 İlk haftanın akademik raporu ve sunumu konu seçimini belgeler. Sonraki haftalarda alınan
 sayısal sonuçlar ilk haftaya ait bulgular olarak sunulmaz. İkinci haftanın
 13 testi ve üçüncü haftanın 31 testi tarihsel kayıtlardır; güncel `make test`
